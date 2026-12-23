@@ -1,0 +1,11 @@
+{
+  "effects": [
+    {
+      "name": "fx_neji_bagua",
+      "base": "taiji_formation",
+      "globals": { "frames": 48, "fps": 30 },
+      "pad": 4,
+      "trimEmpty": true
+    }
+  ]
+}

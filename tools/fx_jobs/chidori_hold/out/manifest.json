@@ -1,0 +1,56 @@
+{
+ "job": "D:/NarutoTactics/tools/fx_jobs/chidori_hold/job.json",
+ "outDir": "D:/NarutoTactics/tools/fx_jobs/chidori_hold/out",
+ "effects": [
+  {
+   "name": "fx_chidori_hold",
+   "w": 96,
+   "h": 93,
+   "n": 24,
+   "totalMs": 792,
+   "fps": 30.3,
+   "durs": [
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33
+   ],
+   "source": "custom-preset:fx_chidori_hold",
+   "rect": [
+    4,
+    4,
+    100,
+    97
+   ],
+   "firstIdx": 0,
+   "lastIdx": 23,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/chidori_hold/out/fx_chidori_hold.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/chidori_hold/out/fx_chidori_hold.json",
+    "framesDir": "D:/NarutoTactics/tools/fx_jobs/chidori_hold/out/frames/fx_chidori_hold",
+    "gif": "D:/NarutoTactics/tools/fx_jobs/chidori_hold/out/fx_chidori_hold.gif",
+    "sheet": "D:/NarutoTactics/tools/fx_jobs/chidori_hold/out/fx_chidori_hold_sheet.png"
+   }
+  }
+ ]
+}

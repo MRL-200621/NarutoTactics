@@ -1,0 +1,216 @@
+{
+ "src": "D:\\NarutoTactics\\work\\naruto_v2\\gif\\鸣人连弹本体追击_sheet.png",
+ "out": "D:\\NarutoTactics\\work\\naruto_v2\\gif\\鸣人连弹本体追击",
+ "prefix": "",
+ "palette": {
+  "base": "naruto_combo_pursuit",
+  "colors": 13,
+  "list": [
+   [
+    0,
+    0,
+    88
+   ],
+   [
+    0,
+    72,
+    168
+   ],
+   [
+    8,
+    8,
+    8
+   ],
+   [
+    72,
+    24,
+    0
+   ],
+   [
+    132,
+    66,
+    24
+   ],
+   [
+    165,
+    165,
+    189
+   ],
+   [
+    184,
+    48,
+    0
+   ],
+   [
+    198,
+    115,
+    57
+   ],
+   [
+    240,
+    136,
+    0
+   ],
+   [
+    240,
+    240,
+    32
+   ],
+   [
+    255,
+    156,
+    90
+   ],
+   [
+    255,
+    222,
+    156
+   ],
+   [
+    255,
+    255,
+    255
+   ]
+  ]
+ },
+ "facing": {
+  "verdict": {
+   "facing": "left",
+   "confidence": "medium",
+   "score": -12.06,
+   "conflict": false,
+   "limbScore": -12.06,
+   "faceScore": 0.0,
+   "face": {
+    "score": 0.029,
+    "skinN": 42,
+    "valid": 2,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  },
+  "limb": [
+   {
+    "name": "naruto_combo_pursuit",
+    "bias": -6.89,
+    "topBias": -10.5,
+    "allBias": -3.29,
+    "n": 7,
+    "valid": 7,
+    "span": 66.5,
+    "used": true,
+    "voteScore": -12.06
+   }
+  ],
+  "source": "auto",
+  "mirrored": true,
+  "post": {
+   "facing": "right",
+   "confidence": "medium",
+   "score": 12.06,
+   "conflict": false,
+   "limbScore": 12.06,
+   "faceScore": 0.0,
+   "face": {
+    "score": -0.056,
+    "skinN": 42,
+    "valid": 2,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  }
+ },
+ "blocks": [
+  {
+   "name": "naruto_combo_pursuit",
+   "fullName": "naruto_combo_pursuit",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 80,
+    "h": 57,
+    "n": 7,
+    "dir": "units",
+    "anchor": [
+     40.0,
+     56
+    ],
+    "ch": 55,
+    "durs": [
+     50,
+     30,
+     30,
+     10,
+     30,
+     80,
+     110
+    ],
+    "fps": 20.59
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 25.5,
+     "ax": 25.5,
+     "ay": 61.0,
+     "tag": "feet",
+     "charN": 776
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 30.5,
+     "ax": 30.5,
+     "ay": 62.0,
+     "tag": "feet",
+     "charN": 939
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 50.0,
+     "ax": 50.0,
+     "ay": 62.0,
+     "tag": "feet",
+     "charN": 2020
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 50.0,
+     "ax": 50.0,
+     "ay": 59.0,
+     "tag": "feet",
+     "charN": 1470
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 37.0,
+     "ax": 37.0,
+     "ay": 59.0,
+     "tag": "feet",
+     "charN": 728
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 27.5,
+     "ax": 27.5,
+     "ay": 61.0,
+     "tag": "feet",
+     "charN": 778
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 25.5,
+     "ax": 25.5,
+     "ay": 59.0,
+     "tag": "feet",
+     "charN": 761
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\naruto_v2\\gif\\鸣人连弹本体追击\\naruto_combo_pursuit.png",
+   "json": "D:/NarutoTactics\\work\\naruto_v2\\gif\\鸣人连弹本体追击\\naruto_combo_pursuit.json"
+  }
+ ],
+ "notes": [],
+ "review": "D:/NarutoTactics\\work\\naruto_v2\\gif\\鸣人连弹本体追击\\align_review.png"
+}

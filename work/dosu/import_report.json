@@ -1,0 +1,1416 @@
+{
+ "key": "dosu",
+ "name": "托斯·砧",
+ "slice": {
+  "src": "C:/Users/98036/Downloads/多斯.png",
+  "size": [
+   782,
+   1173
+  ],
+  "bg": [
+   0,
+   128,
+   0
+  ],
+  "thresh": 22,
+  "params": {
+   "custom": "sound_trio_selected_actions"
+  },
+  "labels": [],
+  "art": [
+   {
+    "x0": 263,
+    "y0": 28,
+    "x1": 426,
+    "y1": 124,
+    "area": 15648
+   }
+  ],
+  "blocks": [
+   {
+    "name": "idle",
+    "label": null,
+    "bands": [
+     [
+      200,
+      244
+     ]
+    ],
+    "frames": [
+     [
+      28,
+      200,
+      68,
+      243
+     ],
+     [
+      74,
+      200,
+      113,
+      243
+     ],
+     [
+      123,
+      200,
+      163,
+      243
+     ],
+     [
+      170,
+      200,
+      210,
+      244
+     ]
+    ],
+    "stats": {
+     "n": 4,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     220,
+     220,
+     260,
+     260
+    ]
+   },
+   {
+    "name": "move",
+    "label": null,
+    "bands": [
+     [
+      304,
+      356
+     ]
+    ],
+    "frames": [
+     [
+      335,
+      304,
+      386,
+      350
+     ],
+     [
+      399,
+      305,
+      449,
+      353
+     ],
+     [
+      460,
+      307,
+      511,
+      355
+     ],
+     [
+      521,
+      308,
+      572,
+      355
+     ],
+     [
+      581,
+      308,
+      632,
+      356
+     ]
+    ],
+    "stats": {
+     "n": 5,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     80,
+     80,
+     80,
+     80,
+     80
+    ]
+   },
+   {
+    "name": "attack",
+    "label": null,
+    "bands": [
+     [
+      939,
+      1055
+     ]
+    ],
+    "frames": [
+     [
+      20,
+      942,
+      67,
+      985
+     ],
+     [
+      97,
+      939,
+      180,
+      985
+     ],
+     [
+      194,
+      942,
+      291,
+      988
+     ],
+     [
+      309,
+      943,
+      418,
+      989
+     ],
+     [
+      13,
+      1007,
+      144,
+      1053
+     ],
+     [
+      159,
+      1007,
+      242,
+      1053
+     ],
+     [
+      302,
+      1009,
+      385,
+      1055
+     ]
+    ],
+    "stats": {
+     "n": 7,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     90,
+     80,
+     70,
+     70,
+     80,
+     110,
+     150
+    ]
+   },
+   {
+    "name": "special",
+    "label": null,
+    "bands": [
+     [
+      769,
+      819
+     ]
+    ],
+    "frames": [
+     [
+      12,
+      769,
+      95,
+      815
+     ],
+     [
+      104,
+      769,
+      193,
+      817
+     ],
+     [
+      193,
+      769,
+      245,
+      817
+     ],
+     [
+      256,
+      770,
+      334,
+      816
+     ],
+     [
+      339,
+      771,
+      401,
+      818
+     ],
+     [
+      409,
+      774,
+      465,
+      819
+     ]
+    ],
+    "stats": {
+     "n": 6,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     80,
+     90,
+     90,
+     80,
+     80,
+     110
+    ]
+   },
+   {
+    "name": "charge",
+    "label": null,
+    "bands": [
+     [
+      705,
+      754
+     ]
+    ],
+    "frames": [
+     [
+      18,
+      711,
+      65,
+      754
+     ],
+     [
+      73,
+      705,
+      112,
+      754
+     ],
+     [
+      123,
+      706,
+      162,
+      754
+     ],
+     [
+      172,
+      706,
+      211,
+      754
+     ],
+     [
+      223,
+      706,
+      262,
+      754
+     ],
+     [
+      274,
+      706,
+      313,
+      754
+     ],
+     [
+      324,
+      706,
+      363,
+      754
+     ]
+    ],
+    "stats": {
+     "n": 7,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     80,
+     80,
+     90,
+     90,
+     90,
+     100,
+     140
+    ]
+   },
+   {
+    "name": "ult",
+    "label": null,
+    "bands": [
+     [
+      829,
+      879
+     ]
+    ],
+    "frames": [
+     [
+      13,
+      830,
+      65,
+      874
+     ],
+     [
+      74,
+      831,
+      126,
+      874
+     ],
+     [
+      138,
+      832,
+      194,
+      877
+     ],
+     [
+      202,
+      830,
+      245,
+      877
+     ],
+     [
+      257,
+      830,
+      302,
+      877
+     ],
+     [
+      313,
+      829,
+      396,
+      878
+     ],
+     [
+      396,
+      829,
+      484,
+      878
+     ],
+     [
+      484,
+      829,
+      558,
+      878
+     ],
+     [
+      560,
+      832,
+      643,
+      878
+     ],
+     [
+      644,
+      833,
+      727,
+      879
+     ]
+    ],
+    "stats": {
+     "n": 10,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     70,
+     70,
+     70,
+     70,
+     80,
+     70,
+     70,
+     80,
+     100,
+     160
+    ]
+   },
+   {
+    "name": "hurt",
+    "label": null,
+    "bands": [
+     [
+      606,
+      658
+     ]
+    ],
+    "frames": [
+     [
+      23,
+      608,
+      71,
+      657
+     ],
+     [
+      88,
+      606,
+      126,
+      658
+     ],
+     [
+      146,
+      619,
+      202,
+      657
+     ]
+    ],
+    "stats": {
+     "n": 3,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     110,
+     110,
+     140
+    ]
+   },
+   {
+    "name": "faint",
+    "label": null,
+    "bands": [
+     [
+      626,
+      655
+     ]
+    ],
+    "frames": [
+     [
+      289,
+      626,
+      341,
+      655
+     ],
+     [
+      356,
+      630,
+      412,
+      654
+     ],
+     [
+      528,
+      626,
+      584,
+      650
+     ]
+    ],
+    "stats": {
+     "n": 3,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     140,
+     220,
+     320
+    ]
+   }
+  ],
+  "counts": [
+   4,
+   5,
+   7,
+   6,
+   7,
+   10,
+   3,
+   3
+  ],
+  "warnings": []
+ },
+ "align": {
+  "src": "C:\\Users\\98036\\Downloads\\多斯.png",
+  "out": "D:\\NarutoTactics\\work\\dosu\\aligned",
+  "prefix": "dosu_",
+  "palette": {
+   "base": "idle",
+   "colors": 30,
+   "list": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     35,
+     40,
+     43
+    ],
+    [
+     53,
+     60,
+     68
+    ],
+    [
+     61,
+     59,
+     73
+    ],
+    [
+     74,
+     77,
+     86
+    ],
+    [
+     75,
+     74,
+     80
+    ],
+    [
+     76,
+     71,
+     77
+    ],
+    [
+     76,
+     71,
+     78
+    ],
+    [
+     82,
+     57,
+     107
+    ],
+    [
+     86,
+     90,
+     99
+    ],
+    [
+     115,
+     113,
+     115
+    ],
+    [
+     117,
+     116,
+     122
+    ],
+    [
+     118,
+     113,
+     120
+    ],
+    [
+     123,
+     99,
+     140
+    ],
+    [
+     125,
+     120,
+     126
+    ],
+    [
+     130,
+     129,
+     135
+    ],
+    [
+     132,
+     107,
+     82
+    ],
+    [
+     140,
+     123,
+     156
+    ],
+    [
+     154,
+     158,
+     167
+    ],
+    [
+     163,
+     161,
+     166
+    ],
+    [
+     165,
+     99,
+     24
+    ],
+    [
+     175,
+     179,
+     188
+    ],
+    [
+     189,
+     165,
+     132
+    ],
+    [
+     190,
+     191,
+     196
+    ],
+    [
+     198,
+     173,
+     214
+    ],
+    [
+     255,
+     156,
+     90
+    ],
+    [
+     255,
+     206,
+     115
+    ],
+    [
+     255,
+     214,
+     214
+    ],
+    [
+     255,
+     255,
+     206
+    ],
+    [
+     255,
+     255,
+     231
+    ]
+   ]
+  },
+  "facing": {
+   "verdict": {
+    "facing": "right",
+    "confidence": "low",
+    "score": 156.17,
+    "conflict": true,
+    "limbScore": 156.17,
+    "faceScore": -18.0,
+    "face": {
+     "score": -0.261,
+     "skinN": 39,
+     "valid": 4,
+     "used": true,
+     "voteScore": -18.0
+    },
+    "notes": [
+     "肢体信号与脸部信号冲突：已按肢体动作判定，请目视预览确认或 --facing 覆盖"
+    ]
+   },
+   "limb": [
+    {
+     "name": "move",
+     "bias": 8.9,
+     "topBias": 8.0,
+     "allBias": 9.8,
+     "n": 5,
+     "valid": 5,
+     "span": 50.0,
+     "used": true,
+     "voteScore": 11.12
+    },
+    {
+     "name": "attack",
+     "bias": 42.79,
+     "topBias": 49.0,
+     "allBias": 36.57,
+     "n": 7,
+     "valid": 7,
+     "span": 112.0,
+     "used": true,
+     "voteScore": 74.88
+    },
+    {
+     "name": "ult",
+     "bias": 28.07,
+     "topBias": 36.33,
+     "allBias": 19.8,
+     "n": 10,
+     "valid": 10,
+     "span": 77.0,
+     "used": true,
+     "voteScore": 70.17
+    }
+   ],
+   "source": "auto",
+   "mirrored": false,
+   "post": {
+    "facing": "right",
+    "confidence": "low",
+    "score": 156.17,
+    "conflict": true,
+    "limbScore": 156.17,
+    "faceScore": -18.0,
+    "face": {
+     "score": -0.261,
+     "skinN": 39,
+     "valid": 4,
+     "used": true,
+     "voteScore": -18.0
+    },
+    "notes": [
+     "肢体信号与脸部信号冲突：已按肢体动作判定，请目视预览确认或 --facing 覆盖"
+    ]
+   }
+  },
+  "blocks": [
+   {
+    "name": "idle",
+    "fullName": "dosu_idle",
+    "mode": "ground",
+    "mirrored": false,
+    "meta": {
+     "w": 50,
+     "h": 46,
+     "n": 4,
+     "dir": "units",
+     "anchor": [
+      25.0,
+      45
+     ],
+     "ch": 44,
+     "durs": [
+      220,
+      220,
+      260,
+      260
+     ],
+     "fps": 4.17
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 16.0,
+      "ax": 16.0,
+      "ay": 43.0,
+      "tag": "feet",
+      "charN": 1241
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 16.0,
+      "ax": 16.0,
+      "ay": 43.0,
+      "tag": "feet",
+      "charN": 1212
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 17.5,
+      "ax": 17.5,
+      "ay": 43.0,
+      "tag": "feet",
+      "charN": 1308
+     },
+     {
+      "i": 3,
+      "rootRelLeft": 18.0,
+      "ax": 18.0,
+      "ay": 44.0,
+      "tag": "feet",
+      "charN": 1371
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_idle.png",
+    "json": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_idle.json"
+   },
+   {
+    "name": "move",
+    "fullName": "dosu_move",
+    "mode": "centroid",
+    "mirrored": false,
+    "meta": {
+     "w": 58,
+     "h": 50,
+     "n": 5,
+     "dir": "units",
+     "anchor": [
+      29.0,
+      49
+     ],
+     "ch": 48,
+     "durs": [
+      80,
+      80,
+      80,
+      80,
+      80
+     ],
+     "fps": 12.5
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 23.2,
+      "ax": 23.2,
+      "ay": 46.0,
+      "tag": "charC",
+      "charN": 1029
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 23.0,
+      "ax": 23.0,
+      "ay": 48.0,
+      "tag": "charC",
+      "charN": 998
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 23.1,
+      "ax": 23.1,
+      "ay": 48.0,
+      "tag": "charC",
+      "charN": 1058
+     },
+     {
+      "i": 3,
+      "rootRelLeft": 23.8,
+      "ax": 23.8,
+      "ay": 47.0,
+      "tag": "charC",
+      "charN": 1020
+     },
+     {
+      "i": 4,
+      "rootRelLeft": 23.7,
+      "ax": 23.7,
+      "ay": 48.0,
+      "tag": "charC",
+      "charN": 1006
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_move.png",
+    "json": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_move.json"
+   },
+   {
+    "name": "attack",
+    "fullName": "dosu_attack",
+    "mode": "ground",
+    "mirrored": false,
+    "meta": {
+     "w": 176,
+     "h": 48,
+     "n": 7,
+     "dir": "units",
+     "anchor": [
+      88.0,
+      47
+     ],
+     "ch": 46,
+     "durs": [
+      90,
+      80,
+      70,
+      70,
+      80,
+      110,
+      150
+     ],
+     "fps": 10.77
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 24.5,
+      "ax": 24.5,
+      "ay": 43.0,
+      "tag": "feet",
+      "charN": 1383
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 23.5,
+      "ax": 23.5,
+      "ay": 46.0,
+      "tag": "feet",
+      "charN": 1889
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 23.5,
+      "ax": 23.5,
+      "ay": 46.0,
+      "tag": "feet",
+      "charN": 1858
+     },
+     {
+      "i": 3,
+      "rootRelLeft": 23.5,
+      "ax": 23.5,
+      "ay": 46.0,
+      "tag": "feet",
+      "charN": 1923
+     },
+     {
+      "i": 4,
+      "rootRelLeft": 44.0,
+      "ax": 44.0,
+      "ay": 46.0,
+      "tag": "feet",
+      "charN": 1998
+     },
+     {
+      "i": 5,
+      "rootRelLeft": 23.5,
+      "ax": 23.5,
+      "ay": 46.0,
+      "tag": "feet",
+      "charN": 1872
+     },
+     {
+      "i": 6,
+      "rootRelLeft": 23.5,
+      "ax": 23.5,
+      "ay": 46.0,
+      "tag": "feet",
+      "charN": 1903
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_attack.png",
+    "json": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_attack.json"
+   },
+   {
+    "name": "special",
+    "fullName": "dosu_special",
+    "mode": "ground",
+    "mirrored": false,
+    "meta": {
+     "w": 122,
+     "h": 50,
+     "n": 6,
+     "dir": "units",
+     "anchor": [
+      61.0,
+      49
+     ],
+     "ch": 48,
+     "durs": [
+      80,
+      90,
+      90,
+      80,
+      80,
+      110
+     ],
+     "fps": 11.32
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 23.5,
+      "ax": 23.5,
+      "ay": 46.0,
+      "tag": "feet",
+      "charN": 1923
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 44.5,
+      "ax": 44.5,
+      "ay": 48.0,
+      "tag": "feet",
+      "charN": 2216
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 20.5,
+      "ax": 20.5,
+      "ay": 48.0,
+      "tag": "feet",
+      "charN": 1573
+     },
+     {
+      "i": 3,
+      "rootRelLeft": 23.5,
+      "ax": 23.5,
+      "ay": 46.0,
+      "tag": "feet",
+      "charN": 1982
+     },
+     {
+      "i": 4,
+      "rootRelLeft": 24.0,
+      "ax": 24.0,
+      "ay": 47.0,
+      "tag": "feet",
+      "charN": 1789
+     },
+     {
+      "i": 5,
+      "rootRelLeft": 21.5,
+      "ax": 21.5,
+      "ay": 45.0,
+      "tag": "feet",
+      "charN": 1624
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_special.png",
+    "json": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_special.json"
+   },
+   {
+    "name": "charge",
+    "fullName": "dosu_charge",
+    "mode": "ground",
+    "mirrored": false,
+    "meta": {
+     "w": 52,
+     "h": 51,
+     "n": 7,
+     "dir": "units",
+     "anchor": [
+      26.0,
+      50
+     ],
+     "ch": 49,
+     "durs": [
+      80,
+      80,
+      90,
+      90,
+      90,
+      100,
+      140
+     ],
+     "fps": 10.45
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 24.5,
+      "ax": 24.5,
+      "ay": 43.0,
+      "tag": "feet",
+      "charN": 1383
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 22.5,
+      "ax": 22.5,
+      "ay": 49.0,
+      "tag": "feet",
+      "charN": 1425
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 22.5,
+      "ax": 22.5,
+      "ay": 48.0,
+      "tag": "feet",
+      "charN": 1356
+     },
+     {
+      "i": 3,
+      "rootRelLeft": 22.5,
+      "ax": 22.5,
+      "ay": 48.0,
+      "tag": "feet",
+      "charN": 1356
+     },
+     {
+      "i": 4,
+      "rootRelLeft": 22.5,
+      "ax": 22.5,
+      "ay": 48.0,
+      "tag": "feet",
+      "charN": 1356
+     },
+     {
+      "i": 5,
+      "rootRelLeft": 22.5,
+      "ax": 22.5,
+      "ay": 48.0,
+      "tag": "feet",
+      "charN": 1356
+     },
+     {
+      "i": 6,
+      "rootRelLeft": 22.5,
+      "ax": 22.5,
+      "ay": 48.0,
+      "tag": "feet",
+      "charN": 1356
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_charge.png",
+    "json": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_charge.json"
+   },
+   {
+    "name": "ult",
+    "fullName": "dosu_ult",
+    "mode": "ground",
+    "mirrored": false,
+    "meta": {
+     "w": 122,
+     "h": 49,
+     "n": 10,
+     "dir": "units",
+     "anchor": [
+      61.0,
+      48
+     ],
+     "ch": 47,
+     "durs": [
+      70,
+      70,
+      70,
+      70,
+      80,
+      70,
+      70,
+      80,
+      100,
+      160
+     ],
+     "fps": 11.9
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 21.0,
+      "ax": 21.0,
+      "ay": 44.0,
+      "tag": "feet",
+      "charN": 1639
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 21.5,
+      "ax": 21.5,
+      "ay": 43.0,
+      "tag": "feet",
+      "charN": 1572
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 21.5,
+      "ax": 21.5,
+      "ay": 45.0,
+      "tag": "feet",
+      "charN": 1624
+     },
+     {
+      "i": 3,
+      "rootRelLeft": 23.5,
+      "ax": 23.5,
+      "ay": 47.0,
+      "tag": "feet",
+      "charN": 1454
+     },
+     {
+      "i": 4,
+      "rootRelLeft": 24.0,
+      "ax": 24.0,
+      "ay": 47.0,
+      "tag": "feet",
+      "charN": 1541
+     },
+     {
+      "i": 5,
+      "rootRelLeft": 41.5,
+      "ax": 41.5,
+      "ay": 46.0,
+      "tag": "feet",
+      "charN": 1891
+     },
+     {
+      "i": 6,
+      "rootRelLeft": 44.0,
+      "ax": 44.0,
+      "ay": 49.0,
+      "tag": "feet",
+      "charN": 1951
+     },
+     {
+      "i": 7,
+      "rootRelLeft": 19.0,
+      "ax": 19.0,
+      "ay": 49.0,
+      "tag": "feet",
+      "charN": 1830
+     },
+     {
+      "i": 8,
+      "rootRelLeft": 23.5,
+      "ax": 23.5,
+      "ay": 46.0,
+      "tag": "feet",
+      "charN": 1929
+     },
+     {
+      "i": 9,
+      "rootRelLeft": 23.5,
+      "ax": 23.5,
+      "ay": 46.0,
+      "tag": "feet",
+      "charN": 1923
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_ult.png",
+    "json": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_ult.json"
+   },
+   {
+    "name": "hurt",
+    "fullName": "dosu_hurt",
+    "mode": "ground",
+    "mirrored": false,
+    "meta": {
+     "w": 68,
+     "h": 54,
+     "n": 3,
+     "dir": "units",
+     "anchor": [
+      34.0,
+      53
+     ],
+     "ch": 52,
+     "durs": [
+      110,
+      110,
+      140
+     ],
+     "fps": 8.33
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 22.5,
+      "ax": 22.5,
+      "ay": 49.0,
+      "tag": "feet",
+      "charN": 1425
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 18.5,
+      "ax": 18.5,
+      "ay": 52.0,
+      "tag": "feet",
+      "charN": 1434
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 23.0,
+      "ax": 23.0,
+      "ay": 38.0,
+      "tag": "feet",
+      "charN": 1314
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_hurt.png",
+    "json": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_hurt.json"
+   },
+   {
+    "name": "faint",
+    "fullName": "dosu_faint",
+    "mode": "ground",
+    "mirrored": false,
+    "meta": {
+     "w": 66,
+     "h": 31,
+     "n": 3,
+     "dir": "units",
+     "anchor": [
+      33.0,
+      30
+     ],
+     "ch": 29,
+     "durs": [
+      140,
+      220,
+      320
+     ],
+     "fps": 4.41
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 22.0,
+      "ax": 22.0,
+      "ay": 29.0,
+      "tag": "feet",
+      "charN": 1036
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 24.5,
+      "ax": 24.5,
+      "ay": 24.0,
+      "tag": "feet",
+      "charN": 942
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 24.5,
+      "ax": 24.5,
+      "ay": 24.0,
+      "tag": "feet",
+      "charN": 816
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_faint.png",
+    "json": "D:/NarutoTactics\\work\\dosu\\aligned\\dosu_faint.json"
+   }
+  ],
+  "notes": [],
+  "review": "D:/NarutoTactics\\work\\dosu\\aligned\\align_review.png"
+ },
+ "art": {
+  "tachie": null,
+  "cutin": {
+   "src_box": [
+    263,
+    28,
+    426,
+    124
+   ],
+   "pixel_size": [
+    163,
+    96
+   ],
+   "scale": 3,
+   "out_size": [
+    489,
+    288
+   ],
+   "file": "assets/img/cutins/cutin_dosu.png"
+  },
+  "portrait": {
+   "src_box": [
+    263,
+    28,
+    426,
+    124
+   ],
+   "pixel_size": [
+    163,
+    96
+   ],
+   "scale": 2,
+   "out_size": [
+    480,
+    480
+   ],
+   "file": "assets/img/portraits/dosu.png"
+  },
+  "avatar": {
+   "head_size": [
+    163,
+    96
+   ],
+   "out_size": [
+    160,
+    160
+   ],
+   "file": "assets/img/avatars/dosu.png"
+  },
+  "notes": [
+   "art 自动映射: cutin=[263,28,426,124]"
+  ]
+ }
+}

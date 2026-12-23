@@ -1,0 +1,61 @@
+{
+  "modules": "ice_spikes_modules.mjs",
+  "effects": [
+    {
+      "name": "fx_ice_spikes",
+      "preset": {
+        "id": "ice_spikes",
+        "globals": {
+          "canvas_w": 240,
+          "canvas_h": 220,
+          "frames": 36,
+          "fps": 30,
+          "origin_x": 0.5,
+          "origin_y": 0.8,
+          "theme": "custom",
+          "palette_main": [
+            "#06182e",
+            "#0c3253",
+            "#14557f",
+            "#1e7fb0",
+            "#3aa8d8",
+            "#7ad4f6",
+            "#c6f0ff",
+            "#ffffff"
+          ],
+          "palette_accent": [
+            "#0a2038",
+            "#123a5c",
+            "#1c5e8c",
+            "#2e8aba",
+            "#58bce6",
+            "#9be0fa",
+            "#d8f6ff",
+            "#ffffff"
+          ],
+          "palette_smoke": "water",
+          "outline": "none",
+          "dissolve": "translucent",
+          "cleanup": false
+        },
+        "layers": [
+          {
+            "module": "ice_spikes",
+            "name": "交叉冰刺",
+            "palette_slot": "main",
+            "follow_dir": false,
+            "params": {
+              "width": 11.5,
+              "spread": 1.0,
+              "shards": 6,
+              "glow": 1.0
+            }
+          }
+        ]
+      },
+      "seed": 7,
+      "pad": 6,
+      "trimEmpty": true
+    }
+  ]
+}

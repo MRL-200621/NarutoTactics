@@ -1,0 +1,494 @@
+{
+ "src": "D:\\BaiduNetdiskDownload\\忍界战旗素材\\我爱罗\\我爱罗尾兽化.png",
+ "out": "D:\\NarutoTactics\\work\\gaara_beast\\aligned",
+ "prefix": "gaara_beast_",
+ "palette": {
+  "base": "idle",
+  "colors": 31,
+  "list": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    8,
+    8,
+    16
+   ],
+   [
+    39,
+    41,
+    42
+   ],
+   [
+    64,
+    24,
+    24
+   ],
+   [
+    65,
+    65,
+    65
+   ],
+   [
+    74,
+    57,
+    57
+   ],
+   [
+    84,
+    85,
+    85
+   ],
+   [
+    96,
+    16,
+    8
+   ],
+   [
+    98,
+    73,
+    72
+   ],
+   [
+    107,
+    82,
+    57
+   ],
+   [
+    129,
+    92,
+    100
+   ],
+   [
+    132,
+    85,
+    71
+   ],
+   [
+    135,
+    147,
+    135
+   ],
+   [
+    141,
+    106,
+    104
+   ],
+   [
+    143,
+    106,
+    81
+   ],
+   [
+    165,
+    107,
+    90
+   ],
+   [
+    170,
+    122,
+    98
+   ],
+   [
+    173,
+    132,
+    90
+   ],
+   [
+    184,
+    140,
+    109
+   ],
+   [
+    186,
+    186,
+    186
+   ],
+   [
+    201,
+    150,
+    113
+   ],
+   [
+    204,
+    154,
+    147
+   ],
+   [
+    213,
+    197,
+    170
+   ],
+   [
+    216,
+    40,
+    40
+   ],
+   [
+    219,
+    176,
+    148
+   ],
+   [
+    237,
+    186,
+    168
+   ],
+   [
+    250,
+    155,
+    90
+   ],
+   [
+    251,
+    209,
+    204
+   ],
+   [
+    251,
+    251,
+    247
+   ],
+   [
+    253,
+    204,
+    114
+   ],
+   [
+    255,
+    255,
+    0
+   ]
+  ]
+ },
+ "facing": {
+  "verdict": {
+   "facing": "right",
+   "confidence": "high",
+   "score": 47.69,
+   "conflict": false,
+   "limbScore": 47.69,
+   "faceScore": 0.0,
+   "face": {
+    "score": 0.02,
+    "skinN": 172,
+    "valid": 4,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  },
+  "limb": [
+   {
+    "name": "move",
+    "bias": 12.0,
+    "topBias": 12.0,
+    "allBias": 11.33,
+    "n": 3,
+    "valid": 3,
+    "span": 70.0,
+    "used": true,
+    "voteScore": 9.0
+   },
+   {
+    "name": "attack",
+    "bias": 22.11,
+    "topBias": 36.5,
+    "allBias": 7.71,
+    "n": 7,
+    "valid": 7,
+    "span": 126.5,
+    "used": true,
+    "voteScore": 38.69
+   }
+  ],
+  "source": "manual",
+  "mirrored": false,
+  "post": {
+   "facing": "right",
+   "confidence": "high",
+   "score": 47.69,
+   "conflict": false,
+   "limbScore": 47.69,
+   "faceScore": 0.0,
+   "face": {
+    "score": 0.02,
+    "skinN": 172,
+    "valid": 4,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  }
+ },
+ "blocks": [
+  {
+   "name": "idle",
+   "fullName": "gaara_beast_idle",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 80,
+    "h": 67,
+    "n": 4,
+    "dir": "units",
+    "anchor": [
+     40.0,
+     66
+    ],
+    "ch": 65,
+    "durs": [
+     220,
+     220,
+     240,
+     240
+    ],
+    "fps": 4.35
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 37.0,
+     "ax": 37.0,
+     "ay": 63.0,
+     "tag": "feet",
+     "charN": 2490
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 39.0,
+     "ax": 39.0,
+     "ay": 65.0,
+     "tag": "feet",
+     "charN": 2580
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 36.5,
+     "ax": 36.5,
+     "ay": 64.0,
+     "tag": "feet",
+     "charN": 2549
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 36.0,
+     "ax": 36.0,
+     "ay": 63.0,
+     "tag": "feet",
+     "charN": 2497
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\gaara_beast\\aligned\\gaara_beast_idle.png",
+   "json": "D:/NarutoTactics\\work\\gaara_beast\\aligned\\gaara_beast_idle.json"
+  },
+  {
+   "name": "move",
+   "fullName": "gaara_beast_move",
+   "mode": "centroid",
+   "mirrored": false,
+   "meta": {
+    "w": 78,
+    "h": 57,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     39.0,
+     55
+    ],
+    "ch": 54,
+    "durs": [
+     110,
+     110,
+     130
+    ],
+    "fps": 8.57
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 35.8,
+     "ax": 35.8,
+     "ay": 51.0,
+     "tag": "charC",
+     "charN": 1508
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 35.7,
+     "ax": 35.7,
+     "ay": 53.0,
+     "tag": "charC",
+     "charN": 1337
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 37.0,
+     "ax": 37.0,
+     "ay": 54.0,
+     "tag": "charC",
+     "charN": 1429
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\gaara_beast\\aligned\\gaara_beast_move.png",
+   "json": "D:/NarutoTactics\\work\\gaara_beast\\aligned\\gaara_beast_move.json"
+  },
+  {
+   "name": "attack",
+   "fullName": "gaara_beast_attack",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 230,
+    "h": 78,
+    "n": 7,
+    "dir": "units",
+    "anchor": [
+     115.0,
+     77
+    ],
+    "ch": 76,
+    "durs": [
+     90,
+     80,
+     80,
+     80,
+     85,
+     95,
+     120
+    ],
+    "fps": 11.11
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 37.0,
+     "ax": 37.0,
+     "ay": 76.0,
+     "tag": "feet",
+     "charN": 2459
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 47.0,
+     "ax": 47.0,
+     "ay": 73.0,
+     "tag": "feet",
+     "charN": 2550
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 36.5,
+     "ax": 36.5,
+     "ay": 64.0,
+     "tag": "feet",
+     "charN": 2870
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 36.0,
+     "ax": 36.0,
+     "ay": 63.0,
+     "tag": "feet",
+     "charN": 2497
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 37.0,
+     "ax": 37.0,
+     "ay": 63.0,
+     "tag": "feet",
+     "charN": 2490
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 39.0,
+     "ax": 39.0,
+     "ay": 65.0,
+     "tag": "feet",
+     "charN": 2580
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 36.0,
+     "ax": 36.0,
+     "ay": 63.0,
+     "tag": "feet",
+     "charN": 2497
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\gaara_beast\\aligned\\gaara_beast_attack.png",
+   "json": "D:/NarutoTactics\\work\\gaara_beast\\aligned\\gaara_beast_attack.json"
+  },
+  {
+   "name": "cast",
+   "fullName": "gaara_beast_cast",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 42,
+    "h": 64,
+    "n": 1,
+    "dir": "units",
+    "anchor": [
+     21.0,
+     63
+    ],
+    "ch": 62,
+    "durs": [
+     600
+    ],
+    "fps": 1.67
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 16.0,
+     "ax": 16.0,
+     "ay": 62.0,
+     "tag": "feet",
+     "charN": 1379
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\gaara_beast\\aligned\\gaara_beast_cast.png",
+   "json": "D:/NarutoTactics\\work\\gaara_beast\\aligned\\gaara_beast_cast.json"
+  },
+  {
+   "name": "hurt",
+   "fullName": "gaara_beast_hurt",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 106,
+    "h": 65,
+    "n": 1,
+    "dir": "units",
+    "anchor": [
+     53.0,
+     62
+    ],
+    "ch": 63,
+    "durs": [
+     300
+    ],
+    "fps": 3.33
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 51.5,
+     "ax": 51.5,
+     "ay": 61.0,
+     "tag": "feet",
+     "charN": 2084
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\gaara_beast\\aligned\\gaara_beast_hurt.png",
+   "json": "D:/NarutoTactics\\work\\gaara_beast\\aligned\\gaara_beast_hurt.json"
+  }
+ ],
+ "notes": [],
+ "review": "D:/NarutoTactics\\work\\gaara_beast\\aligned\\align_review.png"
+}

@@ -1,0 +1,30 @@
+{
+  "modules": "wind_blade_modules.mjs",
+  "effects": [
+    {
+      "name": "fx_wind_blade",
+      "preset": {
+        "id": "wind_blade",
+        "globals": {
+          "canvas_w": 240, "canvas_h": 140, "frames": 30, "fps": 30, "origin_x": 0.2, "origin_y": 0.56,
+          "theme": "custom",
+          "palette_main": ["#05231c", "#0b4034", "#13624e", "#1f8a6a", "#38b88e", "#6ee0b4", "#b4f6dc", "#f2fffa"],
+          "palette_accent": ["#0c2e28", "#165244", "#267a66", "#46ac90", "#7ad8bc", "#baf2e0", "#e6fff6", "#ffffff"],
+          "palette_smoke": "smoke",
+          "outline": "none", "dissolve": "translucent", "cleanup": false
+        },
+        "layers": [
+          { "module": "light", "name": "起手聚风", "palette_slot": "main", "t_end": 0.34, "params": { "radius": 30, "strength": 0.7, "tone": 0.6, "attack": 0.4 } },
+          { "module": "particles", "name": "聚风", "palette_slot": "accent", "t_end": 0.22, "follow_dir": false, "params": { "count": 16, "shape": "streak", "size": 1.4, "size_end": 0.8, "emit_shape": "circle", "emit_radius": 30, "flow": "gather", "speed": 60, "speed_random": 0.3, "emit_mode": "stream", "emit_time": 0.8, "life": 0.24, "streak_len": 0.6 } },
+          { "module": "crescent_blade", "name": "风刃", "palette_slot": "main", "params": { "target": 104, "radius": 30, "thickness": 0.42, "spin": 0.75, "charge_end": 0.16, "hit_time": 0.5, "glow": 0.55 } },
+          { "module": "particles", "name": "风之轨迹", "palette_slot": "accent", "t_start": 0.17, "t_end": 0.78, "follow_dir": false, "params": { "count": 22, "shape": "streak", "size": 1.6, "size_end": 0.6, "emit_shape": "box", "emit_radius": 12, "emit_height": 26, "squash": 0.6, "spread": 6, "angle_offset": 0, "speed": 240, "speed_random": 0.35, "drag": 1.4, "emit_mode": "stream", "emit_time": 0.35, "life": 0.32, "life_random": 0.2, "streak_len": 0.8, "fade_from": 0.5, "glow": 0.3, "glow_size": 4 } },
+          { "module": "light", "name": "命中闪光", "palette_slot": "accent", "t_start": 0.48, "t_end": 0.86, "offset_x": 104, "params": { "radius": 46, "strength": 0.95, "tone": 0.66, "attack": 0 } },
+          { "module": "burst", "name": "风爆星芒", "palette_slot": "main", "t_start": 0.47, "t_end": 0.88, "offset_x": 104, "params": { "rays": 10, "length": 36, "width": 4, "spread": 360, "length_random": 0.4, "angle_random": 0.35, "alternate": 0.3, "inner": 0.12, "easing": "out_expo", "ray_time": 0.82, "detach": 0.72, "flash": "star", "flash_size": 13, "flash_time": 0.34, "light": 0.7, "light_size": 32 } },
+          { "module": "ring", "name": "风环", "palette_slot": "accent", "t_start": 0.49, "t_end": 0.92, "offset_x": 104, "offset_y": 16, "follow_dir": false, "outline": false, "params": { "radius": 46, "width": 3.5, "thin": 0.72, "start": 0.14, "squash": 0.42, "rings": 2, "ring_delay": 0.26, "easing": "out_expo", "rim": 0.9 } },
+          { "module": "particles", "name": "碎叶", "palette_slot": "accent", "t_start": 0.49, "offset_x": 104, "offset_y": 6, "follow_dir": false, "params": { "count": 20, "shape": "shard", "size": 3.4, "size_end": 0.5, "emit_shape": "circle", "emit_radius": 10, "spread": 360, "speed": 150, "speed_random": 0.65, "drag": 2.3, "gravity": 130, "emit_mode": "burst", "life": 0.62, "life_random": 0.3, "cool": 0.2, "fade_from": 0.5, "flicker": 0.25, "flicker_from": 0.35, "flicker_rate": 3, "glow": 0.25, "glow_size": 4 } }
+        ]
+      },
+      "pad": 6, "trimEmpty": true
+    }
+  ]
+}

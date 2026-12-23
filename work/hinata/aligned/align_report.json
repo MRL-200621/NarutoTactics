@@ -1,0 +1,557 @@
+{
+ "src": "D:\\NarutoTactics\\work\\hinata\\hinata_raw.png",
+ "out": "D:\\NarutoTactics\\work\\hinata\\aligned",
+ "prefix": "hinata_",
+ "palette": {
+  "base": "idle",
+  "colors": 16,
+  "list": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    136
+   ],
+   [
+    0,
+    16,
+    32
+   ],
+   [
+    0,
+    72,
+    168
+   ],
+   [
+    64,
+    80,
+    120
+   ],
+   [
+    71,
+    103,
+    135
+   ],
+   [
+    80,
+    64,
+    56
+   ],
+   [
+    104,
+    48,
+    0
+   ],
+   [
+    168,
+    168,
+    168
+   ],
+   [
+    184,
+    152,
+    120
+   ],
+   [
+    192,
+    112,
+    64
+   ],
+   [
+    232,
+    200,
+    160
+   ],
+   [
+    240,
+    72,
+    48
+   ],
+   [
+    240,
+    208,
+    168
+   ],
+   [
+    240,
+    240,
+    0
+   ],
+   [
+    240,
+    240,
+    240
+   ]
+  ]
+ },
+ "facing": {
+  "verdict": {
+   "facing": "left",
+   "confidence": "medium",
+   "score": -16.0,
+   "conflict": false,
+   "limbScore": -16.0,
+   "faceScore": 0.0,
+   "face": {
+    "score": -0.055,
+    "skinN": 76,
+    "valid": 3,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  },
+  "limb": [
+   {
+    "name": "move",
+    "bias": -3.0,
+    "topBias": -3.0,
+    "allBias": -2.67,
+    "n": 3,
+    "valid": 3,
+    "span": 27.0,
+    "used": false,
+    "voteScore": 0.0
+   },
+   {
+    "name": "attack",
+    "bias": -16.0,
+    "topBias": -16.0,
+    "allBias": -16.0,
+    "n": 4,
+    "valid": 4,
+    "span": 45.0,
+    "used": true,
+    "voteScore": -16.0
+   }
+  ],
+  "source": "auto",
+  "mirrored": true,
+  "post": {
+   "facing": "right",
+   "confidence": "medium",
+   "score": 16.0,
+   "conflict": false,
+   "limbScore": 16.0,
+   "faceScore": 0.0,
+   "face": {
+    "score": 0.025,
+    "skinN": 76,
+    "valid": 3,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  }
+ },
+ "blocks": [
+  {
+   "name": "idle",
+   "fullName": "hinata_idle",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 36,
+    "h": 48,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     18.0,
+     47
+    ],
+    "ch": 46,
+    "durs": [
+     200,
+     190,
+     210
+    ],
+    "fps": 5.0
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 16.0,
+     "ax": 16.0,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 810
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 16.0,
+     "ax": 16.0,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 802
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 16.0,
+     "ax": 16.0,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 798
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\hinata\\aligned\\hinata_idle.png",
+   "json": "D:/NarutoTactics\\work\\hinata\\aligned\\hinata_idle.json"
+  },
+  {
+   "name": "move",
+   "fullName": "hinata_move",
+   "mode": "centroid",
+   "mirrored": true,
+   "meta": {
+    "w": 40,
+    "h": 44,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     20.0,
+     43
+    ],
+    "ch": 42,
+    "durs": [
+     90,
+     90,
+     100
+    ],
+    "fps": 10.71
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 12.5,
+     "ax": 12.5,
+     "ay": 46.0,
+     "tag": "charC",
+     "charN": 694
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 12.1,
+     "ax": 12.1,
+     "ay": 46.0,
+     "tag": "charC",
+     "charN": 661
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 12.4,
+     "ax": 12.4,
+     "ay": 46.0,
+     "tag": "charC",
+     "charN": 650
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\hinata\\aligned\\hinata_move.png",
+   "json": "D:/NarutoTactics\\work\\hinata\\aligned\\hinata_move.json"
+  },
+  {
+   "name": "hurt",
+   "fullName": "hinata_hurt",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 54,
+    "h": 45,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     27.0,
+     44
+    ],
+    "ch": 43,
+    "durs": [
+     120,
+     160,
+     220
+    ],
+    "fps": 6.0
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 13.5,
+     "ax": 13.5,
+     "ay": 47.0,
+     "tag": "feet",
+     "charN": 637
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 13.0,
+     "ax": 13.0,
+     "ay": 47.0,
+     "tag": "feet",
+     "charN": 606
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 14.0,
+     "ax": 14.0,
+     "ay": 47.0,
+     "tag": "feet",
+     "charN": 719
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\hinata\\aligned\\hinata_hurt.png",
+   "json": "D:/NarutoTactics\\work\\hinata\\aligned\\hinata_hurt.json"
+  },
+  {
+   "name": "attack",
+   "fullName": "hinata_attack",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 62,
+    "h": 43,
+    "n": 4,
+    "dir": "units",
+    "anchor": [
+     31.0,
+     42
+    ],
+    "ch": 41,
+    "durs": [
+     110,
+     110,
+     140,
+     180
+    ],
+    "fps": 7.41
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 19.0,
+     "ax": 19.0,
+     "ay": 46.0,
+     "tag": "feet",
+     "charN": 597
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 22.0,
+     "ax": 22.0,
+     "ay": 46.0,
+     "tag": "feet",
+     "charN": 579
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 30.0,
+     "ax": 30.0,
+     "ay": 46.0,
+     "tag": "feet",
+     "charN": 718
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 31.0,
+     "ax": 31.0,
+     "ay": 46.0,
+     "tag": "feet",
+     "charN": 609
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\hinata\\aligned\\hinata_attack.png",
+   "json": "D:/NarutoTactics\\work\\hinata\\aligned\\hinata_attack.json"
+  },
+  {
+   "name": "cast",
+   "fullName": "hinata_cast",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 44,
+    "h": 52,
+    "n": 7,
+    "dir": "units",
+    "anchor": [
+     22.0,
+     51
+    ],
+    "ch": 50,
+    "durs": [
+     90,
+     90,
+     90,
+     100,
+     100,
+     100,
+     140
+    ],
+    "fps": 9.86
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 18.0,
+     "ax": 18.0,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 773
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 20.5,
+     "ax": 20.5,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 798
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 11.5,
+     "ax": 11.5,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 714
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 12.5,
+     "ax": 12.5,
+     "ay": 53.0,
+     "tag": "feet",
+     "charN": 905
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 11.5,
+     "ax": 11.5,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 714
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 12.5,
+     "ax": 12.5,
+     "ay": 53.0,
+     "tag": "feet",
+     "charN": 905
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 11.5,
+     "ax": 11.5,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 714
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\hinata\\aligned\\hinata_cast.png",
+   "json": "D:/NarutoTactics\\work\\hinata\\aligned\\hinata_cast.json"
+  },
+  {
+   "name": "low",
+   "fullName": "hinata_low",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 36,
+    "h": 44,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     18.0,
+     43
+    ],
+    "ch": 42,
+    "durs": [
+     220,
+     210,
+     230
+    ],
+    "fps": 4.55
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 46.0,
+     "tag": "feet",
+     "charN": 694
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 46.0,
+     "tag": "feet",
+     "charN": 661
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 16.5,
+     "ax": 16.5,
+     "ay": 46.0,
+     "tag": "feet",
+     "charN": 650
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\hinata\\aligned\\hinata_low.png",
+   "json": "D:/NarutoTactics\\work\\hinata\\aligned\\hinata_low.json"
+  },
+  {
+   "name": "faint",
+   "fullName": "hinata_faint",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 52,
+    "h": 30,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     26.0,
+     29
+    ],
+    "ch": 28,
+    "durs": [
+     140,
+     160,
+     220
+    ],
+    "fps": 5.77
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 20.5,
+     "ax": 20.5,
+     "ay": 33.0,
+     "tag": "feet",
+     "charN": 646
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 25.0,
+     "ax": 25.0,
+     "ay": 33.0,
+     "tag": "feet",
+     "charN": 528
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 18.5,
+     "ax": 18.5,
+     "ay": 33.0,
+     "tag": "feet",
+     "charN": 472
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\hinata\\aligned\\hinata_faint.png",
+   "json": "D:/NarutoTactics\\work\\hinata\\aligned\\hinata_faint.json"
+  }
+ ],
+ "notes": [],
+ "review": "D:/NarutoTactics\\work\\hinata\\aligned\\align_review.png"
+}

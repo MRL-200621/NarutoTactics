@@ -1,0 +1,1957 @@
+{
+ "src": "D:\\NarutoTactics\\work\\shino\\shino_raw.png",
+ "out": "D:\\NarutoTactics\\work\\shino\\aligned",
+ "prefix": "shino_",
+ "palette": {
+  "base": "idle",
+  "colors": 190,
+  "list": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    142
+   ],
+   [
+    0,
+    0,
+    143
+   ],
+   [
+    0,
+    0,
+    144
+   ],
+   [
+    0,
+    1,
+    144
+   ],
+   [
+    0,
+    2,
+    2
+   ],
+   [
+    0,
+    2,
+    141
+   ],
+   [
+    0,
+    2,
+    144
+   ],
+   [
+    0,
+    2,
+    145
+   ],
+   [
+    0,
+    3,
+    141
+   ],
+   [
+    0,
+    8,
+    88
+   ],
+   [
+    0,
+    8,
+    89
+   ],
+   [
+    0,
+    8,
+    90
+   ],
+   [
+    0,
+    8,
+    91
+   ],
+   [
+    0,
+    9,
+    89
+   ],
+   [
+    0,
+    10,
+    88
+   ],
+   [
+    0,
+    10,
+    89
+   ],
+   [
+    0,
+    78,
+    176
+   ],
+   [
+    0,
+    79,
+    174
+   ],
+   [
+    0,
+    79,
+    175
+   ],
+   [
+    0,
+    79,
+    176
+   ],
+   [
+    0,
+    80,
+    174
+   ],
+   [
+    0,
+    80,
+    175
+   ],
+   [
+    0,
+    80,
+    176
+   ],
+   [
+    1,
+    1,
+    144
+   ],
+   [
+    1,
+    9,
+    90
+   ],
+   [
+    2,
+    0,
+    0
+   ],
+   [
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    144
+   ],
+   [
+    2,
+    4,
+    4
+   ],
+   [
+    2,
+    10,
+    91
+   ],
+   [
+    2,
+    80,
+    174
+   ],
+   [
+    2,
+    80,
+    176
+   ],
+   [
+    4,
+    2,
+    2
+   ],
+   [
+    8,
+    8,
+    8
+   ],
+   [
+    8,
+    8,
+    9
+   ],
+   [
+    8,
+    8,
+    10
+   ],
+   [
+    8,
+    9,
+    8
+   ],
+   [
+    8,
+    9,
+    9
+   ],
+   [
+    8,
+    9,
+    10
+   ],
+   [
+    8,
+    10,
+    8
+   ],
+   [
+    8,
+    11,
+    8
+   ],
+   [
+    8,
+    16,
+    16
+   ],
+   [
+    9,
+    8,
+    8
+   ],
+   [
+    9,
+    9,
+    8
+   ],
+   [
+    9,
+    9,
+    9
+   ],
+   [
+    9,
+    9,
+    10
+   ],
+   [
+    9,
+    10,
+    10
+   ],
+   [
+    10,
+    8,
+    8
+   ],
+   [
+    10,
+    9,
+    9
+   ],
+   [
+    10,
+    10,
+    10
+   ],
+   [
+    10,
+    11,
+    11
+   ],
+   [
+    11,
+    9,
+    9
+   ],
+   [
+    11,
+    10,
+    10
+   ],
+   [
+    11,
+    11,
+    11
+   ],
+   [
+    11,
+    12,
+    12
+   ],
+   [
+    12,
+    10,
+    10
+   ],
+   [
+    12,
+    13,
+    13
+   ],
+   [
+    33,
+    74,
+    82
+   ],
+   [
+    64,
+    24,
+    16
+   ],
+   [
+    70,
+    86,
+    94
+   ],
+   [
+    70,
+    89,
+    94
+   ],
+   [
+    71,
+    86,
+    94
+   ],
+   [
+    71,
+    87,
+    94
+   ],
+   [
+    71,
+    87,
+    95
+   ],
+   [
+    71,
+    88,
+    95
+   ],
+   [
+    71,
+    89,
+    94
+   ],
+   [
+    71,
+    89,
+    95
+   ],
+   [
+    72,
+    86,
+    94
+   ],
+   [
+    72,
+    87,
+    95
+   ],
+   [
+    72,
+    88,
+    94
+   ],
+   [
+    72,
+    88,
+    95
+   ],
+   [
+    72,
+    88,
+    96
+   ],
+   [
+    72,
+    89,
+    96
+   ],
+   [
+    72,
+    89,
+    97
+   ],
+   [
+    73,
+    87,
+    94
+   ],
+   [
+    73,
+    87,
+    95
+   ],
+   [
+    73,
+    88,
+    95
+   ],
+   [
+    73,
+    88,
+    96
+   ],
+   [
+    73,
+    89,
+    96
+   ],
+   [
+    73,
+    89,
+    97
+   ],
+   [
+    73,
+    90,
+    97
+   ],
+   [
+    73,
+    90,
+    98
+   ],
+   [
+    74,
+    88,
+    96
+   ],
+   [
+    74,
+    89,
+    96
+   ],
+   [
+    74,
+    90,
+    98
+   ],
+   [
+    80,
+    88,
+    96
+   ],
+   [
+    110,
+    47,
+    39
+   ],
+   [
+    110,
+    47,
+    40
+   ],
+   [
+    110,
+    48,
+    40
+   ],
+   [
+    110,
+    49,
+    39
+   ],
+   [
+    110,
+    50,
+    39
+   ],
+   [
+    111,
+    47,
+    40
+   ],
+   [
+    111,
+    48,
+    40
+   ],
+   [
+    111,
+    49,
+    39
+   ],
+   [
+    111,
+    49,
+    40
+   ],
+   [
+    111,
+    49,
+    41
+   ],
+   [
+    112,
+    48,
+    40
+   ],
+   [
+    112,
+    48,
+    41
+   ],
+   [
+    112,
+    48,
+    42
+   ],
+   [
+    112,
+    49,
+    41
+   ],
+   [
+    112,
+    49,
+    42
+   ],
+   [
+    112,
+    50,
+    42
+   ],
+   [
+    113,
+    49,
+    41
+   ],
+   [
+    114,
+    50,
+    42
+   ],
+   [
+    120,
+    120,
+    120
+   ],
+   [
+    120,
+    123,
+    120
+   ],
+   [
+    121,
+    121,
+    121
+   ],
+   [
+    121,
+    121,
+    123
+   ],
+   [
+    121,
+    123,
+    121
+   ],
+   [
+    122,
+    122,
+    122
+   ],
+   [
+    122,
+    122,
+    123
+   ],
+   [
+    122,
+    123,
+    122
+   ],
+   [
+    122,
+    123,
+    123
+   ],
+   [
+    123,
+    121,
+    121
+   ],
+   [
+    123,
+    122,
+    121
+   ],
+   [
+    123,
+    122,
+    122
+   ],
+   [
+    123,
+    123,
+    122
+   ],
+   [
+    123,
+    123,
+    123
+   ],
+   [
+    123,
+    124,
+    124
+   ],
+   [
+    124,
+    123,
+    123
+   ],
+   [
+    124,
+    124,
+    124
+   ],
+   [
+    124,
+    125,
+    125
+   ],
+   [
+    125,
+    126,
+    126
+   ],
+   [
+    136,
+    48,
+    0
+   ],
+   [
+    141,
+    172,
+    172
+   ],
+   [
+    141,
+    173,
+    173
+   ],
+   [
+    141,
+    175,
+    172
+   ],
+   [
+    141,
+    175,
+    173
+   ],
+   [
+    142,
+    173,
+    173
+   ],
+   [
+    142,
+    174,
+    174
+   ],
+   [
+    142,
+    175,
+    173
+   ],
+   [
+    142,
+    175,
+    174
+   ],
+   [
+    143,
+    173,
+    173
+   ],
+   [
+    143,
+    174,
+    174
+   ],
+   [
+    143,
+    174,
+    175
+   ],
+   [
+    143,
+    175,
+    175
+   ],
+   [
+    143,
+    175,
+    176
+   ],
+   [
+    143,
+    176,
+    174
+   ],
+   [
+    143,
+    176,
+    175
+   ],
+   [
+    144,
+    174,
+    173
+   ],
+   [
+    144,
+    174,
+    174
+   ],
+   [
+    144,
+    175,
+    175
+   ],
+   [
+    144,
+    175,
+    176
+   ],
+   [
+    144,
+    176,
+    175
+   ],
+   [
+    144,
+    176,
+    176
+   ],
+   [
+    145,
+    176,
+    176
+   ],
+   [
+    145,
+    177,
+    177
+   ],
+   [
+    146,
+    178,
+    178
+   ],
+   [
+    150,
+    150,
+    158
+   ],
+   [
+    152,
+    152,
+    160
+   ],
+   [
+    188,
+    125,
+    125
+   ],
+   [
+    188,
+    128,
+    126
+   ],
+   [
+    190,
+    126,
+    126
+   ],
+   [
+    190,
+    127,
+    127
+   ],
+   [
+    190,
+    128,
+    126
+   ],
+   [
+    190,
+    128,
+    128
+   ],
+   [
+    191,
+    127,
+    127
+   ],
+   [
+    191,
+    128,
+    128
+   ],
+   [
+    192,
+    128,
+    128
+   ],
+   [
+    195,
+    186,
+    173
+   ],
+   [
+    197,
+    187,
+    172
+   ],
+   [
+    197,
+    187,
+    173
+   ],
+   [
+    198,
+    187,
+    172
+   ],
+   [
+    198,
+    188,
+    173
+   ],
+   [
+    208,
+    120,
+    72
+   ],
+   [
+    211,
+    245,
+    243
+   ],
+   [
+    212,
+    243,
+    243
+   ],
+   [
+    212,
+    244,
+    244
+   ],
+   [
+    212,
+    246,
+    243
+   ],
+   [
+    213,
+    245,
+    245
+   ],
+   [
+    213,
+    246,
+    244
+   ],
+   [
+    213,
+    246,
+    245
+   ],
+   [
+    214,
+    244,
+    244
+   ],
+   [
+    214,
+    245,
+    245
+   ],
+   [
+    214,
+    246,
+    246
+   ],
+   [
+    214,
+    247,
+    246
+   ],
+   [
+    215,
+    246,
+    246
+   ],
+   [
+    215,
+    246,
+    247
+   ],
+   [
+    215,
+    247,
+    246
+   ],
+   [
+    215,
+    247,
+    247
+   ],
+   [
+    215,
+    248,
+    247
+   ],
+   [
+    216,
+    247,
+    247
+   ],
+   [
+    216,
+    248,
+    248
+   ],
+   [
+    218,
+    218,
+    223
+   ],
+   [
+    218,
+    219,
+    224
+   ],
+   [
+    219,
+    219,
+    224
+   ],
+   [
+    240,
+    200,
+    168
+   ],
+   [
+    248,
+    248,
+    248
+   ]
+  ]
+ },
+ "facing": {
+  "verdict": {
+   "facing": "right",
+   "confidence": "high",
+   "score": 28.62,
+   "conflict": false,
+   "limbScore": 28.62,
+   "faceScore": 0.0,
+   "face": {
+    "score": 0.047,
+    "skinN": 19,
+    "valid": 3,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  },
+  "limb": [
+   {
+    "name": "move",
+    "bias": -6.08,
+    "topBias": -12.5,
+    "allBias": 0.33,
+    "n": 6,
+    "valid": 6,
+    "span": 48.0,
+    "used": true,
+    "voteScore": -9.12
+   },
+   {
+    "name": "attack",
+    "bias": 16.06,
+    "topBias": 25.0,
+    "allBias": 7.12,
+    "n": 8,
+    "valid": 8,
+    "span": 65.0,
+    "used": true,
+    "voteScore": 32.12
+   },
+   {
+    "name": "skill1",
+    "bias": 5.62,
+    "topBias": 8.0,
+    "allBias": 3.25,
+    "n": 4,
+    "valid": 4,
+    "span": 61.0,
+    "used": true,
+    "voteScore": 5.62
+   }
+  ],
+  "source": "manual",
+  "mirrored": false,
+  "post": {
+   "facing": "right",
+   "confidence": "high",
+   "score": 28.62,
+   "conflict": false,
+   "limbScore": 28.62,
+   "faceScore": 0.0,
+   "face": {
+    "score": 0.047,
+    "skinN": 19,
+    "valid": 3,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  }
+ },
+ "blocks": [
+  {
+   "name": "idle",
+   "fullName": "shino_idle",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 30,
+    "h": 59,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     15.0,
+     58
+    ],
+    "ch": 57,
+    "durs": [
+     240,
+     220,
+     260
+    ],
+    "fps": 4.17
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 13.5,
+     "ax": 13.5,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 954
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 13.5,
+     "ax": 13.5,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 946
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 13.5,
+     "ax": 13.5,
+     "ay": 56.0,
+     "tag": "feet",
+     "charN": 939
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shino\\aligned\\shino_idle.png",
+   "json": "D:/NarutoTactics\\work\\shino\\aligned\\shino_idle.json"
+  },
+  {
+   "name": "move",
+   "fullName": "shino_move",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 64,
+    "h": 52,
+    "n": 6,
+    "dir": "units",
+    "anchor": [
+     32.0,
+     51
+    ],
+    "ch": 50,
+    "durs": [
+     80,
+     80,
+     80,
+     80,
+     80,
+     95
+    ],
+    "fps": 12.12
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 17.5,
+     "ax": 17.5,
+     "ay": 46.0,
+     "tag": "feet",
+     "charN": 884
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 13.0,
+     "ax": 13.0,
+     "ay": 48.0,
+     "tag": "feet",
+     "charN": 819
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 46.0,
+     "tag": "feet",
+     "charN": 936
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 19.5,
+     "ax": 19.5,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 889
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 13.0,
+     "ax": 13.0,
+     "ay": 47.0,
+     "tag": "feet",
+     "charN": 843
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 46.0,
+     "tag": "feet",
+     "charN": 894
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shino\\aligned\\shino_move.png",
+   "json": "D:/NarutoTactics\\work\\shino\\aligned\\shino_move.json"
+  },
+  {
+   "name": "attack",
+   "fullName": "shino_attack",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 98,
+    "h": 60,
+    "n": 8,
+    "dir": "units",
+    "anchor": [
+     49.0,
+     59
+    ],
+    "ch": 58,
+    "durs": [
+     70,
+     60,
+     70,
+     130,
+     80,
+     70,
+     80,
+     110
+    ],
+    "fps": 11.94
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 21.0,
+     "ax": 21.0,
+     "ay": 54.0,
+     "tag": "feet",
+     "charN": 1020
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 29.0,
+     "ax": 29.0,
+     "ay": 56.0,
+     "tag": "feet",
+     "charN": 1203
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 34.0,
+     "ax": 34.0,
+     "ay": 58.0,
+     "tag": "feet",
+     "charN": 1184
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 26.0,
+     "ax": 26.0,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 1588
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 14.5,
+     "ax": 14.5,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 1510
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 14.5,
+     "ax": 14.5,
+     "ay": 56.0,
+     "tag": "feet",
+     "charN": 1323
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 14.0,
+     "ax": 14.0,
+     "ay": 56.0,
+     "tag": "feet",
+     "charN": 1155
+    },
+    {
+     "i": 7,
+     "rootRelLeft": 14.0,
+     "ax": 14.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1136
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shino\\aligned\\shino_attack.png",
+   "json": "D:/NarutoTactics\\work\\shino\\aligned\\shino_attack.json"
+  },
+  {
+   "name": "cast",
+   "fullName": "shino_cast",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 52,
+    "h": 62,
+    "n": 6,
+    "dir": "units",
+    "anchor": [
+     26.0,
+     61
+    ],
+    "ch": 60,
+    "durs": [
+     160,
+     170,
+     140,
+     100,
+     140,
+     100
+    ],
+    "fps": 7.41
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 58.0,
+     "tag": "feet",
+     "charN": 1145
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 11.5,
+     "ax": 11.5,
+     "ay": 60.0,
+     "tag": "feet",
+     "charN": 1035
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 13.0,
+     "ax": 13.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 984
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 14.0,
+     "ax": 14.0,
+     "ay": 60.0,
+     "tag": "feet",
+     "charN": 1239
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 13.0,
+     "ax": 13.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 984
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 14.0,
+     "ax": 14.0,
+     "ay": 60.0,
+     "tag": "feet",
+     "charN": 1239
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shino\\aligned\\shino_cast.png",
+   "json": "D:/NarutoTactics\\work\\shino\\aligned\\shino_cast.json"
+  },
+  {
+   "name": "hurt",
+   "fullName": "shino_hurt",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 58,
+    "h": 58,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     29.0,
+     57
+    ],
+    "ch": 56,
+    "durs": [
+     110,
+     110,
+     220
+    ],
+    "fps": 6.82
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 54.0,
+     "tag": "feet",
+     "charN": 1017
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 21.5,
+     "ax": 21.5,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 1129
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 23.5,
+     "ax": 23.5,
+     "ay": 56.0,
+     "tag": "feet",
+     "charN": 1154
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shino\\aligned\\shino_hurt.png",
+   "json": "D:/NarutoTactics\\work\\shino\\aligned\\shino_hurt.json"
+  },
+  {
+   "name": "low",
+   "fullName": "shino_low",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 54,
+    "h": 47,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     27.0,
+     46
+    ],
+    "ch": 45,
+    "durs": [
+     260,
+     220,
+     280
+    ],
+    "fps": 3.95
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 17.5,
+     "ax": 17.5,
+     "ay": 45.0,
+     "tag": "feet",
+     "charN": 812
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 45.0,
+     "tag": "feet",
+     "charN": 828
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 45.0,
+     "tag": "feet",
+     "charN": 836
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shino\\aligned\\shino_low.png",
+   "json": "D:/NarutoTactics\\work\\shino\\aligned\\shino_low.json"
+  },
+  {
+   "name": "faint",
+   "fullName": "shino_faint",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 70,
+    "h": 47,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     35.0,
+     46
+    ],
+    "ch": 45,
+    "durs": [
+     150,
+     170,
+     320
+    ],
+    "fps": 4.69
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 13.5,
+     "ax": 13.5,
+     "ay": 45.0,
+     "tag": "feet",
+     "charN": 866
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 23.0,
+     "ax": 23.0,
+     "ay": 43.0,
+     "tag": "feet",
+     "charN": 768
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 22.0,
+     "ax": 22.0,
+     "ay": 17.0,
+     "tag": "feet",
+     "charN": 508
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shino\\aligned\\shino_faint.png",
+   "json": "D:/NarutoTactics\\work\\shino\\aligned\\shino_faint.json"
+  },
+  {
+   "name": "skill1",
+   "fullName": "shino_skill1",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 72,
+    "h": 60,
+    "n": 4,
+    "dir": "units",
+    "anchor": [
+     36.0,
+     59
+    ],
+    "ch": 58,
+    "durs": [
+     90,
+     95,
+     100,
+     130
+    ],
+    "fps": 9.64
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 20.5,
+     "ax": 20.5,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1072
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 28.5,
+     "ax": 28.5,
+     "ay": 58.0,
+     "tag": "feet",
+     "charN": 1269
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 24.0,
+     "ax": 24.0,
+     "ay": 58.0,
+     "tag": "feet",
+     "charN": 1467
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 27.0,
+     "ax": 27.0,
+     "ay": 58.0,
+     "tag": "feet",
+     "charN": 1731
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shino\\aligned\\shino_skill1.png",
+   "json": "D:/NarutoTactics\\work\\shino\\aligned\\shino_skill1.json"
+  },
+  {
+   "name": "bugappear",
+   "fullName": "shino_bugappear",
+   "mode": "centroid",
+   "mirrored": false,
+   "meta": {
+    "w": 154,
+    "h": 111,
+    "n": 15,
+    "dir": "units",
+    "anchor": [
+     77.0,
+     110
+    ],
+    "ch": 109,
+    "durs": [
+     60,
+     60,
+     65,
+     65,
+     70,
+     75,
+     80,
+     85,
+     90,
+     85,
+     90,
+     100,
+     110,
+     120,
+     140
+    ],
+    "fps": 11.58
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 16.3,
+     "ax": 16.3,
+     "ay": 8.0,
+     "tag": "charC",
+     "charN": 69
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 21.2,
+     "ax": 21.2,
+     "ay": 15.0,
+     "tag": "charC",
+     "charN": 214
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 23.2,
+     "ax": 23.2,
+     "ay": 24.0,
+     "tag": "charC",
+     "charN": 462
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 26.3,
+     "ax": 26.3,
+     "ay": 31.0,
+     "tag": "charC",
+     "charN": 802
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 29.7,
+     "ax": 29.7,
+     "ay": 38.0,
+     "tag": "charC",
+     "charN": 1038
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 30.1,
+     "ax": 30.1,
+     "ay": 48.0,
+     "tag": "charC",
+     "charN": 1350
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 29.9,
+     "ax": 29.9,
+     "ay": 51.0,
+     "tag": "charC",
+     "charN": 1631
+    },
+    {
+     "i": 7,
+     "rootRelLeft": 32.4,
+     "ax": 32.4,
+     "ay": 54.0,
+     "tag": "charC",
+     "charN": 1735
+    },
+    {
+     "i": 8,
+     "rootRelLeft": 36.5,
+     "ax": 36.5,
+     "ay": 63.0,
+     "tag": "charC",
+     "charN": 2031
+    },
+    {
+     "i": 9,
+     "rootRelLeft": 38.4,
+     "ax": 38.4,
+     "ay": 77.0,
+     "tag": "charC",
+     "charN": 2232
+    },
+    {
+     "i": 10,
+     "rootRelLeft": 37.4,
+     "ax": 37.4,
+     "ay": 70.0,
+     "tag": "charC",
+     "charN": 2131
+    },
+    {
+     "i": 11,
+     "rootRelLeft": 54.6,
+     "ax": 54.6,
+     "ay": 86.0,
+     "tag": "charC",
+     "charN": 3172
+    },
+    {
+     "i": 12,
+     "rootRelLeft": 62.3,
+     "ax": 62.3,
+     "ay": 92.0,
+     "tag": "charC",
+     "charN": 3502
+    },
+    {
+     "i": 13,
+     "rootRelLeft": 54.7,
+     "ax": 54.7,
+     "ay": 109.0,
+     "tag": "charC",
+     "charN": 3178
+    },
+    {
+     "i": 14,
+     "rootRelLeft": 75.9,
+     "ax": 75.9,
+     "ay": 109.0,
+     "tag": "charC",
+     "charN": 3465
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shino\\aligned\\shino_bugappear.png",
+   "json": "D:/NarutoTactics\\work\\shino\\aligned\\shino_bugappear.json"
+  },
+  {
+   "name": "bugsustain",
+   "fullName": "shino_bugsustain",
+   "mode": "centroid",
+   "mirrored": false,
+   "meta": {
+    "w": 154,
+    "h": 113,
+    "n": 4,
+    "dir": "units",
+    "anchor": [
+     77.0,
+     112
+    ],
+    "ch": 111,
+    "durs": [
+     150,
+     140,
+     150,
+     140
+    ],
+    "fps": 6.9
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 75.1,
+     "ax": 75.1,
+     "ay": 111.0,
+     "tag": "charC",
+     "charN": 3507
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 75.7,
+     "ax": 75.7,
+     "ay": 109.0,
+     "tag": "charC",
+     "charN": 3221
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 75.3,
+     "ax": 75.3,
+     "ay": 105.0,
+     "tag": "charC",
+     "charN": 3493
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 74.3,
+     "ax": 74.3,
+     "ay": 102.0,
+     "tag": "charC",
+     "charN": 3592
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shino\\aligned\\shino_bugsustain.png",
+   "json": "D:/NarutoTactics\\work\\shino\\aligned\\shino_bugsustain.json"
+  },
+  {
+   "name": "humanappear",
+   "fullName": "shino_humanappear",
+   "mode": "centroid",
+   "mirrored": false,
+   "meta": {
+    "w": 94,
+    "h": 86,
+    "n": 18,
+    "dir": "units",
+    "anchor": [
+     47.0,
+     84
+    ],
+    "ch": 83,
+    "durs": [
+     50,
+     50,
+     55,
+     55,
+     60,
+     60,
+     65,
+     65,
+     70,
+     65,
+     70,
+     70,
+     75,
+     80,
+     85,
+     90,
+     100,
+     110
+    ],
+    "fps": 14.12
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 16.3,
+     "ax": 16.3,
+     "ay": 8.0,
+     "tag": "charC",
+     "charN": 69
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 21.2,
+     "ax": 21.2,
+     "ay": 15.0,
+     "tag": "charC",
+     "charN": 214
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 23.2,
+     "ax": 23.2,
+     "ay": 24.0,
+     "tag": "charC",
+     "charN": 462
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 26.3,
+     "ax": 26.3,
+     "ay": 31.0,
+     "tag": "charC",
+     "charN": 802
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 29.7,
+     "ax": 29.7,
+     "ay": 38.0,
+     "tag": "charC",
+     "charN": 1038
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 30.1,
+     "ax": 30.1,
+     "ay": 48.0,
+     "tag": "charC",
+     "charN": 1350
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 29.9,
+     "ax": 29.9,
+     "ay": 51.0,
+     "tag": "charC",
+     "charN": 1631
+    },
+    {
+     "i": 7,
+     "rootRelLeft": 32.4,
+     "ax": 32.4,
+     "ay": 54.0,
+     "tag": "charC",
+     "charN": 1735
+    },
+    {
+     "i": 8,
+     "rootRelLeft": 36.5,
+     "ax": 36.5,
+     "ay": 63.0,
+     "tag": "charC",
+     "charN": 2031
+    },
+    {
+     "i": 9,
+     "rootRelLeft": 33.8,
+     "ax": 33.8,
+     "ay": 80.0,
+     "tag": "charC",
+     "charN": 2584
+    },
+    {
+     "i": 10,
+     "rootRelLeft": 33.5,
+     "ax": 33.5,
+     "ay": 83.0,
+     "tag": "charC",
+     "charN": 2660
+    },
+    {
+     "i": 11,
+     "rootRelLeft": 35.2,
+     "ax": 35.2,
+     "ay": 80.0,
+     "tag": "charC",
+     "charN": 2496
+    },
+    {
+     "i": 12,
+     "rootRelLeft": 45.5,
+     "ax": 45.5,
+     "ay": 83.0,
+     "tag": "charC",
+     "charN": 2535
+    },
+    {
+     "i": 13,
+     "rootRelLeft": 29.8,
+     "ax": 29.8,
+     "ay": 80.0,
+     "tag": "charC",
+     "charN": 1521
+    },
+    {
+     "i": 14,
+     "rootRelLeft": 24.7,
+     "ax": 24.7,
+     "ay": 76.0,
+     "tag": "charC",
+     "charN": 1515
+    },
+    {
+     "i": 15,
+     "rootRelLeft": 25.3,
+     "ax": 25.3,
+     "ay": 67.0,
+     "tag": "charC",
+     "charN": 1171
+    },
+    {
+     "i": 16,
+     "rootRelLeft": 24.1,
+     "ax": 24.1,
+     "ay": 56.0,
+     "tag": "charC",
+     "charN": 1278
+    },
+    {
+     "i": 17,
+     "rootRelLeft": 15.3,
+     "ax": 15.3,
+     "ay": 55.0,
+     "tag": "charC",
+     "charN": 994
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shino\\aligned\\shino_humanappear.png",
+   "json": "D:/NarutoTactics\\work\\shino\\aligned\\shino_humanappear.json"
+  }
+ ],
+ "notes": [],
+ "review": "D:/NarutoTactics\\work\\shino\\aligned\\align_review.png"
+}

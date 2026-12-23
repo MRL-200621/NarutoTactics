@@ -1,0 +1,23 @@
+{
+  "modules": "tornado_modules.mjs",
+  "effects": [
+    {
+      "name": "fx_tornado",
+      "preset": {
+        "id": "tornado_col",
+        "globals": {
+          "canvas_w": 150, "canvas_h": 170, "frames": 24, "fps": 24, "origin_x": 0.5, "origin_y": 0.93, "loop": true,
+          "theme": "custom",
+          "palette_main": ["#124850", "#1c6870", "#2a8c92", "#42b4b4", "#6cdad4", "#a2f2e8", "#d8fffb", "#ffffff"],
+          "palette_accent": ["#144456", "#20667a", "#338c9a", "#52b6b6", "#80dcd8", "#b4f4ee", "#e0fffb", "#ffffff"],
+          "palette_smoke": "smoke",
+          "outline": "none", "dissolve": "translucent", "cleanup": false
+        },
+        "layers": [
+          { "module": "tornado", "name": "龙卷风", "palette_slot": "main", "follow_dir": false, "params": { "height": 132, "top_radius": 36, "base_radius": 5, "strands": 4, "turns": 1.35, "spin": 1, "thickness": 2.2, "wobble": 5, "dust": 1 } }
+        ]
+      },
+      "pad": 4, "trimEmpty": true
+    }
+  ]
+}

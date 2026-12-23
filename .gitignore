@@ -1,0 +1,14 @@
+# 本地临时目录（无头浏览器 profile、测试脚本与日志）
+_tmp/
+
+# Python 缓存
+**/__pycache__/
+*.pyc
+
+# 原始素材/特效生成中间目录（体积较大，运行游戏不需要）
+tools/source_gen/
+
+# 日志与系统文件
+*.log
+Thumbs.db
+.DS_Store

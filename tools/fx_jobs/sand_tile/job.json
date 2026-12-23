@@ -1,0 +1,21 @@
+{
+  "modules": "sand_tile_modules.mjs",
+  "effects": [
+    {
+      "name": "fx_sand_tile",
+      "preset": {
+        "id": "sand_tile",
+        "globals": {
+          "canvas_w": 64, "canvas_h": 64, "frames": 8, "fps": 8, "origin_x": 0.5, "origin_y": 0.5, "loop": true,
+          "theme": "custom",
+          "palette_main": ["#4a331c", "#6b4a27", "#8a6436", "#a67d46", "#c09858", "#d6b474", "#e8ce98", "#fbf0cf"],
+          "outline": "none", "dissolve": "translucent", "cleanup": false
+        },
+        "layers": [
+          { "module": "sand_tile", "name": "沙地", "palette_slot": "main", "follow_dir": false, "params": { "contrast": 1 } }
+        ]
+      },
+      "pad": 0, "trimEmpty": false
+    }
+  ]
+}

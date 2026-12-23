@@ -1,0 +1,1102 @@
+{
+ "src": "D:\\BaiduNetdiskDownload\\忍界战旗素材\\佐助\\佐助黑衣.png",
+ "out": "D:\\NarutoTactics\\work\\sasuke_black\\aligned",
+ "prefix": "sasuke_black_",
+ "palette": {
+  "base": "idle",
+  "colors": 65,
+  "list": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2,
+    2
+   ],
+   [
+    2,
+    1,
+    1
+   ],
+   [
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    3,
+    3
+   ],
+   [
+    3,
+    2,
+    2
+   ],
+   [
+    3,
+    3,
+    3
+   ],
+   [
+    11,
+    26,
+    71
+   ],
+   [
+    14,
+    44,
+    84
+   ],
+   [
+    25,
+    25,
+    25
+   ],
+   [
+    26,
+    25,
+    25
+   ],
+   [
+    26,
+    26,
+    25
+   ],
+   [
+    26,
+    26,
+    26
+   ],
+   [
+    27,
+    25,
+    25
+   ],
+   [
+    27,
+    26,
+    26
+   ],
+   [
+    27,
+    27,
+    27
+   ],
+   [
+    28,
+    27,
+    27
+   ],
+   [
+    37,
+    37,
+    37
+   ],
+   [
+    37,
+    38,
+    43
+   ],
+   [
+    38,
+    37,
+    37
+   ],
+   [
+    38,
+    38,
+    38
+   ],
+   [
+    39,
+    37,
+    37
+   ],
+   [
+    39,
+    39,
+    39
+   ],
+   [
+    40,
+    40,
+    40
+   ],
+   [
+    49,
+    51,
+    63
+   ],
+   [
+    49,
+    51,
+    64
+   ],
+   [
+    50,
+    50,
+    55
+   ],
+   [
+    51,
+    51,
+    56
+   ],
+   [
+    52,
+    52,
+    57
+   ],
+   [
+    53,
+    53,
+    58
+   ],
+   [
+    54,
+    54,
+    59
+   ],
+   [
+    62,
+    62,
+    62
+   ],
+   [
+    63,
+    63,
+    63
+   ],
+   [
+    64,
+    64,
+    64
+   ],
+   [
+    78,
+    78,
+    86
+   ],
+   [
+    89,
+    65,
+    35
+   ],
+   [
+    108,
+    101,
+    101
+   ],
+   [
+    109,
+    101,
+    101
+   ],
+   [
+    151,
+    172,
+    179
+   ],
+   [
+    152,
+    172,
+    179
+   ],
+   [
+    152,
+    173,
+    180
+   ],
+   [
+    153,
+    173,
+    180
+   ],
+   [
+    153,
+    174,
+    181
+   ],
+   [
+    168,
+    151,
+    151
+   ],
+   [
+    191,
+    153,
+    121
+   ],
+   [
+    192,
+    204,
+    208
+   ],
+   [
+    192,
+    205,
+    209
+   ],
+   [
+    193,
+    205,
+    209
+   ],
+   [
+    193,
+    206,
+    210
+   ],
+   [
+    194,
+    206,
+    210
+   ],
+   [
+    194,
+    207,
+    211
+   ],
+   [
+    197,
+    32,
+    22
+   ],
+   [
+    198,
+    32,
+    22
+   ],
+   [
+    216,
+    152,
+    111
+   ],
+   [
+    219,
+    219,
+    219
+   ],
+   [
+    232,
+    198,
+    160
+   ],
+   [
+    234,
+    236,
+    238
+   ],
+   [
+    239,
+    228,
+    176
+   ],
+   [
+    247,
+    223,
+    171
+   ],
+   [
+    248,
+    216,
+    200
+   ],
+   [
+    255,
+    255,
+    255
+   ]
+  ]
+ },
+ "facing": {
+  "verdict": {
+   "facing": "right",
+   "confidence": "medium",
+   "score": 15.75,
+   "conflict": false,
+   "limbScore": 15.75,
+   "faceScore": 0.0,
+   "face": {
+    "score": -0.013,
+    "skinN": 20,
+    "valid": 4,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  },
+  "limb": [
+   {
+    "name": "attack",
+    "bias": 12.6,
+    "topBias": 19.0,
+    "allBias": 6.2,
+    "n": 5,
+    "valid": 5,
+    "span": 42.0,
+    "used": true,
+    "voteScore": 15.75
+   },
+   {
+    "name": "move",
+    "bias": 1.88,
+    "topBias": -2.0,
+    "allBias": 5.75,
+    "n": 8,
+    "valid": 8,
+    "span": 41.0,
+    "used": false,
+    "voteScore": 0.0
+   }
+  ],
+  "source": "auto",
+  "mirrored": false,
+  "post": {
+   "facing": "right",
+   "confidence": "medium",
+   "score": 15.75,
+   "conflict": false,
+   "limbScore": 15.75,
+   "faceScore": 0.0,
+   "face": {
+    "score": -0.013,
+    "skinN": 20,
+    "valid": 4,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  }
+ },
+ "blocks": [
+  {
+   "name": "idle",
+   "fullName": "sasuke_black_idle",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 34,
+    "h": 52,
+    "n": 4,
+    "dir": "units",
+    "anchor": [
+     17.0,
+     51
+    ],
+    "ch": 50,
+    "durs": [
+     200,
+     200,
+     220,
+     200
+    ],
+    "fps": 4.88
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 11.5,
+     "ax": 11.5,
+     "ay": 49.0,
+     "tag": "feet",
+     "charN": 711
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 11.5,
+     "ax": 11.5,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 730
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 11.5,
+     "ax": 11.5,
+     "ay": 49.0,
+     "tag": "feet",
+     "charN": 728
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 11.5,
+     "ax": 11.5,
+     "ay": 48.0,
+     "tag": "feet",
+     "charN": 709
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_idle.png",
+   "json": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_idle.json"
+  },
+  {
+   "name": "attack",
+   "fullName": "sasuke_black_attack",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 70,
+    "h": 44,
+    "n": 5,
+    "dir": "units",
+    "anchor": [
+     35.0,
+     43
+    ],
+    "ch": 42,
+    "durs": [
+     80,
+     70,
+     70,
+     130,
+     190
+    ],
+    "fps": 9.26
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 12.5,
+     "ax": 12.5,
+     "ay": 42.0,
+     "tag": "feet",
+     "charN": 625
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 13.5,
+     "ax": 13.5,
+     "ay": 40.0,
+     "tag": "feet",
+     "charN": 801
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 21.0,
+     "ax": 21.0,
+     "ay": 40.0,
+     "tag": "feet",
+     "charN": 814
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 13.5,
+     "ax": 13.5,
+     "ay": 40.0,
+     "tag": "feet",
+     "charN": 676
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 12.5,
+     "ax": 12.5,
+     "ay": 42.0,
+     "tag": "feet",
+     "charN": 642
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_attack.png",
+   "json": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_attack.json"
+  },
+  {
+   "name": "cast",
+   "fullName": "sasuke_black_cast",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 30,
+    "h": 45,
+    "n": 5,
+    "dir": "units",
+    "anchor": [
+     15.0,
+     44
+    ],
+    "ch": 43,
+    "durs": [
+     110,
+     140,
+     140,
+     160,
+     200
+    ],
+    "fps": 6.67
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 13.0,
+     "ax": 13.0,
+     "ay": 43.0,
+     "tag": "feet",
+     "charN": 649
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 13.0,
+     "ax": 13.0,
+     "ay": 41.0,
+     "tag": "feet",
+     "charN": 597
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 14.0,
+     "ax": 14.0,
+     "ay": 43.0,
+     "tag": "feet",
+     "charN": 741
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 13.0,
+     "ax": 13.0,
+     "ay": 41.0,
+     "tag": "feet",
+     "charN": 597
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 14.0,
+     "ax": 14.0,
+     "ay": 43.0,
+     "tag": "feet",
+     "charN": 741
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_cast.png",
+   "json": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_cast.json"
+  },
+  {
+   "name": "hurt",
+   "fullName": "sasuke_black_hurt",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 34,
+    "h": 47,
+    "n": 2,
+    "dir": "units",
+    "anchor": [
+     17.0,
+     46
+    ],
+    "ch": 45,
+    "durs": [
+     140,
+     200
+    ],
+    "fps": 5.88
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 16.0,
+     "ax": 16.0,
+     "ay": 45.0,
+     "tag": "feet",
+     "charN": 741
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 41.0,
+     "tag": "feet",
+     "charN": 699
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_hurt.png",
+   "json": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_hurt.json"
+  },
+  {
+   "name": "lion1",
+   "fullName": "sasuke_black_lion1",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 50,
+    "h": 65,
+    "n": 7,
+    "dir": "units",
+    "anchor": [
+     25.0,
+     64
+    ],
+    "ch": 63,
+    "durs": [
+     70,
+     50,
+     90,
+     70,
+     70,
+     110,
+     80
+    ],
+    "fps": 12.96
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 18.0,
+     "ax": 18.0,
+     "ay": 40.0,
+     "tag": "feet",
+     "charN": 705
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 18.5,
+     "ax": 18.5,
+     "ay": 31.0,
+     "tag": "feet",
+     "charN": 660
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 23.5,
+     "ax": 23.5,
+     "ay": 63.0,
+     "tag": "feet",
+     "charN": 1186
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 13.0,
+     "ax": 13.0,
+     "ay": 46.0,
+     "tag": "feet",
+     "charN": 668
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 13.0,
+     "ax": 13.0,
+     "ay": 48.0,
+     "tag": "feet",
+     "charN": 697
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 11.5,
+     "ax": 11.5,
+     "ay": 41.0,
+     "tag": "feet",
+     "charN": 581
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 5.5,
+     "ax": 5.5,
+     "ay": 41.0,
+     "tag": "feet",
+     "charN": 278
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_lion1.png",
+   "json": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_lion1.json"
+  },
+  {
+   "name": "lion2",
+   "fullName": "sasuke_black_lion2",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 76,
+    "h": 62,
+    "n": 5,
+    "dir": "units",
+    "anchor": [
+     38.0,
+     61
+    ],
+    "ch": 60,
+    "durs": [
+     60,
+     80,
+     90,
+     80,
+     100
+    ],
+    "fps": 12.2
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 5.5,
+     "ax": 5.5,
+     "ay": 41.0,
+     "tag": "feet",
+     "charN": 278
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 20.0,
+     "ax": 20.0,
+     "ay": 35.0,
+     "tag": "feet",
+     "charN": 769
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 36.5,
+     "ax": 36.5,
+     "ay": 60.0,
+     "tag": "feet",
+     "charN": 1445
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 18.0,
+     "ax": 18.0,
+     "ay": 42.0,
+     "tag": "feet",
+     "charN": 650
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 11.0,
+     "ax": 11.0,
+     "ay": 48.0,
+     "tag": "feet",
+     "charN": 667
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_lion2.png",
+   "json": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_lion2.json"
+  },
+  {
+   "name": "lion3",
+   "fullName": "sasuke_black_lion3",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 90,
+    "h": 70,
+    "n": 10,
+    "dir": "units",
+    "anchor": [
+     45.0,
+     69
+    ],
+    "ch": 68,
+    "durs": [
+     60,
+     100,
+     80,
+     70,
+     80,
+     70,
+     90,
+     90,
+     90,
+     140
+    ],
+    "fps": 11.49
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 25.0,
+     "ax": 25.0,
+     "ay": 36.0,
+     "tag": "feet",
+     "charN": 677
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 43.5,
+     "ax": 43.5,
+     "ay": 68.0,
+     "tag": "feet",
+     "charN": 1608
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 16.5,
+     "ax": 16.5,
+     "ay": 61.0,
+     "tag": "feet",
+     "charN": 1192
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 22.5,
+     "ax": 22.5,
+     "ay": 48.0,
+     "tag": "feet",
+     "charN": 776
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 29.0,
+     "ax": 29.0,
+     "ay": 31.0,
+     "tag": "feet",
+     "charN": 609
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 19.0,
+     "ax": 19.0,
+     "ay": 44.0,
+     "tag": "feet",
+     "charN": 669
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 41.5,
+     "ax": 41.5,
+     "ay": 59.0,
+     "tag": "feet",
+     "charN": 1164
+    },
+    {
+     "i": 7,
+     "rootRelLeft": 34.0,
+     "ax": 34.0,
+     "ay": 60.0,
+     "tag": "feet",
+     "charN": 1403
+    },
+    {
+     "i": 8,
+     "rootRelLeft": 31.5,
+     "ax": 31.5,
+     "ay": 41.0,
+     "tag": "feet",
+     "charN": 814
+    },
+    {
+     "i": 9,
+     "rootRelLeft": 19.0,
+     "ax": 19.0,
+     "ay": 49.0,
+     "tag": "feet",
+     "charN": 837
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_lion3.png",
+   "json": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_lion3.json"
+  },
+  {
+   "name": "fireball",
+   "fullName": "sasuke_black_fireball",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 52,
+    "h": 46,
+    "n": 8,
+    "dir": "units",
+    "anchor": [
+     26.0,
+     45
+    ],
+    "ch": 44,
+    "durs": [
+     35,
+     40,
+     45,
+     50,
+     80,
+     90,
+     90,
+     110
+    ],
+    "fps": 14.81
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 13.0,
+     "ax": 13.0,
+     "ay": 43.0,
+     "tag": "feet",
+     "charN": 653
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 13.0,
+     "ax": 13.0,
+     "ay": 41.0,
+     "tag": "feet",
+     "charN": 602
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 13.0,
+     "ax": 13.0,
+     "ay": 41.0,
+     "tag": "feet",
+     "charN": 587
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 13.5,
+     "ax": 13.5,
+     "ay": 44.0,
+     "tag": "feet",
+     "charN": 699
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 23.0,
+     "ax": 23.0,
+     "ay": 43.0,
+     "tag": "feet",
+     "charN": 673
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 14.5,
+     "ax": 14.5,
+     "ay": 36.0,
+     "tag": "feet",
+     "charN": 516
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 14.5,
+     "ax": 14.5,
+     "ay": 37.0,
+     "tag": "feet",
+     "charN": 561
+    },
+    {
+     "i": 7,
+     "rootRelLeft": 13.5,
+     "ax": 13.5,
+     "ay": 40.0,
+     "tag": "feet",
+     "charN": 691
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_fireball.png",
+   "json": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_fireball.json"
+  },
+  {
+   "name": "move",
+   "fullName": "sasuke_black_move",
+   "mode": "centroid",
+   "mirrored": false,
+   "meta": {
+    "w": 52,
+    "h": 45,
+    "n": 8,
+    "dir": "units",
+    "anchor": [
+     26.0,
+     44
+    ],
+    "ch": 43,
+    "durs": [
+     70,
+     70,
+     70,
+     70,
+     70,
+     70,
+     70,
+     80
+    ],
+    "fps": 14.04
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 21.5,
+     "ax": 21.5,
+     "ay": 40.0,
+     "tag": "charC",
+     "charN": 717
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 38.0,
+     "tag": "charC",
+     "charN": 733
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 24.3,
+     "ax": 24.3,
+     "ay": 41.0,
+     "tag": "charC",
+     "charN": 726
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 19.6,
+     "ax": 19.6,
+     "ay": 41.0,
+     "tag": "charC",
+     "charN": 708
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 20.0,
+     "ax": 20.0,
+     "ay": 40.0,
+     "tag": "charC",
+     "charN": 700
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 24.1,
+     "ax": 24.1,
+     "ay": 38.0,
+     "tag": "charC",
+     "charN": 730
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 24.1,
+     "ax": 24.1,
+     "ay": 42.0,
+     "tag": "charC",
+     "charN": 760
+    },
+    {
+     "i": 7,
+     "rootRelLeft": 17.5,
+     "ax": 17.5,
+     "ay": 43.0,
+     "tag": "charC",
+     "charN": 717
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_move.png",
+   "json": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\sasuke_black_move.json"
+  }
+ ],
+ "notes": [],
+ "review": "D:/NarutoTactics\\work\\sasuke_black\\aligned\\align_review.png"
+}

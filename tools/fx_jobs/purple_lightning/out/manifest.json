@@ -1,0 +1,61 @@
+{
+ "job": "D:/NarutoTactics/tools/fx_jobs/purple_lightning/job.json",
+ "outDir": "D:/NarutoTactics/tools/fx_jobs/purple_lightning/out",
+ "effects": [
+  {
+   "name": "fx_purple_lightning",
+   "w": 135,
+   "h": 212,
+   "n": 29,
+   "totalMs": 957,
+   "fps": 30.3,
+   "durs": [
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33
+   ],
+   "source": "custom-preset:fx_purple_lightning",
+   "rect": [
+    16,
+    0,
+    151,
+    212
+   ],
+   "firstIdx": 0,
+   "lastIdx": 28,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/purple_lightning/out/fx_purple_lightning.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/purple_lightning/out/fx_purple_lightning.json",
+    "framesDir": "D:/NarutoTactics/tools/fx_jobs/purple_lightning/out/frames/fx_purple_lightning",
+    "gif": "D:/NarutoTactics/tools/fx_jobs/purple_lightning/out/fx_purple_lightning.gif",
+    "sheet": "D:/NarutoTactics/tools/fx_jobs/purple_lightning/out/fx_purple_lightning_sheet.png"
+   }
+  }
+ ]
+}

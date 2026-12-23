@@ -1,0 +1,112 @@
+{
+ "job": "D:/NarutoTactics/tools/fx_jobs/shino_bugs/job.json",
+ "outDir": "D:/NarutoTactics/tools/fx_jobs/shino_bugs/out",
+ "effects": [
+  {
+   "name": "fx_shino_scatter",
+   "w": 108,
+   "h": 85,
+   "n": 20,
+   "totalMs": 760,
+   "fps": 26.32,
+   "durs": [
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38
+   ],
+   "source": "custom-preset:fx_shino_scatter",
+   "rect": [
+    13,
+    12,
+    121,
+    97
+   ],
+   "firstIdx": 0,
+   "lastIdx": 19,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/shino_bugs/out/fx_shino_scatter.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/shino_bugs/out/fx_shino_scatter.json",
+    "framesDir": "D:/NarutoTactics/tools/fx_jobs/shino_bugs/out/frames/fx_shino_scatter"
+   }
+  },
+  {
+   "name": "fx_shino_tornado",
+   "w": 168,
+   "h": 196,
+   "n": 38,
+   "totalMs": 1444,
+   "fps": 26.32,
+   "durs": [
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38
+   ],
+   "source": "custom-preset:fx_shino_tornado",
+   "rect": [
+    0,
+    0,
+    168,
+    196
+   ],
+   "firstIdx": 0,
+   "lastIdx": 37,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/shino_bugs/out/fx_shino_tornado.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/shino_bugs/out/fx_shino_tornado.json",
+    "framesDir": "D:/NarutoTactics/tools/fx_jobs/shino_bugs/out/frames/fx_shino_tornado"
+   }
+  }
+ ]
+}

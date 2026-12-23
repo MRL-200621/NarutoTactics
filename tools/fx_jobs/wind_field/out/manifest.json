@@ -1,0 +1,90 @@
+{
+ "job": "D:/NarutoTactics/tools/fx_jobs/wind_field/job.json",
+ "outDir": "D:/NarutoTactics/tools/fx_jobs/wind_field/out",
+ "effects": [
+  {
+   "name": "fx_wind_burst",
+   "w": 146,
+   "h": 96,
+   "n": 16,
+   "totalMs": 528,
+   "fps": 30.3,
+   "durs": [
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33
+   ],
+   "source": "custom-preset:fx_wind_burst",
+   "rect": [
+    7,
+    15,
+    153,
+    111
+   ],
+   "firstIdx": 0,
+   "lastIdx": 15,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/wind_field/out/fx_wind_burst.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/wind_field/out/fx_wind_burst.json",
+    "framesDir": "D:/NarutoTactics/tools/fx_jobs/wind_field/out/frames/fx_wind_burst",
+    "gif": "D:/NarutoTactics/tools/fx_jobs/wind_field/out/fx_wind_burst.gif",
+    "sheet": "D:/NarutoTactics/tools/fx_jobs/wind_field/out/fx_wind_burst_sheet.png"
+   }
+  },
+  {
+   "name": "fx_wind_field",
+   "w": 60,
+   "h": 31,
+   "n": 16,
+   "totalMs": 1008,
+   "fps": 15.87,
+   "durs": [
+    63,
+    63,
+    63,
+    63,
+    63,
+    63,
+    63,
+    63,
+    63,
+    63,
+    63,
+    63,
+    63,
+    63,
+    63,
+    63
+   ],
+   "source": "custom-preset:fx_wind_field",
+   "rect": [
+    2,
+    17,
+    62,
+    48
+   ],
+   "firstIdx": 0,
+   "lastIdx": 15,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/wind_field/out/fx_wind_field.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/wind_field/out/fx_wind_field.json",
+    "framesDir": "D:/NarutoTactics/tools/fx_jobs/wind_field/out/frames/fx_wind_field",
+    "gif": "D:/NarutoTactics/tools/fx_jobs/wind_field/out/fx_wind_field.gif",
+    "sheet": "D:/NarutoTactics/tools/fx_jobs/wind_field/out/fx_wind_field_sheet.png"
+   }
+  }
+ ]
+}

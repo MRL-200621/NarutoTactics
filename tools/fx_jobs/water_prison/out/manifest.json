@@ -1,0 +1,52 @@
+{
+ "job": "D:/NarutoTactics/tools/fx_jobs/water_prison/job.json",
+ "outDir": "D:/NarutoTactics/tools/fx_jobs/water_prison/out",
+ "effects": [
+  {
+   "name": "fx_water_prison",
+   "w": 164,
+   "h": 164,
+   "n": 20,
+   "totalMs": 840,
+   "fps": 23.81,
+   "durs": [
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42
+   ],
+   "source": "custom-preset:fx_water_prison",
+   "rect": [
+    18,
+    18,
+    182,
+    182
+   ],
+   "firstIdx": 0,
+   "lastIdx": 19,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/water_prison/out/fx_water_prison.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/water_prison/out/fx_water_prison.json",
+    "framesDir": "D:/NarutoTactics/tools/fx_jobs/water_prison/out/frames/fx_water_prison",
+    "gif": "D:/NarutoTactics/tools/fx_jobs/water_prison/out/fx_water_prison.gif",
+    "sheet": "D:/NarutoTactics/tools/fx_jobs/water_prison/out/fx_water_prison_sheet.png"
+   }
+  }
+ ]
+}

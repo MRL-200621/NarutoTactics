@@ -1,0 +1,116 @@
+{
+ "job": "D:/NarutoTactics/tools/fx_jobs/shino_swarm/job.json",
+ "outDir": "D:/NarutoTactics/tools/fx_jobs/shino_swarm/out",
+ "effects": [
+  {
+   "name": "fx_shino_swarm_appear",
+   "w": 96,
+   "h": 84,
+   "n": 14,
+   "totalMs": 588,
+   "fps": 23.81,
+   "durs": [
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42
+   ],
+   "source": "custom-preset:fx_shino_swarm_appear",
+   "rect": [
+    0,
+    0,
+    96,
+    84
+   ],
+   "firstIdx": 0,
+   "lastIdx": 13,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/shino_swarm/out/fx_shino_swarm_appear.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/shino_swarm/out/fx_shino_swarm_appear.json",
+    "framesDir": "D:/NarutoTactics/tools/fx_jobs/shino_swarm/out/frames/fx_shino_swarm_appear"
+   }
+  },
+  {
+   "name": "fx_shino_swarm_idle",
+   "w": 96,
+   "h": 84,
+   "n": 12,
+   "totalMs": 996,
+   "fps": 12.05,
+   "durs": [
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83,
+    83
+   ],
+   "source": "custom-preset:fx_shino_swarm_idle",
+   "rect": [
+    0,
+    0,
+    96,
+    84
+   ],
+   "firstIdx": 0,
+   "lastIdx": 11,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/shino_swarm/out/fx_shino_swarm_idle.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/shino_swarm/out/fx_shino_swarm_idle.json",
+    "framesDir": "D:/NarutoTactics/tools/fx_jobs/shino_swarm/out/frames/fx_shino_swarm_idle"
+   }
+  },
+  {
+   "name": "fx_shino_swarm_fade",
+   "w": 96,
+   "h": 84,
+   "n": 12,
+   "totalMs": 504,
+   "fps": 23.81,
+   "durs": [
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42
+   ],
+   "source": "custom-preset:fx_shino_swarm_fade",
+   "rect": [
+    0,
+    0,
+    96,
+    84
+   ],
+   "firstIdx": 0,
+   "lastIdx": 11,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/shino_swarm/out/fx_shino_swarm_fade.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/shino_swarm/out/fx_shino_swarm_fade.json",
+    "framesDir": "D:/NarutoTactics/tools/fx_jobs/shino_swarm/out/frames/fx_shino_swarm_fade"
+   }
+  }
+ ]
+}

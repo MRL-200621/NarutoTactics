@@ -1,0 +1,263 @@
+{
+ "src": "D:\\NarutoTactics\\work\\naruto_v2\\gif\\螺旋丸_sheet.png",
+ "out": "D:\\NarutoTactics\\work\\naruto_v2\\gif\\螺旋丸",
+ "prefix": "",
+ "palette": {
+  "base": "naruto_rasengan",
+  "colors": 20,
+  "list": [
+   [
+    0,
+    0,
+    88
+   ],
+   [
+    0,
+    0,
+    99
+   ],
+   [
+    0,
+    72,
+    168
+   ],
+   [
+    8,
+    8,
+    8
+   ],
+   [
+    72,
+    24,
+    0
+   ],
+   [
+    132,
+    66,
+    24
+   ],
+   [
+    165,
+    165,
+    189
+   ],
+   [
+    181,
+    0,
+    0
+   ],
+   [
+    184,
+    48,
+    0
+   ],
+   [
+    189,
+    165,
+    0
+   ],
+   [
+    197,
+    115,
+    58
+   ],
+   [
+    198,
+    115,
+    57
+   ],
+   [
+    206,
+    107,
+    57
+   ],
+   [
+    239,
+    156,
+    107
+   ],
+   [
+    239,
+    206,
+    173
+   ],
+   [
+    240,
+    136,
+    0
+   ],
+   [
+    240,
+    240,
+    32
+   ],
+   [
+    255,
+    156,
+    90
+   ],
+   [
+    255,
+    222,
+    156
+   ],
+   [
+    255,
+    255,
+    255
+   ]
+  ]
+ },
+ "facing": {
+  "verdict": {
+   "facing": "unknown",
+   "confidence": "low",
+   "score": 0.0,
+   "conflict": false,
+   "limbScore": 0.0,
+   "faceScore": 0.0,
+   "face": {
+    "score": -0.033,
+    "skinN": 32,
+    "valid": 2,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": [
+    "信号不足（无明确朝左/朝右动作条或命中帧不足）：请目视预览确认，或传 --facing left|right"
+   ]
+  },
+  "limb": [],
+  "source": "unknown-kept",
+  "mirrored": false,
+  "post": {
+   "facing": "unknown",
+   "confidence": "low",
+   "score": 0.0,
+   "conflict": false,
+   "limbScore": 0.0,
+   "faceScore": 0.0,
+   "face": {
+    "score": -0.033,
+    "skinN": 32,
+    "valid": 2,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": [
+    "信号不足（无明确朝左/朝右动作条或命中帧不足）：请目视预览确认，或传 --facing left|right"
+   ]
+  }
+ },
+ "blocks": [
+  {
+   "name": "naruto_rasengan",
+   "fullName": "naruto_rasengan",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 76,
+    "h": 49,
+    "n": 9,
+    "dir": "units",
+    "anchor": [
+     38.0,
+     48
+    ],
+    "ch": 47,
+    "durs": [
+     30,
+     30,
+     30,
+     80,
+     80,
+     250,
+     30,
+     50,
+     30
+    ],
+    "fps": 14.75
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 815
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 24.0,
+     "ax": 24.0,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 854
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 782
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 704
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 25.0,
+     "ax": 25.0,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 749
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 25.0,
+     "ax": 25.0,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 757
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 24.0,
+     "ax": 24.0,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 776
+    },
+    {
+     "i": 7,
+     "rootRelLeft": 23.0,
+     "ax": 23.0,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 758
+    },
+    {
+     "i": 8,
+     "rootRelLeft": 23.0,
+     "ax": 23.0,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 750
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\naruto_v2\\gif\\螺旋丸\\naruto_rasengan.png",
+   "json": "D:/NarutoTactics\\work\\naruto_v2\\gif\\螺旋丸\\naruto_rasengan.json"
+  }
+ ],
+ "notes": [
+  "朝向自动判定为 unknown：保持源素材朝向不镜像；请查看 align_review.png / 朝向预览确认，必要时用 --facing left|right 重新生成"
+ ],
+ "review": "D:/NarutoTactics\\work\\naruto_v2\\gif\\螺旋丸\\align_review.png"
+}

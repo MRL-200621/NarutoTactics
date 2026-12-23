@@ -1,0 +1,1087 @@
+{
+ "src": "D:\\NarutoTactics\\work\\kiba\\kiba_raw.png",
+ "out": "D:\\NarutoTactics\\work\\kiba\\aligned",
+ "prefix": "kiba_",
+ "palette": {
+  "base": "idle",
+  "colors": 46,
+  "list": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    122
+   ],
+   [
+    0,
+    0,
+    123
+   ],
+   [
+    0,
+    0,
+    124
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    2
+   ],
+   [
+    1,
+    1,
+    123
+   ],
+   [
+    2,
+    1,
+    1
+   ],
+   [
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    124
+   ],
+   [
+    8,
+    41,
+    197
+   ],
+   [
+    8,
+    41,
+    198
+   ],
+   [
+    16,
+    41,
+    198
+   ],
+   [
+    16,
+    49,
+    198
+   ],
+   [
+    33,
+    41,
+    107
+   ],
+   [
+    37,
+    49,
+    107
+   ],
+   [
+    49,
+    56,
+    65
+   ],
+   [
+    49,
+    57,
+    66
+   ],
+   [
+    50,
+    58,
+    67
+   ],
+   [
+    81,
+    73,
+    73
+   ],
+   [
+    82,
+    74,
+    74
+   ],
+   [
+    83,
+    74,
+    74
+   ],
+   [
+    83,
+    75,
+    75
+   ],
+   [
+    119,
+    119,
+    158
+   ],
+   [
+    119,
+    119,
+    159
+   ],
+   [
+    120,
+    120,
+    160
+   ],
+   [
+    123,
+    33,
+    0
+   ],
+   [
+    139,
+    114,
+    115
+   ],
+   [
+    139,
+    115,
+    115
+   ],
+   [
+    140,
+    115,
+    115
+   ],
+   [
+    163,
+    33,
+    56
+   ],
+   [
+    165,
+    33,
+    57
+   ],
+   [
+    166,
+    166,
+    198
+   ],
+   [
+    166,
+    166,
+    199
+   ],
+   [
+    167,
+    167,
+    199
+   ],
+   [
+    167,
+    167,
+    200
+   ],
+   [
+    168,
+    168,
+    199
+   ],
+   [
+    168,
+    168,
+    200
+   ],
+   [
+    189,
+    107,
+    57
+   ],
+   [
+    222,
+    148,
+    107
+   ],
+   [
+    231,
+    188,
+    155
+   ],
+   [
+    239,
+    239,
+    239
+   ]
+  ]
+ },
+ "facing": {
+  "verdict": {
+   "facing": "right",
+   "confidence": "high",
+   "score": 41.24,
+   "conflict": false,
+   "limbScore": 23.24,
+   "faceScore": 18.0,
+   "face": {
+    "score": 0.146,
+    "skinN": 13,
+    "valid": 6,
+    "used": true,
+    "voteScore": 18.0
+   },
+   "notes": []
+  },
+  "limb": [
+   {
+    "name": "move",
+    "bias": 9.67,
+    "topBias": 11.0,
+    "allBias": 8.33,
+    "n": 6,
+    "valid": 6,
+    "span": 53.0,
+    "used": true,
+    "voteScore": 14.5
+   },
+   {
+    "name": "combo",
+    "bias": 9.6,
+    "topBias": 10.5,
+    "allBias": 8.69,
+    "n": 13,
+    "valid": 13,
+    "span": 51.0,
+    "used": true,
+    "voteScore": 23.99
+   },
+   {
+    "name": "skill1",
+    "bias": -2.5,
+    "topBias": -5.0,
+    "allBias": 0.0,
+    "n": 5,
+    "valid": 5,
+    "span": 59.0,
+    "used": false,
+    "voteScore": 0.0
+   },
+   {
+    "name": "skill1end",
+    "bias": 1.2,
+    "topBias": 2.0,
+    "allBias": 0.4,
+    "n": 5,
+    "valid": 5,
+    "span": 54.0,
+    "used": false,
+    "voteScore": 0.0
+   },
+   {
+    "name": "skill2",
+    "bias": -8.3,
+    "topBias": -9.0,
+    "allBias": -7.6,
+    "n": 5,
+    "valid": 5,
+    "span": 41.0,
+    "used": true,
+    "voteScore": -10.38
+   },
+   {
+    "name": "skill3",
+    "bias": -3.9,
+    "topBias": -4.0,
+    "allBias": -3.8,
+    "n": 5,
+    "valid": 5,
+    "span": 54.0,
+    "used": true,
+    "voteScore": -4.88
+   }
+  ],
+  "source": "manual",
+  "mirrored": false,
+  "post": {
+   "facing": "right",
+   "confidence": "high",
+   "score": 41.24,
+   "conflict": false,
+   "limbScore": 23.24,
+   "faceScore": 18.0,
+   "face": {
+    "score": 0.146,
+    "skinN": 13,
+    "valid": 6,
+    "used": true,
+    "voteScore": 18.0
+   },
+   "notes": []
+  }
+ },
+ "blocks": [
+  {
+   "name": "idle",
+   "fullName": "kiba_idle",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 44,
+    "h": 54,
+    "n": 6,
+    "dir": "units",
+    "anchor": [
+     22.0,
+     53
+    ],
+    "ch": 52,
+    "durs": [
+     200,
+     180,
+     190,
+     180,
+     200,
+     230
+    ],
+    "fps": 5.08
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 16.5,
+     "ax": 16.5,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 1036
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 17.0,
+     "ax": 17.0,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 1059
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 17.0,
+     "ax": 17.0,
+     "ay": 49.0,
+     "tag": "feet",
+     "charN": 1065
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 17.0,
+     "ax": 17.0,
+     "ay": 47.0,
+     "tag": "feet",
+     "charN": 1081
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 17.0,
+     "ax": 17.0,
+     "ay": 49.0,
+     "tag": "feet",
+     "charN": 1065
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 17.0,
+     "ax": 17.0,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 1059
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_idle.png",
+   "json": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_idle.json"
+  },
+  {
+   "name": "move",
+   "fullName": "kiba_move",
+   "mode": "centroid",
+   "mirrored": false,
+   "meta": {
+    "w": 66,
+    "h": 49,
+    "n": 6,
+    "dir": "units",
+    "anchor": [
+     33.0,
+     48
+    ],
+    "ch": 47,
+    "durs": [
+     80,
+     80,
+     80,
+     80,
+     80,
+     95
+    ],
+    "fps": 12.12
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 27.6,
+     "ax": 27.6,
+     "ay": 46.0,
+     "tag": "charC",
+     "charN": 1014
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 30.7,
+     "ax": 30.7,
+     "ay": 45.0,
+     "tag": "charC",
+     "charN": 1053
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 26.6,
+     "ax": 26.6,
+     "ay": 44.0,
+     "tag": "charC",
+     "charN": 934
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 21.9,
+     "ax": 21.9,
+     "ay": 42.0,
+     "tag": "charC",
+     "charN": 921
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 31.4,
+     "ax": 31.4,
+     "ay": 43.0,
+     "tag": "charC",
+     "charN": 1148
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 18.0,
+     "ax": 18.0,
+     "ay": 47.0,
+     "tag": "charC",
+     "charN": 1010
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_move.png",
+   "json": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_move.json"
+  },
+  {
+   "name": "hurt",
+   "fullName": "kiba_hurt",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 46,
+    "h": 55,
+    "n": 2,
+    "dir": "units",
+    "anchor": [
+     23.0,
+     54
+    ],
+    "ch": 53,
+    "durs": [
+     140,
+     260
+    ],
+    "fps": 5.0
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 17.0,
+     "ax": 17.0,
+     "ay": 53.0,
+     "tag": "feet",
+     "charN": 975
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 20.5,
+     "ax": 20.5,
+     "ay": 45.0,
+     "tag": "feet",
+     "charN": 947
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_hurt.png",
+   "json": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_hurt.json"
+  },
+  {
+   "name": "combo",
+   "fullName": "kiba_combo",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 80,
+    "h": 53,
+    "n": 13,
+    "dir": "units",
+    "anchor": [
+     40.0,
+     52
+    ],
+    "ch": 51,
+    "durs": [
+     90,
+     70,
+     70,
+     70,
+     70,
+     70,
+     70,
+     70,
+     70,
+     70,
+     70,
+     110,
+     160
+    ],
+    "fps": 12.26
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 16.5,
+     "ax": 16.5,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 1020
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 18.0,
+     "ax": 18.0,
+     "ay": 47.0,
+     "tag": "feet",
+     "charN": 1177
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 18.0,
+     "ax": 18.0,
+     "ay": 46.0,
+     "tag": "feet",
+     "charN": 1150
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 17.0,
+     "ax": 17.0,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 983
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 18.0,
+     "ax": 18.0,
+     "ay": 49.0,
+     "tag": "feet",
+     "charN": 892
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 14.5,
+     "ax": 14.5,
+     "ay": 46.0,
+     "tag": "feet",
+     "charN": 1143
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 14.0,
+     "ax": 14.0,
+     "ay": 47.0,
+     "tag": "feet",
+     "charN": 1072
+    },
+    {
+     "i": 7,
+     "rootRelLeft": 17.5,
+     "ax": 17.5,
+     "ay": 47.0,
+     "tag": "feet",
+     "charN": 890
+    },
+    {
+     "i": 8,
+     "rootRelLeft": 20.5,
+     "ax": 20.5,
+     "ay": 49.0,
+     "tag": "feet",
+     "charN": 1012
+    },
+    {
+     "i": 9,
+     "rootRelLeft": 26.5,
+     "ax": 26.5,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 1016
+    },
+    {
+     "i": 10,
+     "rootRelLeft": 28.0,
+     "ax": 28.0,
+     "ay": 48.0,
+     "tag": "feet",
+     "charN": 1132
+    },
+    {
+     "i": 11,
+     "rootRelLeft": 25.0,
+     "ax": 25.0,
+     "ay": 47.0,
+     "tag": "feet",
+     "charN": 919
+    },
+    {
+     "i": 12,
+     "rootRelLeft": 24.0,
+     "ax": 24.0,
+     "ay": 45.0,
+     "tag": "feet",
+     "charN": 862
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_combo.png",
+   "json": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_combo.json"
+  },
+  {
+   "name": "skill1",
+   "fullName": "kiba_skill1",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 64,
+    "h": 49,
+    "n": 5,
+    "dir": "units",
+    "anchor": [
+     32.0,
+     48
+    ],
+    "ch": 47,
+    "durs": [
+     90,
+     90,
+     80,
+     70,
+     70
+    ],
+    "fps": 12.5
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 19.5,
+     "ax": 19.5,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 973
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 25.5,
+     "ax": 25.5,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 1074
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 30.0,
+     "ax": 30.0,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 1493
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 30.5,
+     "ax": 30.5,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 1874
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 30.0,
+     "ax": 30.0,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 1569
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_skill1.png",
+   "json": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_skill1.json"
+  },
+  {
+   "name": "skill1end",
+   "fullName": "kiba_skill1end",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 62,
+    "h": 47,
+    "n": 5,
+    "dir": "units",
+    "anchor": [
+     31.0,
+     46
+    ],
+    "ch": 45,
+    "durs": [
+     70,
+     80,
+     80,
+     80,
+     120
+    ],
+    "fps": 11.63
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 25.0,
+     "ax": 25.0,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 1310
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 22.0,
+     "ax": 22.0,
+     "ay": 42.0,
+     "tag": "feet",
+     "charN": 922
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 21.0,
+     "ax": 21.0,
+     "ay": 37.0,
+     "tag": "feet",
+     "charN": 815
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 23.5,
+     "ax": 23.5,
+     "ay": 38.0,
+     "tag": "feet",
+     "charN": 912
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 19.0,
+     "ax": 19.0,
+     "ay": 41.0,
+     "tag": "feet",
+     "charN": 989
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_skill1end.png",
+   "json": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_skill1end.json"
+  },
+  {
+   "name": "skill2",
+   "fullName": "kiba_skill2",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 50,
+    "h": 43,
+    "n": 5,
+    "dir": "units",
+    "anchor": [
+     25.0,
+     42
+    ],
+    "ch": 41,
+    "durs": [
+     90,
+     90,
+     90,
+     90,
+     130
+    ],
+    "fps": 10.2
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 19.0,
+     "ax": 19.0,
+     "ay": 41.0,
+     "tag": "feet",
+     "charN": 977
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 23.0,
+     "ax": 23.0,
+     "ay": 33.0,
+     "tag": "feet",
+     "charN": 904
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 23.5,
+     "ax": 23.5,
+     "ay": 31.0,
+     "tag": "feet",
+     "charN": 866
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 23.0,
+     "ax": 23.0,
+     "ay": 33.0,
+     "tag": "feet",
+     "charN": 904
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 23.5,
+     "ax": 23.5,
+     "ay": 31.0,
+     "tag": "feet",
+     "charN": 866
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_skill2.png",
+   "json": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_skill2.json"
+  },
+  {
+   "name": "skill3",
+   "fullName": "kiba_skill3",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 60,
+    "h": 53,
+    "n": 5,
+    "dir": "units",
+    "anchor": [
+     30.0,
+     52
+    ],
+    "ch": 51,
+    "durs": [
+     80,
+     80,
+     80,
+     80,
+     130
+    ],
+    "fps": 11.11
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 21.0,
+     "ax": 21.0,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 977
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 27.0,
+     "ax": 27.0,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 996
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 28.5,
+     "ax": 28.5,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 1093
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 25.5,
+     "ax": 25.5,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 889
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 24.0,
+     "ax": 24.0,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 832
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_skill3.png",
+   "json": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_skill3.json"
+  },
+  {
+   "name": "dogappear",
+   "fullName": "kiba_dogappear",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 54,
+    "h": 132,
+    "n": 11,
+    "dir": "units",
+    "anchor": [
+     27.0,
+     74
+    ],
+    "ch": 79,
+    "durs": [
+     70,
+     70,
+     70,
+     70,
+     60,
+     60,
+     60,
+     70,
+     80,
+     90,
+     120
+    ],
+    "fps": 13.41
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 28.0,
+     "tag": "feet",
+     "charN": 181
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 22.0,
+     "ax": 22.0,
+     "ay": 59.0,
+     "tag": "feet",
+     "charN": 242
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 22.0,
+     "ax": 22.0,
+     "ay": 73.0,
+     "tag": "feet",
+     "charN": 300
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 21.5,
+     "ax": 21.5,
+     "ay": 22.0,
+     "tag": "feet",
+     "charN": 202
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 11.0,
+     "ax": 11.0,
+     "ay": 22.0,
+     "tag": "feet",
+     "charN": 202
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 13.5,
+     "ax": 13.5,
+     "ay": 22.0,
+     "tag": "feet",
+     "charN": 202
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 10.5,
+     "ax": 10.5,
+     "ay": 22.0,
+     "tag": "feet",
+     "charN": 204
+    },
+    {
+     "i": 7,
+     "rootRelLeft": 18.0,
+     "ax": 18.0,
+     "ay": 31.0,
+     "tag": "feet",
+     "charN": 194
+    },
+    {
+     "i": 8,
+     "rootRelLeft": 20.5,
+     "ax": 20.5,
+     "ay": 42.0,
+     "tag": "feet",
+     "charN": 553
+    },
+    {
+     "i": 9,
+     "rootRelLeft": 23.5,
+     "ax": 23.5,
+     "ay": 42.0,
+     "tag": "feet",
+     "charN": 819
+    },
+    {
+     "i": 10,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 37.0,
+     "tag": "feet",
+     "charN": 858
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_dogappear.png",
+   "json": "D:/NarutoTactics\\work\\kiba\\aligned\\kiba_dogappear.json"
+  }
+ ],
+ "notes": [],
+ "review": "D:/NarutoTactics\\work\\kiba\\aligned\\align_review.png"
+}

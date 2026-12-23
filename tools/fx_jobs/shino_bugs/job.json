@@ -1,0 +1,41 @@
+{
+  "modules": "shino_bugs_modules.mjs",
+  "effects": [
+    {
+      "name": "fx_shino_scatter",
+      "preset": {
+        "id": "shino_scatter",
+        "globals": {
+          "canvas_w": 132, "canvas_h": 122, "frames": 20, "fps": 26, "origin_x": 0.5, "origin_y": 0.5,
+          "theme": "custom",
+          "palette_main": ["#000000", "#060608", "#0f0f13", "#1b1b21", "#2e2e36", "#4a4a55", "#8a8a96", "#f0f0f5"],
+          "palette_accent": ["#000000", "#101014", "#24242a", "#3c3c46", "#5a5a66", "#868696", "#c0c0cc", "#ffffff"],
+          "palette_smoke": "smoke",
+          "outline": "none", "dissolve": "translucent", "cleanup": false
+        },
+        "layers": [
+          { "module": "bug_scatter", "name": "虫群四散", "palette_slot": "main", "follow_dir": false, "params": { "count": 200, "radius": 46, "squash": 0.82, "lift": 8 } }
+        ]
+      },
+      "pad": 3, "trimEmpty": true
+    },
+    {
+      "name": "fx_shino_tornado",
+      "preset": {
+        "id": "shino_tornado",
+        "globals": {
+          "canvas_w": 168, "canvas_h": 196, "frames": 38, "fps": 26, "origin_x": 0.5, "origin_y": 0.89,
+          "theme": "custom",
+          "palette_main": ["#000000", "#060608", "#0f0f13", "#1b1b21", "#2e2e36", "#4a4a55", "#8a8a96", "#f0f0f5"],
+          "palette_accent": ["#000000", "#101014", "#24242a", "#3c3c46", "#5a5a66", "#868696", "#c0c0cc", "#ffffff"],
+          "palette_smoke": "smoke",
+          "outline": "none", "dissolve": "translucent", "cleanup": false
+        },
+        "layers": [
+          { "module": "bug_tornado", "name": "虫龙卷", "palette_slot": "main", "follow_dir": false, "params": { "height": 132, "top_radius": 44, "base_radius": 8, "count": 520, "spin": 2.2, "burst": 60, "burst_at": 0.70 } }
+        ]
+      },
+      "pad": 4, "trimEmpty": true
+    }
+  ]
+}

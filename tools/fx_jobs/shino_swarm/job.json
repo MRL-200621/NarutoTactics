@@ -1,0 +1,186 @@
+{
+  "modules": "shino_swarm_modules.mjs",
+  "effects": [
+    {
+      "name": "fx_shino_swarm_appear",
+      "preset": {
+        "id": "shino_swarm_appear",
+        "globals": {
+          "canvas_w": 96,
+          "canvas_h": 84,
+          "frames": 14,
+          "fps": 24,
+          "origin_x": 0.5,
+          "origin_y": 0.58,
+          "theme": "custom",
+          "palette_main": [
+            "#000000",
+            "#060608",
+            "#0f0f13",
+            "#1b1b21",
+            "#2e2e36",
+            "#4a4a55",
+            "#8a8a96",
+            "#f0f0f5"
+          ],
+          "palette_accent": [
+            "#000000",
+            "#101014",
+            "#24242a",
+            "#3c3c46",
+            "#5a5a66",
+            "#868696",
+            "#c0c0cc",
+            "#ffffff"
+          ],
+          "palette_smoke": "smoke",
+          "outline": "none",
+          "dissolve": "translucent",
+          "cleanup": false
+        },
+        "layers": [
+          {
+            "module": "bug_swarm",
+            "name": "虫群出现",
+            "palette_slot": "main",
+            "follow_dir": false,
+            "params": {
+              "mode": "appear",
+              "count": 240,
+              "radius": 32,
+              "squash": 0.82
+            }
+          }
+        ]
+      },
+      "seed": 7,
+      "cropRect": [
+        0,
+        0,
+        96,
+        84
+      ]
+    },
+    {
+      "name": "fx_shino_swarm_idle",
+      "preset": {
+        "id": "shino_swarm_idle",
+        "globals": {
+          "canvas_w": 96,
+          "canvas_h": 84,
+          "frames": 12,
+          "fps": 12,
+          "loop": true,
+          "origin_x": 0.5,
+          "origin_y": 0.58,
+          "theme": "custom",
+          "palette_main": [
+            "#000000",
+            "#060608",
+            "#0f0f13",
+            "#1b1b21",
+            "#2e2e36",
+            "#4a4a55",
+            "#8a8a96",
+            "#f0f0f5"
+          ],
+          "palette_accent": [
+            "#000000",
+            "#101014",
+            "#24242a",
+            "#3c3c46",
+            "#5a5a66",
+            "#868696",
+            "#c0c0cc",
+            "#ffffff"
+          ],
+          "palette_smoke": "smoke",
+          "outline": "none",
+          "dissolve": "translucent",
+          "cleanup": false
+        },
+        "layers": [
+          {
+            "module": "bug_swarm",
+            "name": "虫群待机",
+            "palette_slot": "main",
+            "follow_dir": false,
+            "params": {
+              "mode": "idle",
+              "count": 240,
+              "radius": 32,
+              "squash": 0.82
+            }
+          }
+        ]
+      },
+      "seed": 7,
+      "cropRect": [
+        0,
+        0,
+        96,
+        84
+      ]
+    },
+    {
+      "name": "fx_shino_swarm_fade",
+      "preset": {
+        "id": "shino_swarm_fade",
+        "globals": {
+          "canvas_w": 96,
+          "canvas_h": 84,
+          "frames": 12,
+          "fps": 24,
+          "origin_x": 0.5,
+          "origin_y": 0.58,
+          "theme": "custom",
+          "palette_main": [
+            "#000000",
+            "#060608",
+            "#0f0f13",
+            "#1b1b21",
+            "#2e2e36",
+            "#4a4a55",
+            "#8a8a96",
+            "#f0f0f5"
+          ],
+          "palette_accent": [
+            "#000000",
+            "#101014",
+            "#24242a",
+            "#3c3c46",
+            "#5a5a66",
+            "#868696",
+            "#c0c0cc",
+            "#ffffff"
+          ],
+          "palette_smoke": "smoke",
+          "outline": "none",
+          "dissolve": "translucent",
+          "cleanup": false
+        },
+        "layers": [
+          {
+            "module": "bug_swarm",
+            "name": "虫群消散",
+            "palette_slot": "main",
+            "follow_dir": false,
+            "params": {
+              "mode": "fade",
+              "count": 240,
+              "radius": 32,
+              "squash": 0.82
+            }
+          }
+        ]
+      },
+      "seed": 7,
+      "cropRect": [
+        0,
+        0,
+        96,
+        84
+      ]
+    }
+  ]
+}

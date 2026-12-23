@@ -1,0 +1,323 @@
+{
+ "src": "C:\\Users\\98036\\Downloads\\多斯.png",
+ "out": "D:\\NarutoTactics\\work\\dosu\\idle_foot",
+ "prefix": "dosu_",
+ "palette": {
+  "base": "idle",
+  "colors": 27,
+  "list": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    40,
+    43
+   ],
+   [
+    53,
+    60,
+    68
+   ],
+   [
+    61,
+    59,
+    73
+   ],
+   [
+    74,
+    77,
+    86
+   ],
+   [
+    75,
+    74,
+    80
+   ],
+   [
+    76,
+    71,
+    77
+   ],
+   [
+    76,
+    71,
+    78
+   ],
+   [
+    86,
+    90,
+    99
+   ],
+   [
+    117,
+    116,
+    122
+   ],
+   [
+    118,
+    113,
+    120
+   ],
+   [
+    125,
+    120,
+    126
+   ],
+   [
+    130,
+    129,
+    135
+   ],
+   [
+    132,
+    107,
+    82
+   ],
+   [
+    140,
+    123,
+    156
+   ],
+   [
+    154,
+    158,
+    167
+   ],
+   [
+    163,
+    161,
+    166
+   ],
+   [
+    165,
+    99,
+    24
+   ],
+   [
+    175,
+    179,
+    188
+   ],
+   [
+    189,
+    165,
+    132
+   ],
+   [
+    190,
+    191,
+    196
+   ],
+   [
+    198,
+    173,
+    214
+   ],
+   [
+    255,
+    156,
+    90
+   ],
+   [
+    255,
+    206,
+    115
+   ],
+   [
+    255,
+    214,
+    214
+   ],
+   [
+    255,
+    255,
+    206
+   ],
+   [
+    255,
+    255,
+    231
+   ]
+  ]
+ },
+ "facing": {
+  "verdict": {
+   "facing": "left",
+   "confidence": "medium",
+   "score": -18.0,
+   "conflict": false,
+   "limbScore": 0.0,
+   "faceScore": -18.0,
+   "face": {
+    "score": -0.206,
+    "skinN": 53,
+    "valid": 4,
+    "used": true,
+    "voteScore": -18.0
+   },
+   "notes": []
+  },
+  "limb": [],
+  "source": "manual",
+  "mirrored": false,
+  "post": {
+   "facing": "left",
+   "confidence": "medium",
+   "score": -18.0,
+   "conflict": false,
+   "limbScore": 0.0,
+   "faceScore": -18.0,
+   "face": {
+    "score": -0.206,
+    "skinN": 53,
+    "valid": 4,
+    "used": true,
+    "voteScore": -18.0
+   },
+   "notes": []
+  }
+ },
+ "blocks": [
+  {
+   "name": "idle",
+   "fullName": "dosu_idle",
+   "mode": "foot",
+   "mirrored": false,
+   "meta": {
+    "w": 45,
+    "h": 51,
+    "n": 4,
+    "dir": "units",
+    "anchor": [
+     22.1,
+     49
+    ],
+    "ch": 47,
+    "durs": [
+     220,
+     220,
+     260,
+     260
+    ],
+    "fps": 4.17
+   },
+   "traces": [
+    {
+     "i": 0,
+     "dx": 0,
+     "dy": 0,
+     "shift": [
+      0,
+      0
+     ],
+     "score": 0.0,
+     "overlap": 1.0,
+     "tag": "footAnchor"
+    },
+    {
+     "i": 1,
+     "dx": 0,
+     "dy": 1,
+     "shift": [
+      0,
+      -1
+     ],
+     "score": 18.48,
+     "overlap": 1.0,
+     "tag": "footAnchor"
+    },
+    {
+     "i": 2,
+     "dx": 0,
+     "dy": 1,
+     "shift": [
+      0,
+      -1
+     ],
+     "score": 14.99,
+     "overlap": 1.0,
+     "tag": "footAnchor"
+    },
+    {
+     "i": 3,
+     "dx": -1,
+     "dy": 1,
+     "shift": [
+      1,
+      -1
+     ],
+     "score": 5.79,
+     "overlap": 0.97,
+     "tag": "footAnchor"
+    }
+   ],
+   "png": "work/dosu/idle_foot\\dosu_idle.png",
+   "json": "work/dosu/idle_foot\\dosu_idle.json",
+   "footAnchor": {
+    "templateFrame": 0,
+    "templateBox": [
+     3,
+     40,
+     14,
+     46
+    ],
+    "shifts": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      1,
+      -1
+     ]
+    ],
+    "matches": [
+     {
+      "i": 0,
+      "dx": 0,
+      "dy": 0,
+      "score": 0.0,
+      "overlap": 1.0
+     },
+     {
+      "i": 1,
+      "dx": 0,
+      "dy": 1,
+      "score": 18.48,
+      "overlap": 1.0
+     },
+     {
+      "i": 2,
+      "dx": 0,
+      "dy": 1,
+      "score": 14.99,
+      "overlap": 1.0
+     },
+     {
+      "i": 3,
+      "dx": -1,
+      "dy": 1,
+      "score": 5.79,
+      "overlap": 0.97
+     }
+    ]
+   }
+  }
+ ],
+ "notes": [],
+ "review": "work/dosu/idle_foot\\align_review.png",
+ "foot_review": [
+  "work/dosu/idle_foot\\foot_anchor_review_dosu_idle.png"
+ ]
+}

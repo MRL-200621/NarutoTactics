@@ -1,0 +1,24 @@
+{
+  "modules": "chidori_hold_modules.mjs",
+  "effects": [
+    {
+      "name": "fx_chidori_hold",
+      "seed": 7,
+      "preset": {
+        "id": "chidori_hold",
+        "globals": {
+          "canvas_w": 104, "canvas_h": 104, "frames": 24, "fps": 30,
+          "origin_x": 0.5, "origin_y": 0.5, "loop": true,
+          "theme": "custom",
+          "palette_main": ["#050c22", "#0c1f58", "#1646b0", "#2479e8", "#53b4ff", "#9ee4ff", "#d9f8ff", "#ffffff"],
+          "palette_accent": ["#06122c", "#0e2a70", "#1a55c8", "#2f86f0", "#63bcff", "#a8e9ff", "#e0faff", "#ffffff"],
+          "outline": "none", "dissolve": "translucent", "cleanup": false
+        },
+        "layers": [
+          { "module": "chidori_hold", "name": "千鸟雷球", "palette_slot": "main", "follow_dir": false, "params": { "core": 6, "reach": 38, "arcs": 15, "branches": 16, "jag": 5.5, "swirl": 3, "sparks": 26, "pulse": 0.12, "glow": 0.85 } }
+        ]
+      },
+      "pad": 2, "trimEmpty": true
+    }
+  ]
+}

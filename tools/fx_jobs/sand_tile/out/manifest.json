@@ -1,0 +1,40 @@
+{
+ "job": "D:/NarutoTactics/tools/fx_jobs/sand_tile/job.json",
+ "outDir": "D:/NarutoTactics/tools/fx_jobs/sand_tile/out",
+ "effects": [
+  {
+   "name": "fx_sand_tile",
+   "w": 64,
+   "h": 64,
+   "n": 8,
+   "totalMs": 1000,
+   "fps": 8,
+   "durs": [
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125,
+    125
+   ],
+   "source": "custom-preset:fx_sand_tile",
+   "rect": [
+    0,
+    0,
+    64,
+    64
+   ],
+   "firstIdx": 0,
+   "lastIdx": 7,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/sand_tile/out/fx_sand_tile.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/sand_tile/out/fx_sand_tile.json",
+    "framesDir": "D:/NarutoTactics/tools/fx_jobs/sand_tile/out/frames/fx_sand_tile",
+    "gif": "D:/NarutoTactics/tools/fx_jobs/sand_tile/out/fx_sand_tile.gif",
+    "sheet": "D:/NarutoTactics/tools/fx_jobs/sand_tile/out/fx_sand_tile_sheet.png"
+   }
+  }
+ ]
+}

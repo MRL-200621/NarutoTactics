@@ -1,0 +1,589 @@
+[
+ {
+  "name": "fx_amaterasu",
+  "w": 114,
+  "h": 92,
+  "n": 31,
+  "totalMs": 1023,
+  "rect": [
+   23,
+   42,
+   137,
+   134
+  ],
+  "firstIdx": 0,
+  "lastIdx": 30,
+  "startOrigMs": 0
+ },
+ {
+  "name": "fx_black_flame",
+  "w": 191,
+  "h": 169,
+  "n": 30,
+  "totalMs": 990,
+  "rect": [
+   11,
+   27,
+   202,
+   196
+  ],
+  "firstIdx": 0,
+  "lastIdx": 29,
+  "startOrigMs": 0,
+  "source": "custom-preset:fx_black_flame",
+  "job": "tools/fx_jobs/black_flame/job.json"
+ },
+ {
+  "name": "fx_buff",
+  "w": 126,
+  "h": 79,
+  "n": 32,
+  "totalMs": 1056,
+  "rect": [
+   24,
+   58,
+   150,
+   137
+  ],
+  "firstIdx": 1,
+  "lastIdx": 32,
+  "startOrigMs": 33
+ },
+ {
+  "name": "fx_chidori",
+  "w": 180,
+  "h": 106,
+  "n": 30,
+  "totalMs": 1090,
+  "rect": [
+   120,
+   6,
+   300,
+   112
+  ],
+  "firstIdx": 33,
+  "lastIdx": 62,
+  "startOrigMs": 1089,
+  "endOrigMs": 2179
+ },
+ {
+  "name": "fx_chidori_ult",
+  "w": 180,
+  "h": 108,
+  "n": 34,
+  "totalMs": 1222,
+  "rect": [
+   120,
+   4,
+   300,
+   112
+  ],
+  "firstIdx": 33,
+  "lastIdx": 66,
+  "startOrigMs": 1089,
+  "endOrigMs": 2311
+ },
+ {
+  "name": "fx_earth_wall",
+  "w": 122,
+  "h": 134,
+  "n": 28,
+  "totalMs": 924,
+  "rect": [
+   26,
+   22,
+   148,
+   156
+  ],
+  "firstIdx": 0,
+  "lastIdx": 27,
+  "startOrigMs": 0
+ },
+ {
+  "name": "fx_eye_red",
+  "w": 106,
+  "h": 99,
+  "n": 19,
+  "totalMs": 627,
+  "rect": [
+   17,
+   10,
+   123,
+   109
+  ],
+  "firstIdx": 0,
+  "lastIdx": 18,
+  "startOrigMs": 0
+ },
+ {
+  "name": "fx_fireball",
+  "w": 127,
+  "h": 113,
+  "n": 28,
+  "totalMs": 924,
+  "rect": [
+   30,
+   33,
+   157,
+   146
+  ],
+  "firstIdx": 1,
+  "lastIdx": 28,
+  "startOrigMs": 33
+ },
+ {
+  "name": "fx_genjutsu",
+  "w": 116,
+  "h": 87,
+  "n": 32,
+  "totalMs": 1056,
+  "rect": [
+   22,
+   34,
+   138,
+   121
+  ],
+  "firstIdx": 1,
+  "lastIdx": 32,
+  "startOrigMs": 33
+ },
+ {
+  "name": "fx_heal",
+  "w": 117,
+  "h": 89,
+  "n": 29,
+  "totalMs": 957,
+  "rect": [
+   28,
+   53,
+   145,
+   142
+  ],
+  "firstIdx": 0,
+  "lastIdx": 28,
+  "startOrigMs": 0
+ },
+ {
+  "name": "fx_ice",
+  "w": 129,
+  "h": 97,
+  "n": 25,
+  "totalMs": 825,
+  "rect": [
+   16,
+   37,
+   145,
+   134
+  ],
+  "firstIdx": 1,
+  "lastIdx": 25,
+  "startOrigMs": 33
+ },
+ {
+  "name": "fx_manda",
+  "w": 264,
+  "h": 200,
+  "n": 45,
+  "totalMs": 1485,
+  "rect": [
+   57,
+   30,
+   321,
+   230
+  ],
+  "firstIdx": 0,
+  "lastIdx": 44,
+  "startOrigMs": 0
+ },
+ {
+  "name": "fx_oodama",
+  "w": 232,
+  "h": 120,
+  "n": 39,
+  "totalMs": 1287,
+  "rect": [
+   0,
+   0,
+   232,
+   120
+  ],
+  "firstIdx": 0,
+  "lastIdx": 38,
+  "startOrigMs": 0,
+  "endOrigMs": 1287
+ },
+ {
+  "name": "fx_petals",
+  "w": 152,
+  "h": 156,
+  "n": 26,
+  "totalMs": 858,
+  "rect": [
+   19,
+   22,
+   171,
+   178
+  ],
+  "firstIdx": 2,
+  "lastIdx": 27,
+  "startOrigMs": 66
+ },
+ {
+  "name": "fx_raikiri",
+  "w": 180,
+  "h": 106,
+  "n": 27,
+  "totalMs": 991,
+  "rect": [
+   120,
+   6,
+   300,
+   112
+  ],
+  "firstIdx": 33,
+  "lastIdx": 59,
+  "startOrigMs": 1089,
+  "endOrigMs": 2080
+ },
+ {
+  "name": "fx_raikiri_ult",
+  "w": 180,
+  "h": 108,
+  "n": 34,
+  "totalMs": 1222,
+  "rect": [
+   120,
+   4,
+   300,
+   112
+  ],
+  "firstIdx": 33,
+  "lastIdx": 66,
+  "startOrigMs": 1089,
+  "endOrigMs": 2311
+ },
+ {
+  "name": "fx_rasengan",
+  "w": 152,
+  "h": 107,
+  "n": 31,
+  "totalMs": 1023,
+  "rect": [
+   41,
+   6,
+   193,
+   113
+  ],
+  "firstIdx": 0,
+  "lastIdx": 30,
+  "startOrigMs": 0,
+  "endOrigMs": 1023
+ },
+ {
+  "name": "fx_rasengan_hold",
+  "w": 96,
+  "h": 96,
+  "n": 18,
+  "totalMs": 594,
+  "rect": [
+   8,
+   8,
+   104,
+   104
+  ],
+  "firstIdx": 0,
+  "lastIdx": 17,
+  "startOrigMs": 0,
+  "endOrigMs": 594
+ },
+ {
+  "name": "fx_sharingan",
+  "w": 128,
+  "h": 91,
+  "n": 34,
+  "totalMs": 1122,
+  "rect": [
+   16,
+   38,
+   144,
+   129
+  ],
+  "firstIdx": 1,
+  "lastIdx": 34,
+  "startOrigMs": 33
+ },
+ {
+  "name": "fx_slam",
+  "w": 138,
+  "h": 121,
+  "n": 21,
+  "totalMs": 693,
+  "rect": [
+   16,
+   29,
+   154,
+   150
+  ],
+  "firstIdx": 1,
+  "lastIdx": 21,
+  "startOrigMs": 33
+ },
+ {
+  "name": "fx_smoke",
+  "w": 72,
+  "h": 71,
+  "n": 18,
+  "totalMs": 594,
+  "rect": [
+   42,
+   43,
+   114,
+   114
+  ],
+  "firstIdx": 0,
+  "lastIdx": 17,
+  "startOrigMs": 0
+ },
+ {
+  "name": "fx_snake",
+  "w": 164,
+  "h": 116,
+  "n": 23,
+  "totalMs": 759,
+  "rect": [
+   63,
+   29,
+   227,
+   145
+  ],
+  "firstIdx": 0,
+  "lastIdx": 22,
+  "startOrigMs": 0
+ },
+ {
+  "name": "fx_wall",
+  "w": 107,
+  "h": 87,
+  "n": 1,
+  "totalMs": 1000,
+  "rect": [
+   31,
+   33,
+   138,
+   120
+  ],
+  "firstIdx": 0,
+  "lastIdx": 0,
+  "startOrigMs": 0
+ },
+ {
+  "name": "fx_wall_break",
+  "w": 168,
+  "h": 128,
+  "n": 24,
+  "totalMs": 792,
+  "rect": [
+   0,
+   28,
+   168,
+   156
+  ],
+  "firstIdx": 0,
+  "lastIdx": 23,
+  "startOrigMs": 0
+ },
+ {
+  "name": "fx_water",
+  "w": 126,
+  "h": 97,
+  "n": 22,
+  "totalMs": 726,
+  "rect": [
+   25,
+   37,
+   151,
+   134
+  ],
+  "firstIdx": 1,
+  "lastIdx": 22,
+  "startOrigMs": 33
+ },
+ {
+  "name": "fx_water_dragon",
+  "w": 180,
+  "h": 128,
+  "n": 27,
+  "totalMs": 891,
+  "rect": [
+   58,
+   26,
+   238,
+   154
+  ],
+  "firstIdx": 0,
+  "lastIdx": 26,
+  "startOrigMs": 0
+ },
+ {
+  "name": "fx_water_dragon_leap",
+  "w": 269,
+  "h": 200,
+  "n": 44,
+  "totalMs": 1452,
+  "rect": [
+   40,
+   40,
+   309,
+   240
+  ],
+  "firstIdx": 0,
+  "lastIdx": 43,
+  "startOrigMs": 0,
+  "source": "custom-preset:fx_water_dragon_leap",
+  "job": "tools/fx_jobs/water_dragon_leap/job.json"
+ },
+ {
+  "name": "fx_water_prison",
+  "w": 164,
+  "h": 164,
+  "n": 20,
+  "totalMs": 840,
+  "rect": [
+   18,
+   18,
+   182,
+   182
+  ],
+  "firstIdx": 0,
+  "lastIdx": 19,
+  "startOrigMs": 0,
+  "source": "custom-preset:fx_water_prison",
+  "job": "tools/fx_jobs/water_prison/job.json"
+ },
+ {
+  "name": "fx_ice_spikes",
+  "w": 225,
+  "h": 195,
+  "n": 35,
+  "totalMs": 1155,
+  "rect": [
+   0,
+   25,
+   225,
+   220
+  ],
+  "firstIdx": 0,
+  "lastIdx": 34,
+  "startOrigMs": 0,
+  "source": "custom-preset:fx_ice_spikes",
+  "job": "tools/fx_jobs/ice_spikes/job.json"
+ },
+ {
+  "name": "fx_neji_bagua",
+  "w": 345,
+  "h": 177,
+  "n": 47,
+  "totalMs": 1551,
+  "rect": [
+   0,
+   0,
+   345,
+   177
+  ],
+  "firstIdx": 0,
+  "lastIdx": 46,
+  "startOrigMs": 0,
+  "source": "jeff-fx-forge:taiji_formation",
+  "job": "tools/fx_jobs/neji_bagua/job.json"
+ },
+ {
+  "name": "fx_shino_scatter",
+  "w": 108,
+  "h": 85,
+  "n": 20,
+  "totalMs": 760,
+  "rect": [
+   0,
+   0,
+   108,
+   85
+  ],
+  "firstIdx": 0,
+  "lastIdx": 19,
+  "startOrigMs": 0,
+  "source": "custom-preset:fx_shino_scatter",
+  "job": "tools/fx_jobs/shino_bugs/job.json"
+ },
+ {
+  "name": "fx_shino_tornado",
+  "w": 168,
+  "h": 196,
+  "n": 38,
+  "totalMs": 1444,
+  "rect": [
+   0,
+   0,
+   168,
+   196
+  ],
+  "firstIdx": 0,
+  "lastIdx": 37,
+  "startOrigMs": 0,
+  "source": "custom-preset:fx_shino_tornado",
+  "job": "tools/fx_jobs/shino_bugs/job.json"
+ },
+ {
+  "name": "fx_shino_swarm_appear",
+  "w": 96,
+  "h": 84,
+  "n": 14,
+  "totalMs": 588,
+  "rect": [
+   0,
+   0,
+   96,
+   84
+  ],
+  "firstIdx": 0,
+  "lastIdx": 13,
+  "startOrigMs": 0,
+  "source": "custom-preset:fx_shino_swarm_appear",
+  "job": "tools/fx_jobs/shino_swarm/job.json"
+ },
+ {
+  "name": "fx_shino_swarm_idle",
+  "w": 96,
+  "h": 84,
+  "n": 12,
+  "totalMs": 996,
+  "rect": [
+   0,
+   0,
+   96,
+   84
+  ],
+  "firstIdx": 0,
+  "lastIdx": 11,
+  "startOrigMs": 0,
+  "source": "custom-preset:fx_shino_swarm_idle",
+  "job": "tools/fx_jobs/shino_swarm/job.json"
+ },
+ {
+  "name": "fx_shino_swarm_fade",
+  "w": 96,
+  "h": 84,
+  "n": 12,
+  "totalMs": 504,
+  "rect": [
+   0,
+   0,
+   96,
+   84
+  ],
+  "firstIdx": 0,
+  "lastIdx": 11,
+  "startOrigMs": 0,
+  "source": "custom-preset:fx_shino_swarm_fade",
+  "job": "tools/fx_jobs/shino_swarm/job.json"
+ }
+]

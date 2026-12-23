@@ -1,0 +1,544 @@
+{
+ "src": "C:\\Users\\98036\\Downloads\\IMG_1815.png",
+ "out": "D:\\NarutoTactics\\work\\naruto_v2\\sheet",
+ "prefix": "",
+ "palette": {
+  "base": "idle",
+  "colors": 17,
+  "list": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    88
+   ],
+   [
+    0,
+    72,
+    168
+   ],
+   [
+    48,
+    48,
+    48
+   ],
+   [
+    72,
+    24,
+    0
+   ],
+   [
+    88,
+    88,
+    88
+   ],
+   [
+    96,
+    72,
+    8
+   ],
+   [
+    120,
+    16,
+    0
+   ],
+   [
+    168,
+    160,
+    144
+   ],
+   [
+    184,
+    48,
+    0
+   ],
+   [
+    192,
+    80,
+    32
+   ],
+   [
+    216,
+    112,
+    32
+   ],
+   [
+    224,
+    200,
+    80
+   ],
+   [
+    240,
+    136,
+    0
+   ],
+   [
+    240,
+    192,
+    112
+   ],
+   [
+    240,
+    240,
+    32
+   ],
+   [
+    240,
+    240,
+    240
+   ]
+  ]
+ },
+ "facing": {
+  "verdict": {
+   "facing": "left",
+   "confidence": "medium",
+   "score": -6.88,
+   "conflict": false,
+   "limbScore": -6.88,
+   "faceScore": 0.0,
+   "face": {
+    "score": -0.024,
+    "skinN": 12,
+    "valid": 3,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  },
+  "limb": [
+   {
+    "name": "attack",
+    "bias": -0.5,
+    "topBias": -5.0,
+    "allBias": 4.0,
+    "n": 4,
+    "valid": 4,
+    "span": 43.0,
+    "used": false,
+    "voteScore": 0.0
+   },
+   {
+    "name": "move",
+    "bias": -6.88,
+    "topBias": -4.0,
+    "allBias": -9.75,
+    "n": 4,
+    "valid": 4,
+    "span": 44.0,
+    "used": true,
+    "voteScore": -6.88
+   }
+  ],
+  "source": "auto",
+  "mirrored": true,
+  "post": {
+   "facing": "right",
+   "confidence": "medium",
+   "score": 6.88,
+   "conflict": false,
+   "limbScore": 6.88,
+   "faceScore": 0.0,
+   "face": {
+    "score": -0.005,
+    "skinN": 12,
+    "valid": 3,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  }
+ },
+ "blocks": [
+  {
+   "name": "idle",
+   "fullName": "idle",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 42,
+    "h": 46,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     21.0,
+     45
+    ],
+    "ch": 44,
+    "durs": [
+     220,
+     220,
+     260
+    ],
+    "fps": 4.29
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 44.0,
+     "tag": "feet",
+     "charN": 845
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 16.0,
+     "ax": 16.0,
+     "ay": 43.0,
+     "tag": "feet",
+     "charN": 833
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 16.5,
+     "ax": 16.5,
+     "ay": 42.0,
+     "tag": "feet",
+     "charN": 820
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\naruto_v2\\sheet\\idle.png",
+   "json": "D:/NarutoTactics\\work\\naruto_v2\\sheet\\idle.json"
+  },
+  {
+   "name": "attack",
+   "fullName": "attack",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 60,
+    "h": 42,
+    "n": 4,
+    "dir": "units",
+    "anchor": [
+     30.0,
+     41
+    ],
+    "ch": 40,
+    "durs": [
+     70,
+     70,
+     90,
+     150
+    ],
+    "fps": 10.53
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 17.0,
+     "ax": 17.0,
+     "ay": 40.0,
+     "tag": "feet",
+     "charN": 817
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 39.0,
+     "tag": "feet",
+     "charN": 938
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 20.5,
+     "ax": 20.5,
+     "ay": 37.0,
+     "tag": "feet",
+     "charN": 876
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 13.5,
+     "ax": 13.5,
+     "ay": 35.0,
+     "tag": "feet",
+     "charN": 712
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\naruto_v2\\sheet\\attack.png",
+   "json": "D:/NarutoTactics\\work\\naruto_v2\\sheet\\attack.json"
+  },
+  {
+   "name": "cast",
+   "fullName": "cast",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 46,
+    "h": 52,
+    "n": 4,
+    "dir": "units",
+    "anchor": [
+     23.0,
+     51
+    ],
+    "ch": 50,
+    "durs": [
+     80,
+     85,
+     90,
+     135
+    ],
+    "fps": 10.26
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 22.0,
+     "ax": 22.0,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 1001
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 15.0,
+     "ax": 15.0,
+     "ay": 45.0,
+     "tag": "feet",
+     "charN": 816
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 16.0,
+     "ax": 16.0,
+     "ay": 44.0,
+     "tag": "feet",
+     "charN": 764
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 17.0,
+     "ax": 17.0,
+     "ay": 47.0,
+     "tag": "feet",
+     "charN": 1001
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\naruto_v2\\sheet\\cast.png",
+   "json": "D:/NarutoTactics\\work\\naruto_v2\\sheet\\cast.json"
+  },
+  {
+   "name": "hurt",
+   "fullName": "hurt",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 42,
+    "h": 45,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     21.0,
+     44
+    ],
+    "ch": 43,
+    "durs": [
+     110,
+     110,
+     140
+    ],
+    "fps": 8.33
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 20.0,
+     "ax": 20.0,
+     "ay": 38.0,
+     "tag": "feet",
+     "charN": 447
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 14.0,
+     "ax": 14.0,
+     "ay": 40.0,
+     "tag": "feet",
+     "charN": 754
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 16.5,
+     "ax": 16.5,
+     "ay": 43.0,
+     "tag": "feet",
+     "charN": 784
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\naruto_v2\\sheet\\hurt.png",
+   "json": "D:/NarutoTactics\\work\\naruto_v2\\sheet\\hurt.json"
+  },
+  {
+   "name": "low",
+   "fullName": "low",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 46,
+    "h": 41,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     23.0,
+     40
+    ],
+    "ch": 39,
+    "durs": [
+     300,
+     300,
+     400
+    ],
+    "fps": 3.0
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 20.5,
+     "ax": 20.5,
+     "ay": 38.0,
+     "tag": "feet",
+     "charN": 720
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 19.5,
+     "ax": 19.5,
+     "ay": 39.0,
+     "tag": "feet",
+     "charN": 721
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 21.5,
+     "ax": 21.5,
+     "ay": 36.0,
+     "tag": "feet",
+     "charN": 725
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\naruto_v2\\sheet\\low.png",
+   "json": "D:/NarutoTactics\\work\\naruto_v2\\sheet\\low.json"
+  },
+  {
+   "name": "faint",
+   "fullName": "faint",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 60,
+    "h": 40,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     30.0,
+     39
+    ],
+    "ch": 38,
+    "durs": [
+     120,
+     180,
+     400
+    ],
+    "fps": 4.29
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 17.0,
+     "ax": 17.0,
+     "ay": 38.0,
+     "tag": "feet",
+     "charN": 813
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 27.0,
+     "ax": 27.0,
+     "ay": 29.0,
+     "tag": "feet",
+     "charN": 688
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 17.0,
+     "tag": "feet",
+     "charN": 523
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\naruto_v2\\sheet\\faint.png",
+   "json": "D:/NarutoTactics\\work\\naruto_v2\\sheet\\faint.json"
+  },
+  {
+   "name": "move",
+   "fullName": "move",
+   "mode": "centroid",
+   "mirrored": true,
+   "meta": {
+    "w": 60,
+    "h": 48,
+    "n": 4,
+    "dir": "units",
+    "anchor": [
+     30.0,
+     47
+    ],
+    "ch": 46,
+    "durs": [
+     90,
+     90,
+     90,
+     90
+    ],
+    "fps": 11.11
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 19.8,
+     "ax": 19.8,
+     "ay": 42.0,
+     "tag": "charC",
+     "charN": 731
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 19.9,
+     "ax": 19.9,
+     "ay": 45.0,
+     "tag": "charC",
+     "charN": 771
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 18.5,
+     "ax": 18.5,
+     "ay": 46.0,
+     "tag": "charC",
+     "charN": 701
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 19.5,
+     "ax": 19.5,
+     "ay": 43.0,
+     "tag": "charC",
+     "charN": 815
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\naruto_v2\\sheet\\move.png",
+   "json": "D:/NarutoTactics\\work\\naruto_v2\\sheet\\move.json"
+  }
+ ],
+ "notes": [],
+ "review": "D:/NarutoTactics\\work\\naruto_v2\\sheet\\align_review.png"
+}

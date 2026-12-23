@@ -1,0 +1,758 @@
+{
+ "spec": [
+  720,
+  420
+ ],
+ "items": [
+  {
+   "name": "cutin_chidori.png",
+   "orig": [
+    205,
+    131
+   ],
+   "trim_bbox": [
+    0,
+    2,
+    205,
+    130
+   ],
+   "trim_size": [
+    205,
+    128
+   ],
+   "scale": 3.5122,
+   "scaled": [
+    720,
+    450
+   ],
+   "crop": [
+    0,
+    15
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_chidori_black.png",
+   "orig": [
+    276,
+    83
+   ],
+   "trim_bbox": [
+    2,
+    2,
+    233,
+    82
+   ],
+   "trim_size": [
+    231,
+    80
+   ],
+   "scale": 5.25,
+   "scaled": [
+    1213,
+    420
+   ],
+   "crop": [
+    149,
+    0
+   ],
+   "focus": [
+    0.42,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_choji.png",
+   "orig": [
+    654,
+    240
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    654,
+    240
+   ],
+   "trim_size": [
+    654,
+    240
+   ],
+   "scale": 1.75,
+   "scaled": [
+    1144,
+    420
+   ],
+   "crop": [
+    212,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_dosu.png",
+   "orig": [
+    489,
+    288
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    489,
+    288
+   ],
+   "trim_size": [
+    489,
+    288
+   ],
+   "scale": 1.4724,
+   "scaled": [
+    720,
+    424
+   ],
+   "crop": [
+    0,
+    2
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_gaara.png",
+   "orig": [
+    520,
+    320
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    520,
+    320
+   ],
+   "trim_size": [
+    520,
+    320
+   ],
+   "scale": 1.3846,
+   "scaled": [
+    720,
+    443
+   ],
+   "crop": [
+    0,
+    12
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_gaara_beast.png",
+   "orig": [
+    720,
+    240
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    720,
+    240
+   ],
+   "trim_size": [
+    720,
+    240
+   ],
+   "scale": 1.75,
+   "scaled": [
+    1260,
+    420
+   ],
+   "crop": [
+    270,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_ino.png",
+   "orig": [
+    690,
+    240
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    690,
+    240
+   ],
+   "trim_size": [
+    690,
+    240
+   ],
+   "scale": 1.75,
+   "scaled": [
+    1208,
+    420
+   ],
+   "crop": [
+    244,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_kankuro.png",
+   "orig": [
+    512,
+    160
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    512,
+    160
+   ],
+   "trim_size": [
+    512,
+    160
+   ],
+   "scale": 2.625,
+   "scaled": [
+    1344,
+    420
+   ],
+   "crop": [
+    312,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_karasu.png",
+   "orig": [
+    495,
+    240
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    495,
+    240
+   ],
+   "trim_size": [
+    495,
+    240
+   ],
+   "scale": 1.75,
+   "scaled": [
+    866,
+    420
+   ],
+   "crop": [
+    73,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_kiba.png",
+   "orig": [
+    756,
+    237
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    756,
+    237
+   ],
+   "trim_size": [
+    756,
+    237
+   ],
+   "scale": 1.7722,
+   "scaled": [
+    1340,
+    420
+   ],
+   "crop": [
+    310,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_kin.png",
+   "orig": [
+    396,
+    423
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    396,
+    423
+   ],
+   "trim_size": [
+    396,
+    423
+   ],
+   "scale": 1.8182,
+   "scaled": [
+    720,
+    769
+   ],
+   "crop": [
+    0,
+    98
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "name": "cutin_lee.png",
+   "orig": [
+    468,
+    240
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    468,
+    240
+   ],
+   "trim_size": [
+    468,
+    240
+   ],
+   "scale": 1.75,
+   "scaled": [
+    819,
+    420
+   ],
+   "crop": [
+    50,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_lee_rin.png",
+   "orig": [
+    489,
+    240
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    489,
+    240
+   ],
+   "trim_size": [
+    489,
+    240
+   ],
+   "scale": 1.75,
+   "scaled": [
+    856,
+    420
+   ],
+   "crop": [
+    68,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_mangekyo.png",
+   "orig": [
+    258,
+    258
+   ],
+   "trim_bbox": [
+    2,
+    2,
+    256,
+    256
+   ],
+   "trim_size": [
+    254,
+    254
+   ],
+   "scale": 2.8346,
+   "scaled": [
+    720,
+    720
+   ],
+   "crop": [
+    0,
+    150
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_neji.png",
+   "orig": [
+    453,
+    240
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    453,
+    240
+   ],
+   "trim_size": [
+    453,
+    240
+   ],
+   "scale": 1.75,
+   "scaled": [
+    793,
+    420
+   ],
+   "crop": [
+    36,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_raikiri.png",
+   "orig": [
+    640,
+    341
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    633,
+    341
+   ],
+   "trim_size": [
+    633,
+    341
+   ],
+   "scale": 1.2317,
+   "scaled": [
+    780,
+    420
+   ],
+   "crop": [
+    30,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_rasengan.png",
+   "orig": [
+    255,
+    161
+   ],
+   "trim_bbox": [
+    0,
+    31,
+    255,
+    135
+   ],
+   "trim_size": [
+    255,
+    104
+   ],
+   "scale": 4.0385,
+   "scaled": [
+    1030,
+    420
+   ],
+   "crop": [
+    155,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_sakura.png",
+   "orig": [
+    600,
+    600
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    600,
+    600
+   ],
+   "trim_size": [
+    600,
+    600
+   ],
+   "scale": 1.2,
+   "scaled": [
+    720,
+    720
+   ],
+   "crop": [
+    0,
+    49
+   ],
+   "focus": [
+    0.5,
+    0.36
+   ]
+  },
+  {
+   "name": "cutin_sharingan_black.png",
+   "orig": [
+    259,
+    83
+   ],
+   "trim_bbox": [
+    12,
+    2,
+    252,
+    82
+   ],
+   "trim_size": [
+    240,
+    80
+   ],
+   "scale": 5.25,
+   "scaled": [
+    1260,
+    420
+   ],
+   "crop": [
+    270,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_shikamaru.png",
+   "orig": [
+    492,
+    240
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    492,
+    240
+   ],
+   "trim_size": [
+    492,
+    240
+   ],
+   "scale": 1.75,
+   "scaled": [
+    861,
+    420
+   ],
+   "crop": [
+    70,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_shino.png",
+   "orig": [
+    738,
+    240
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    738,
+    240
+   ],
+   "trim_size": [
+    738,
+    240
+   ],
+   "scale": 1.75,
+   "scaled": [
+    1292,
+    420
+   ],
+   "crop": [
+    286,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_shino_ult.png",
+   "orig": [
+    738,
+    240
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    738,
+    240
+   ],
+   "trim_size": [
+    738,
+    240
+   ],
+   "scale": 1.75,
+   "scaled": [
+    1292,
+    420
+   ],
+   "crop": [
+    286,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_snake.png",
+   "orig": [
+    254,
+    83
+   ],
+   "trim_bbox": [
+    6,
+    1,
+    253,
+    81
+   ],
+   "trim_size": [
+    247,
+    80
+   ],
+   "scale": 5.25,
+   "scaled": [
+    1297,
+    420
+   ],
+   "crop": [
+    288,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_temari.png",
+   "orig": [
+    570,
+    240
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    570,
+    240
+   ],
+   "trim_size": [
+    570,
+    240
+   ],
+   "scale": 1.75,
+   "scaled": [
+    998,
+    420
+   ],
+   "crop": [
+    139,
+    0
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "name": "cutin_zaku.png",
+   "orig": [
+    470,
+    480
+   ],
+   "trim_bbox": [
+    0,
+    0,
+    470,
+    480
+   ],
+   "trim_size": [
+    470,
+    480
+   ],
+   "scale": 1.5319,
+   "scaled": [
+    720,
+    735
+   ],
+   "crop": [
+    0,
+    47
+   ],
+   "focus": [
+    0.5,
+    0.35
+   ]
+  }
+ ]
+}

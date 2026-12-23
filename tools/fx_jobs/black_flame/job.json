@@ -1,0 +1,309 @@
+{
+  "modules": "black_flame_modules.mjs",
+  "effects": [
+    {
+      "name": "fx_black_flame",
+      "preset": {
+        "id": "black_flame",
+        "globals": {
+          "canvas_w": 224,
+          "canvas_h": 196,
+          "frames": 30,
+          "fps": 30,
+          "origin_x": 0.5,
+          "origin_y": 0.857,
+          "theme": "custom",
+          "palette_main": [
+            "#040208",
+            "#0c0618",
+            "#180b2c",
+            "#281347",
+            "#3e1d6c",
+            "#5c2c9c",
+            "#8a4cd0",
+            "#d0a4ff"
+          ],
+          "palette_accent": [
+            "#1c0a2e",
+            "#3a125e",
+            "#60209c",
+            "#8e3ad4",
+            "#bc66f5",
+            "#e29cff",
+            "#f7d2ff",
+            "#ffffff"
+          ],
+          "palette_smoke": "shadow",
+          "outline": "none",
+          "dissolve": "translucent",
+          "cleanup": false
+        },
+        "layers": [
+          {
+            "module": "light",
+            "name": "暗焰幽光",
+            "palette_slot": "main",
+            "t_end": 0.68,
+            "offset_y": -46,
+            "params": {
+              "radius": 56,
+              "strength": 0.55,
+              "tone": 0.45,
+              "attack": 0.5,
+              "flicker": 0.4
+            }
+          },
+          {
+            "module": "particles",
+            "name": "底层黑烟",
+            "palette_slot": "smoke",
+            "t_start": 0.1,
+            "t_end": 0.68,
+            "offset_y": -8,
+            "follow_dir": false,
+            "params": {
+              "count": 18,
+              "shape": "puff",
+              "size": 8,
+              "size_end": 1.7,
+              "emit_shape": "box",
+              "emit_radius": 36,
+              "emit_height": 8,
+              "spread": 70,
+              "angle_offset": 270,
+              "speed": 34,
+              "speed_random": 0.5,
+              "gravity": -20,
+              "drag": 1.5,
+              "emit_mode": "stream",
+              "emit_time": 0.8,
+              "life": 0.62,
+              "life_random": 0.25,
+              "cool": 0.2,
+              "fade_from": 0.35,
+              "bright": 0.55
+            }
+          },
+          {
+            "module": "burst",
+            "name": "炸裂闪星",
+            "palette_slot": "accent",
+            "t_start": 0.675,
+            "t_end": 0.86,
+            "offset_y": -42,
+            "params": {
+              "rays": 16,
+              "length": 54,
+              "width": 6,
+              "spread": 360,
+              "length_random": 0.4,
+              "angle_random": 0.4,
+              "alternate": 0.35,
+              "inner": 0.1,
+              "easing": "out_expo",
+              "ray_time": 0.82,
+              "detach": 0.72,
+              "flash": "star",
+              "flash_size": 18,
+              "flash_time": 0.32,
+              "light": 0.8,
+              "light_size": 46
+            }
+          },
+          {
+            "module": "ebon_flame",
+            "name": "黑炎外缘",
+            "palette_slot": "main",
+            "params": {
+              "mode": "rim",
+              "spread": 52,
+              "height": 102,
+              "tongues": 12,
+              "sway": 12.5,
+              "grow_end": 0.5,
+              "burst_at": 0.67,
+              "burst_radius": 78,
+              "burst_rays": 15
+            }
+          },
+          {
+            "module": "ebon_flame",
+            "name": "黑炎内核",
+            "palette_slot": "main",
+            "params": {
+              "mode": "core",
+              "spread": 52,
+              "height": 102,
+              "tongues": 12,
+              "sway": 12.5,
+              "grow_end": 0.5,
+              "burst_at": 0.67,
+              "burst_radius": 78,
+              "burst_rays": 15
+            }
+          },
+          {
+            "module": "particles",
+            "name": "升腾黑烬",
+            "palette_slot": "accent",
+            "t_start": 0.14,
+            "t_end": 0.7,
+            "offset_y": -46,
+            "follow_dir": false,
+            "params": {
+              "count": 34,
+              "shape": "star",
+              "size": 3.2,
+              "size_end": 0.4,
+              "emit_shape": "box",
+              "emit_radius": 34,
+              "emit_height": 48,
+              "spread": 50,
+              "angle_offset": 270,
+              "speed": 60,
+              "speed_random": 0.7,
+              "gravity": -46,
+              "drag": 1.2,
+              "emit_mode": "stream",
+              "emit_time": 0.78,
+              "life": 0.58,
+              "life_random": 0.3,
+              "cool": 0.25,
+              "fade_from": 0.5,
+              "flicker": 0.6,
+              "flicker_from": 0.25,
+              "flicker_rate": 5,
+              "glow": 0.4,
+              "glow_size": 4
+            }
+          },
+          {
+            "module": "light",
+            "name": "炸裂紫光",
+            "palette_slot": "main",
+            "t_start": 0.675,
+            "t_end": 0.93,
+            "offset_y": -42,
+            "params": {
+              "radius": 70,
+              "strength": 1.0,
+              "tone": 0.62,
+              "attack": 0
+            }
+          },
+          {
+            "module": "ring",
+            "name": "暗炎冲击环",
+            "palette_slot": "accent",
+            "t_start": 0.68,
+            "t_end": 0.96,
+            "offset_y": -26,
+            "follow_dir": false,
+            "outline": false,
+            "params": {
+              "radius": 78,
+              "width": 5.5,
+              "thin": 0.72,
+              "start": 0.14,
+              "squash": 0.55,
+              "rings": 2,
+              "ring_delay": 0.2,
+              "easing": "out_expo",
+              "rim": 0.9
+            }
+          },
+          {
+            "module": "particles",
+            "name": "黑炎爆散烟",
+            "palette_slot": "smoke",
+            "t_start": 0.68,
+            "offset_y": -40,
+            "follow_dir": false,
+            "params": {
+              "count": 22,
+              "shape": "puff",
+              "size": 12,
+              "size_end": 1.9,
+              "emit_shape": "circle",
+              "emit_radius": 20,
+              "spread": 360,
+              "speed": 96,
+              "speed_random": 0.6,
+              "drag": 2.2,
+              "gravity": -18,
+              "emit_mode": "burst",
+              "life": 0.58,
+              "life_random": 0.25,
+              "cool": 0.25,
+              "fade_from": 0.4,
+              "bright": 0.6
+            }
+          },
+          {
+            "module": "particles",
+            "name": "爆裂余烬",
+            "palette_slot": "accent",
+            "t_start": 0.68,
+            "offset_y": -40,
+            "follow_dir": false,
+            "params": {
+              "count": 46,
+              "shape": "star",
+              "size": 3.8,
+              "size_end": 0.4,
+              "emit_shape": "circle",
+              "emit_radius": 16,
+              "spread": 360,
+              "speed": 200,
+              "speed_random": 0.75,
+              "drag": 2.4,
+              "gravity": 90,
+              "emit_mode": "burst",
+              "life": 0.58,
+              "life_random": 0.3,
+              "cool": 0.3,
+              "fade_from": 0.55,
+              "flicker": 0.5,
+              "flicker_from": 0.3,
+              "flicker_rate": 5,
+              "glow": 0.45,
+              "glow_size": 4
+            }
+          },
+          {
+            "module": "particles",
+            "name": "暗炎碎屑",
+            "palette_slot": "main",
+            "t_start": 0.68,
+            "offset_y": -36,
+            "follow_dir": false,
+            "params": {
+              "count": 30,
+              "shape": "shard",
+              "size": 4,
+              "size_end": 0.5,
+              "emit_shape": "circle",
+              "emit_radius": 16,
+              "spread": 360,
+              "speed": 230,
+              "speed_random": 0.7,
+              "drag": 2.1,
+              "gravity": 300,
+              "use_floor": true,
+              "floor_y": 38,
+              "bounce": 0.3,
+              "emit_mode": "burst",
+              "life": 0.65,
+              "life_random": 0.25,
+              "cool": 0.25,
+              "fade_from": 0.55,
+              "bright": 0.8
+            }
+          }
+        ]
+      },
+      "pad": 6,
+      "trimEmpty": true
+    }
+  ]
+}

@@ -1,0 +1,539 @@
+{
+ "src": "D:\\BaiduNetdiskDownload\\忍界战旗素材\\井野\\素材图.png",
+ "out": "D:\\NarutoTactics\\work\\ino\\aligned",
+ "prefix": "ino_",
+ "palette": {
+  "base": "idle",
+  "colors": 16,
+  "list": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    136
+   ],
+   [
+    0,
+    72,
+    168
+   ],
+   [
+    64,
+    40,
+    96
+   ],
+   [
+    88,
+    96,
+    112
+   ],
+   [
+    104,
+    48,
+    0
+   ],
+   [
+    128,
+    72,
+    144
+   ],
+   [
+    128,
+    88,
+    0
+   ],
+   [
+    144,
+    144,
+    152
+   ],
+   [
+    160,
+    240,
+    160
+   ],
+   [
+    168,
+    112,
+    224
+   ],
+   [
+    192,
+    176,
+    64
+   ],
+   [
+    208,
+    136,
+    112
+   ],
+   [
+    240,
+    208,
+    168
+   ],
+   [
+    240,
+    224,
+    216
+   ],
+   [
+    240,
+    232,
+    128
+   ]
+  ]
+ },
+ "facing": {
+  "verdict": {
+   "facing": "left",
+   "confidence": "medium",
+   "score": -11.0,
+   "conflict": false,
+   "limbScore": -11.0,
+   "faceScore": 0.0,
+   "face": {
+    "score": -0.036,
+    "skinN": 61,
+    "valid": 3,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  },
+  "limb": [
+   {
+    "name": "move",
+    "bias": 4.0,
+    "topBias": 4.0,
+    "allBias": 4.0,
+    "n": 1,
+    "valid": 1,
+    "span": 50.0,
+    "used": false,
+    "voteScore": 0.0
+   },
+   {
+    "name": "attack",
+    "bias": -11.0,
+    "topBias": -16.0,
+    "allBias": -6.0,
+    "n": 4,
+    "valid": 4,
+    "span": 48.0,
+    "used": true,
+    "voteScore": -11.0
+   }
+  ],
+  "source": "manual",
+  "mirrored": true,
+  "post": {
+   "facing": "right",
+   "confidence": "medium",
+   "score": 11.0,
+   "conflict": false,
+   "limbScore": 11.0,
+   "faceScore": 0.0,
+   "face": {
+    "score": -0.006,
+    "skinN": 61,
+    "valid": 3,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  }
+ },
+ "blocks": [
+  {
+   "name": "idle",
+   "fullName": "ino_idle",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 28,
+    "h": 54,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     14.0,
+     53
+    ],
+    "ch": 52,
+    "durs": [
+     220,
+     220,
+     260
+    ],
+    "fps": 4.29
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 12.5,
+     "ax": 12.5,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 729
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 12.5,
+     "ax": 12.5,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 734
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 12.5,
+     "ax": 12.5,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 729
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\ino\\aligned\\ino_idle.png",
+   "json": "D:/NarutoTactics\\work\\ino\\aligned\\ino_idle.json"
+  },
+  {
+   "name": "move",
+   "fullName": "ino_move",
+   "mode": "centroid",
+   "mirrored": true,
+   "meta": {
+    "w": 62,
+    "h": 42,
+    "n": 1,
+    "dir": "units",
+    "anchor": [
+     31.0,
+     40
+    ],
+    "ch": 40,
+    "durs": [
+     100
+    ],
+    "fps": 10.0
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 21.5,
+     "ax": 21.5,
+     "ay": 39.0,
+     "tag": "charC",
+     "charN": 567
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\ino\\aligned\\ino_move.png",
+   "json": "D:/NarutoTactics\\work\\ino\\aligned\\ino_move.json"
+  },
+  {
+   "name": "attack",
+   "fullName": "ino_attack",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 74,
+    "h": 62,
+    "n": 4,
+    "dir": "units",
+    "anchor": [
+     37.0,
+     61
+    ],
+    "ch": 60,
+    "durs": [
+     90,
+     80,
+     90,
+     150
+    ],
+    "fps": 9.76
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 17.0,
+     "ax": 17.0,
+     "ay": 60.0,
+     "tag": "feet",
+     "charN": 667
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 18.5,
+     "ax": 18.5,
+     "ay": 60.0,
+     "tag": "feet",
+     "charN": 916
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 36.0,
+     "ax": 36.0,
+     "ay": 60.0,
+     "tag": "feet",
+     "charN": 1215
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 12.0,
+     "ax": 12.0,
+     "ay": 60.0,
+     "tag": "feet",
+     "charN": 765
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\ino\\aligned\\ino_attack.png",
+   "json": "D:/NarutoTactics\\work\\ino\\aligned\\ino_attack.json"
+  },
+  {
+   "name": "cast",
+   "fullName": "ino_cast",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 38,
+    "h": 59,
+    "n": 7,
+    "dir": "units",
+    "anchor": [
+     19.0,
+     57
+    ],
+    "ch": 56,
+    "durs": [
+     70,
+     70,
+     70,
+     80,
+     80,
+     90,
+     140
+    ],
+    "fps": 11.67
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 11.0,
+     "ax": 11.0,
+     "ay": 56.0,
+     "tag": "feet",
+     "charN": 762
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 14.5,
+     "ax": 14.5,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 744
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 17.0,
+     "ax": 17.0,
+     "ay": 49.0,
+     "tag": "feet",
+     "charN": 728
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 18.0,
+     "ax": 18.0,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 735
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 17.0,
+     "ax": 17.0,
+     "ay": 49.0,
+     "tag": "feet",
+     "charN": 728
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 18.0,
+     "ax": 18.0,
+     "ay": 50.0,
+     "tag": "feet",
+     "charN": 735
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 17.0,
+     "ax": 17.0,
+     "ay": 49.0,
+     "tag": "feet",
+     "charN": 728
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\ino\\aligned\\ino_cast.png",
+   "json": "D:/NarutoTactics\\work\\ino\\aligned\\ino_cast.json"
+  },
+  {
+   "name": "hurt",
+   "fullName": "ino_hurt",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 50,
+    "h": 51,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     25.0,
+     50
+    ],
+    "ch": 49,
+    "durs": [
+     120,
+     120,
+     160
+    ],
+    "fps": 7.5
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 11.5,
+     "ax": 11.5,
+     "ay": 49.0,
+     "tag": "feet",
+     "charN": 694
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 22.0,
+     "ax": 22.0,
+     "ay": 49.0,
+     "tag": "feet",
+     "charN": 713
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 24.0,
+     "ax": 24.0,
+     "ay": 47.0,
+     "tag": "feet",
+     "charN": 714
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\ino\\aligned\\ino_hurt.png",
+   "json": "D:/NarutoTactics\\work\\ino\\aligned\\ino_hurt.json"
+  },
+  {
+   "name": "coma",
+   "fullName": "ino_coma",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 38,
+    "h": 38,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     19.0,
+     37
+    ],
+    "ch": 36,
+    "durs": [
+     260,
+     260,
+     300
+    ],
+    "fps": 3.66
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 15.0,
+     "ax": 15.0,
+     "ay": 36.0,
+     "tag": "feet",
+     "charN": 615
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 16.5,
+     "ax": 16.5,
+     "ay": 35.0,
+     "tag": "feet",
+     "charN": 604
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 17.5,
+     "ax": 17.5,
+     "ay": 34.0,
+     "tag": "feet",
+     "charN": 587
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\ino\\aligned\\ino_coma.png",
+   "json": "D:/NarutoTactics\\work\\ino\\aligned\\ino_coma.json"
+  },
+  {
+   "name": "faint",
+   "fullName": "ino_faint",
+   "mode": "ground",
+   "mirrored": true,
+   "meta": {
+    "w": 50,
+    "h": 44,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     25.0,
+     43
+    ],
+    "ch": 42,
+    "durs": [
+     120,
+     120,
+     180
+    ],
+    "fps": 7.14
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 17.5,
+     "ax": 17.5,
+     "ay": 42.0,
+     "tag": "feet",
+     "charN": 709
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 14.5,
+     "ax": 14.5,
+     "ay": 32.0,
+     "tag": "feet",
+     "charN": 577
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 23.5,
+     "ax": 23.5,
+     "ay": 17.0,
+     "tag": "feet",
+     "charN": 435
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\ino\\aligned\\ino_faint.png",
+   "json": "D:/NarutoTactics\\work\\ino\\aligned\\ino_faint.json"
+  }
+ ],
+ "notes": [],
+ "review": "D:/NarutoTactics\\work\\ino\\aligned\\align_review.png"
+}

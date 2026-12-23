@@ -1,0 +1,515 @@
+{
+ "src": "C:\\Users\\98036\\Downloads\\金.png",
+ "out": "D:\\NarutoTactics\\work\\kin\\idle_foot",
+ "prefix": "kin_",
+ "palette": {
+  "base": "idle",
+  "colors": 55,
+  "list": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    16,
+    16
+   ],
+   [
+    0,
+    33,
+    74
+   ],
+   [
+    0,
+    66,
+    140
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    2,
+    1,
+    1
+   ],
+   [
+    8,
+    8,
+    8
+   ],
+   [
+    26,
+    23,
+    30
+   ],
+   [
+    29,
+    32,
+    23
+   ],
+   [
+    44,
+    37,
+    44
+   ],
+   [
+    47,
+    47,
+    59
+   ],
+   [
+    48,
+    32,
+    32
+   ],
+   [
+    57,
+    57,
+    74
+   ],
+   [
+    61,
+    56,
+    66
+   ],
+   [
+    68,
+    64,
+    63
+   ],
+   [
+    70,
+    61,
+    78
+   ],
+   [
+    74,
+    74,
+    64
+   ],
+   [
+    108,
+    107,
+    89
+   ],
+   [
+    126,
+    98,
+    139
+   ],
+   [
+    127,
+    131,
+    143
+   ],
+   [
+    130,
+    56,
+    7
+   ],
+   [
+    131,
+    56,
+    7
+   ],
+   [
+    131,
+    56,
+    8
+   ],
+   [
+    131,
+    57,
+    8
+   ],
+   [
+    132,
+    57,
+    8
+   ],
+   [
+    132,
+    57,
+    9
+   ],
+   [
+    133,
+    57,
+    8
+   ],
+   [
+    133,
+    58,
+    8
+   ],
+   [
+    133,
+    58,
+    9
+   ],
+   [
+    140,
+    143,
+    148
+   ],
+   [
+    171,
+    170,
+    150
+   ],
+   [
+    177,
+    179,
+    191
+   ],
+   [
+    178,
+    176,
+    189
+   ],
+   [
+    197,
+    122,
+    89
+   ],
+   [
+    197,
+    122,
+    90
+   ],
+   [
+    197,
+    123,
+    90
+   ],
+   [
+    198,
+    123,
+    89
+   ],
+   [
+    198,
+    123,
+    90
+   ],
+   [
+    198,
+    123,
+    91
+   ],
+   [
+    199,
+    123,
+    90
+   ],
+   [
+    199,
+    124,
+    90
+   ],
+   [
+    199,
+    124,
+    91
+   ],
+   [
+    221,
+    180,
+    155
+   ],
+   [
+    221,
+    180,
+    156
+   ],
+   [
+    222,
+    181,
+    155
+   ],
+   [
+    222,
+    181,
+    156
+   ],
+   [
+    222,
+    181,
+    157
+   ],
+   [
+    222,
+    182,
+    157
+   ],
+   [
+    223,
+    181,
+    156
+   ],
+   [
+    223,
+    182,
+    157
+   ],
+   [
+    231,
+    222,
+    214
+   ]
+  ]
+ },
+ "facing": {
+  "verdict": {
+   "facing": "unknown",
+   "confidence": "low",
+   "score": 0.0,
+   "conflict": false,
+   "limbScore": 0.0,
+   "faceScore": 0.0,
+   "face": {
+    "score": -0.025,
+    "skinN": 36,
+    "valid": 6,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": [
+    "信号不足（无明确朝左/朝右动作条或命中帧不足）：请目视预览确认，或传 --facing left|right"
+   ]
+  },
+  "limb": [],
+  "source": "manual",
+  "mirrored": false,
+  "post": {
+   "facing": "unknown",
+   "confidence": "low",
+   "score": 0.0,
+   "conflict": false,
+   "limbScore": 0.0,
+   "faceScore": 0.0,
+   "face": {
+    "score": -0.025,
+    "skinN": 36,
+    "valid": 6,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": [
+    "信号不足（无明确朝左/朝右动作条或命中帧不足）：请目视预览确认，或传 --facing left|right"
+   ]
+  }
+ },
+ "blocks": [
+  {
+   "name": "idle",
+   "fullName": "kin_idle",
+   "mode": "foot",
+   "mirrored": false,
+   "meta": {
+    "w": 39,
+    "h": 57,
+    "n": 6,
+    "dir": "units",
+    "anchor": [
+     22.4,
+     55
+    ],
+    "ch": 53,
+    "durs": [
+     200,
+     200,
+     220,
+     240,
+     240,
+     260
+    ],
+    "fps": 4.41
+   },
+   "traces": [
+    {
+     "i": 0,
+     "dx": 0,
+     "dy": 0,
+     "shift": [
+      0,
+      0
+     ],
+     "score": 0.0,
+     "overlap": 1.0,
+     "tag": "footAnchor"
+    },
+    {
+     "i": 1,
+     "dx": 3,
+     "dy": 0,
+     "shift": [
+      -3,
+      0
+     ],
+     "score": 0.0,
+     "overlap": 1.0,
+     "tag": "footAnchor"
+    },
+    {
+     "i": 2,
+     "dx": 7,
+     "dy": 0,
+     "shift": [
+      -7,
+      0
+     ],
+     "score": 0.0,
+     "overlap": 1.0,
+     "tag": "footAnchor"
+    },
+    {
+     "i": 3,
+     "dx": 11,
+     "dy": 0,
+     "shift": [
+      -11,
+      0
+     ],
+     "score": 0.0,
+     "overlap": 1.0,
+     "tag": "footAnchor"
+    },
+    {
+     "i": 4,
+     "dx": 7,
+     "dy": 0,
+     "shift": [
+      -7,
+      0
+     ],
+     "score": 0.0,
+     "overlap": 1.0,
+     "tag": "footAnchor"
+    },
+    {
+     "i": 5,
+     "dx": 3,
+     "dy": 0,
+     "shift": [
+      -3,
+      0
+     ],
+     "score": 0.0,
+     "overlap": 1.0,
+     "tag": "footAnchor"
+    }
+   ],
+   "png": "work/kin/idle_foot\\kin_idle.png",
+   "json": "work/kin/idle_foot\\kin_idle.json",
+   "footAnchor": {
+    "templateFrame": 0,
+    "templateBox": [
+     14,
+     42,
+     24,
+     53
+    ],
+    "shifts": [
+     [
+      0,
+      0
+     ],
+     [
+      -3,
+      0
+     ],
+     [
+      -7,
+      0
+     ],
+     [
+      -11,
+      0
+     ],
+     [
+      -7,
+      0
+     ],
+     [
+      -3,
+      0
+     ]
+    ],
+    "matches": [
+     {
+      "i": 0,
+      "dx": 0,
+      "dy": 0,
+      "score": 0.0,
+      "overlap": 1.0
+     },
+     {
+      "i": 1,
+      "dx": 3,
+      "dy": 0,
+      "score": 0.0,
+      "overlap": 1.0
+     },
+     {
+      "i": 2,
+      "dx": 7,
+      "dy": 0,
+      "score": 0.0,
+      "overlap": 1.0
+     },
+     {
+      "i": 3,
+      "dx": 11,
+      "dy": 0,
+      "score": 0.0,
+      "overlap": 1.0
+     },
+     {
+      "i": 4,
+      "dx": 7,
+      "dy": 0,
+      "score": 0.0,
+      "overlap": 1.0
+     },
+     {
+      "i": 5,
+      "dx": 3,
+      "dy": 0,
+      "score": 0.0,
+      "overlap": 1.0
+     }
+    ]
+   }
+  }
+ ],
+ "notes": [],
+ "review": "work/kin/idle_foot\\align_review.png",
+ "foot_review": [
+  "work/kin/idle_foot\\foot_anchor_review_kin_idle.png"
+ ]
+}

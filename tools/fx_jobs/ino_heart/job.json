@@ -1,0 +1,24 @@
+{
+  "modules": "ino_heart_modules.mjs",
+  "effects": [
+    {
+      "name": "fx_ino_heart",
+      "preset": {
+        "id": "ino_heart",
+        "globals": {
+          "canvas_w": 66, "canvas_h": 62, "frames": 36, "fps": 24, "origin_x": 0.5, "origin_y": 0.5,
+          "theme": "custom",
+          "palette_main": ["#2a0616", "#5c0f32", "#9c2058", "#dc4884", "#ff7cb2", "#ffb8d6", "#ffe4f0", "#ffffff"],
+          "palette_accent": ["#1a0830", "#38165c", "#5c2890", "#8444c0", "#a868e8", "#c898ff", "#e6d0ff", "#ffffff"],
+          "palette_smoke": "smoke",
+          "outline": "none", "dissolve": "translucent", "cleanup": false
+        },
+        "layers": [
+          { "module": "ino_heart", "name": "爱心膨胀与心形层纹", "palette_slot": "main", "follow_dir": false, "params": { "size": 8, "swell": 0.17, "beats": 2, "ring_count": 4, "ring_gap": 0.095, "ring_speed": 1.0, "glow": 0.38 } },
+          { "module": "ino_heart_sparks", "name": "心之碎光", "palette_slot": "accent", "follow_dir": false, "params": { "count": 11, "speed": 44, "size": 1.2 } }
+        ]
+      },
+      "pad": 2, "trimEmpty": false
+    }
+  ]
+}

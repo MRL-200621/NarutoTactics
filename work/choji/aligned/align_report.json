@@ -1,0 +1,1228 @@
+{
+ "src": "D:\\NarutoTactics\\work\\choji\\choji_raw.png",
+ "out": "D:\\NarutoTactics\\work\\choji\\aligned",
+ "prefix": "choji_",
+ "palette": {
+  "base": "idle",
+  "colors": 23,
+  "list": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    8,
+    132
+   ],
+   [
+    16,
+    49,
+    206
+   ],
+   [
+    24,
+    16,
+    16
+   ],
+   [
+    41,
+    49,
+    49
+   ],
+   [
+    49,
+    49,
+    49
+   ],
+   [
+    49,
+    82,
+    74
+   ],
+   [
+    82,
+    90,
+    82
+   ],
+   [
+    90,
+    82,
+    82
+   ],
+   [
+    123,
+    41,
+    0
+   ],
+   [
+    123,
+    140,
+    140
+   ],
+   [
+    140,
+    0,
+    0
+   ],
+   [
+    140,
+    99,
+    74
+   ],
+   [
+    148,
+    24,
+    16
+   ],
+   [
+    148,
+    123,
+    123
+   ],
+   [
+    165,
+    57,
+    41
+   ],
+   [
+    165,
+    82,
+    57
+   ],
+   [
+    198,
+    49,
+    49
+   ],
+   [
+    198,
+    115,
+    66
+   ],
+   [
+    206,
+    198,
+    189
+   ],
+   [
+    222,
+    156,
+    115
+   ],
+   [
+    239,
+    239,
+    239
+   ]
+  ]
+ },
+ "facing": {
+  "verdict": {
+   "facing": "right",
+   "confidence": "medium",
+   "score": 14.12,
+   "conflict": false,
+   "limbScore": 14.12,
+   "faceScore": 0.0,
+   "face": {
+    "score": 0.0,
+    "skinN": 34,
+    "valid": 5,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  },
+  "limb": [
+   {
+    "name": "move",
+    "bias": 5.5,
+    "topBias": 7.0,
+    "allBias": 4.0,
+    "n": 6,
+    "valid": 6,
+    "span": 41.0,
+    "used": true,
+    "voteScore": 8.25
+   },
+   {
+    "name": "attack",
+    "bias": -1.0,
+    "topBias": -1.0,
+    "allBias": -0.67,
+    "n": 3,
+    "valid": 3,
+    "span": 43.0,
+    "used": false,
+    "voteScore": 0.0
+   },
+   {
+    "name": "skill1",
+    "bias": -0.44,
+    "topBias": -1.5,
+    "allBias": 0.62,
+    "n": 8,
+    "valid": 8,
+    "span": 74.5,
+    "used": false,
+    "voteScore": 0.0
+   },
+   {
+    "name": "skill2",
+    "bias": 3.92,
+    "topBias": 4.5,
+    "allBias": 3.33,
+    "n": 6,
+    "valid": 6,
+    "span": 52.0,
+    "used": true,
+    "voteScore": 5.88
+   },
+   {
+    "name": "skill3",
+    "bias": 1.25,
+    "topBias": 0.86,
+    "allBias": 1.64,
+    "n": 22,
+    "valid": 22,
+    "span": 43.14,
+    "used": false,
+    "voteScore": 0.0
+   }
+  ],
+  "source": "manual",
+  "mirrored": false,
+  "post": {
+   "facing": "right",
+   "confidence": "medium",
+   "score": 14.12,
+   "conflict": false,
+   "limbScore": 14.12,
+   "faceScore": 0.0,
+   "face": {
+    "score": 0.0,
+    "skinN": 34,
+    "valid": 5,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  }
+ },
+ "blocks": [
+  {
+   "name": "idle",
+   "fullName": "choji_idle",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 38,
+    "h": 59,
+    "n": 5,
+    "dir": "units",
+    "anchor": [
+     19.0,
+     58
+    ],
+    "ch": 57,
+    "durs": [
+     240,
+     220,
+     240,
+     220,
+     280
+    ],
+    "fps": 4.17
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 18.0,
+     "ax": 18.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1133
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 18.0,
+     "ax": 18.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1146
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 18.0,
+     "ax": 18.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1133
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 17.0,
+     "ax": 17.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1127
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 16.0,
+     "ax": 16.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1092
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\choji\\aligned\\choji_idle.png",
+   "json": "D:/NarutoTactics\\work\\choji\\aligned\\choji_idle.json"
+  },
+  {
+   "name": "move",
+   "fullName": "choji_move",
+   "mode": "centroid",
+   "mirrored": false,
+   "meta": {
+    "w": 50,
+    "h": 58,
+    "n": 6,
+    "dir": "units",
+    "anchor": [
+     25.0,
+     57
+    ],
+    "ch": 56,
+    "durs": [
+     85,
+     85,
+     85,
+     85,
+     85,
+     100
+    ],
+    "fps": 11.43
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 19.2,
+     "ax": 19.2,
+     "ay": 54.0,
+     "tag": "charC",
+     "charN": 1217
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 16.6,
+     "ax": 16.6,
+     "ay": 56.0,
+     "tag": "charC",
+     "charN": 1033
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 16.0,
+     "ax": 16.0,
+     "ay": 54.0,
+     "tag": "charC",
+     "charN": 1058
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 20.9,
+     "ax": 20.9,
+     "ay": 52.0,
+     "tag": "charC",
+     "charN": 1254
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 14.8,
+     "ax": 14.8,
+     "ay": 55.0,
+     "tag": "charC",
+     "charN": 959
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 14.2,
+     "ax": 14.2,
+     "ay": 54.0,
+     "tag": "charC",
+     "charN": 1082
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\choji\\aligned\\choji_move.png",
+   "json": "D:/NarutoTactics\\work\\choji\\aligned\\choji_move.json"
+  },
+  {
+   "name": "hurt",
+   "fullName": "choji_hurt",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 46,
+    "h": 57,
+    "n": 2,
+    "dir": "units",
+    "anchor": [
+     23.0,
+     56
+    ],
+    "ch": 55,
+    "durs": [
+     140,
+     260
+    ],
+    "fps": 5.0
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 19.5,
+     "ax": 19.5,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 949
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 22.0,
+     "ax": 22.0,
+     "ay": 53.0,
+     "tag": "feet",
+     "charN": 1177
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\choji\\aligned\\choji_hurt.png",
+   "json": "D:/NarutoTactics\\work\\choji\\aligned\\choji_hurt.json"
+  },
+  {
+   "name": "attack",
+   "fullName": "choji_attack",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 50,
+    "h": 57,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     25.0,
+     56
+    ],
+    "ch": 55,
+    "durs": [
+     95,
+     85,
+     160
+    ],
+    "fps": 8.82
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 15.0,
+     "ax": 15.0,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 1192
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 20.0,
+     "ax": 20.0,
+     "ay": 53.0,
+     "tag": "feet",
+     "charN": 1297
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 20.0,
+     "ax": 20.0,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 1168
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\choji\\aligned\\choji_attack.png",
+   "json": "D:/NarutoTactics\\work\\choji\\aligned\\choji_attack.json"
+  },
+  {
+   "name": "skill1",
+   "fullName": "choji_skill1",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 114,
+    "h": 141,
+    "n": 8,
+    "dir": "units",
+    "anchor": [
+     57.0,
+     140
+    ],
+    "ch": 139,
+    "durs": [
+     70,
+     65,
+     75,
+     80,
+     85,
+     100,
+     140,
+     210
+    ],
+    "fps": 9.7
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 25.0,
+     "ax": 25.0,
+     "ay": 139.0,
+     "tag": "feet",
+     "charN": 1178
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 25.0,
+     "ax": 25.0,
+     "ay": 53.0,
+     "tag": "feet",
+     "charN": 1124
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 27.0,
+     "ax": 27.0,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 1137
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 14.0,
+     "ax": 14.0,
+     "ay": 58.0,
+     "tag": "feet",
+     "charN": 1055
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 14.0,
+     "ax": 14.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1038
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 19.5,
+     "ax": 19.5,
+     "ay": 56.0,
+     "tag": "feet",
+     "charN": 1245
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 25.0,
+     "ax": 25.0,
+     "ay": 65.0,
+     "tag": "feet",
+     "charN": 1252
+    },
+    {
+     "i": 7,
+     "rootRelLeft": 55.5,
+     "ax": 55.5,
+     "ay": 126.0,
+     "tag": "feet",
+     "charN": 4790
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\choji\\aligned\\choji_skill1.png",
+   "json": "D:/NarutoTactics\\work\\choji\\aligned\\choji_skill1.json"
+  },
+  {
+   "name": "skill2",
+   "fullName": "choji_skill2",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 68,
+    "h": 58,
+    "n": 6,
+    "dir": "units",
+    "anchor": [
+     34.0,
+     57
+    ],
+    "ch": 56,
+    "durs": [
+     85,
+     65,
+     80,
+     90,
+     110,
+     150
+    ],
+    "fps": 10.34
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 20.0,
+     "ax": 20.0,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 1250
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 21.0,
+     "ax": 21.0,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 1339
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 19.0,
+     "ax": 19.0,
+     "ay": 48.0,
+     "tag": "feet",
+     "charN": 1505
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 27.0,
+     "ax": 27.0,
+     "ay": 48.0,
+     "tag": "feet",
+     "charN": 1537
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 19.0,
+     "ax": 19.0,
+     "ay": 49.0,
+     "tag": "feet",
+     "charN": 1244
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 21.0,
+     "ax": 21.0,
+     "ay": 56.0,
+     "tag": "feet",
+     "charN": 1236
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\choji\\aligned\\choji_skill2.png",
+   "json": "D:/NarutoTactics\\work\\choji\\aligned\\choji_skill2.json"
+  },
+  {
+   "name": "skill3",
+   "fullName": "choji_skill3",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 54,
+    "h": 59,
+    "n": 22,
+    "dir": "units",
+    "anchor": [
+     27.0,
+     58
+    ],
+    "ch": 57,
+    "durs": [
+     75,
+     70,
+     75,
+     70,
+     75,
+     70,
+     75,
+     70,
+     80,
+     90,
+     90,
+     90,
+     85,
+     85,
+     80,
+     75,
+     70,
+     75,
+     70,
+     70,
+     70,
+     80
+    ],
+    "fps": 13.02
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 15.0,
+     "ax": 15.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1027
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 15.0,
+     "ax": 15.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1041
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 15.0,
+     "ax": 15.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1087
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 15.0,
+     "ax": 15.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1071
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 15.0,
+     "ax": 15.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1047
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 14.0,
+     "ax": 14.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1026
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 15.0,
+     "ax": 15.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1047
+    },
+    {
+     "i": 7,
+     "rootRelLeft": 15.0,
+     "ax": 15.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1047
+    },
+    {
+     "i": 8,
+     "rootRelLeft": 15.0,
+     "ax": 15.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1047
+    },
+    {
+     "i": 9,
+     "rootRelLeft": 15.0,
+     "ax": 15.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1087
+    },
+    {
+     "i": 10,
+     "rootRelLeft": 17.5,
+     "ax": 17.5,
+     "ay": 56.0,
+     "tag": "feet",
+     "charN": 1347
+    },
+    {
+     "i": 11,
+     "rootRelLeft": 21.5,
+     "ax": 21.5,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 1188
+    },
+    {
+     "i": 12,
+     "rootRelLeft": 20.0,
+     "ax": 20.0,
+     "ay": 53.0,
+     "tag": "feet",
+     "charN": 1285
+    },
+    {
+     "i": 13,
+     "rootRelLeft": 25.5,
+     "ax": 25.5,
+     "ay": 54.0,
+     "tag": "feet",
+     "charN": 1448
+    },
+    {
+     "i": 14,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 1222
+    },
+    {
+     "i": 15,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 1184
+    },
+    {
+     "i": 16,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 1174
+    },
+    {
+     "i": 17,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 1172
+    },
+    {
+     "i": 18,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 1168
+    },
+    {
+     "i": 19,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 1172
+    },
+    {
+     "i": 20,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 1184
+    },
+    {
+     "i": 21,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 1190
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\choji\\aligned\\choji_skill3.png",
+   "json": "D:/NarutoTactics\\work\\choji\\aligned\\choji_skill3.json"
+  },
+  {
+   "name": "aoy1",
+   "fullName": "choji_aoy1",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 64,
+    "h": 84,
+    "n": 17,
+    "dir": "units",
+    "anchor": [
+     32.0,
+     83
+    ],
+    "ch": 82,
+    "durs": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     60,
+     60,
+     60,
+     60,
+     60,
+     55,
+     55,
+     55,
+     55
+    ],
+    "fps": 18.48
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 25.0,
+     "ax": 25.0,
+     "ay": 53.0,
+     "tag": "feet",
+     "charN": 1124
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 25.0,
+     "ax": 25.0,
+     "ay": 53.0,
+     "tag": "feet",
+     "charN": 1113
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 27.0,
+     "ax": 27.0,
+     "ay": 52.0,
+     "tag": "feet",
+     "charN": 1137
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 14.0,
+     "ax": 14.0,
+     "ay": 58.0,
+     "tag": "feet",
+     "charN": 1055
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 14.0,
+     "ax": 14.0,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1038
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 14.5,
+     "ax": 14.5,
+     "ay": 58.0,
+     "tag": "feet",
+     "charN": 1065
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 18.5,
+     "ax": 18.5,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 1045
+    },
+    {
+     "i": 7,
+     "rootRelLeft": 19.5,
+     "ax": 19.5,
+     "ay": 56.0,
+     "tag": "feet",
+     "charN": 1245
+    },
+    {
+     "i": 8,
+     "rootRelLeft": 25.0,
+     "ax": 25.0,
+     "ay": 65.0,
+     "tag": "feet",
+     "charN": 1252
+    },
+    {
+     "i": 9,
+     "rootRelLeft": 29.5,
+     "ax": 29.5,
+     "ay": 82.0,
+     "tag": "feet",
+     "charN": 1773
+    },
+    {
+     "i": 10,
+     "rootRelLeft": 30.0,
+     "ax": 30.0,
+     "ay": 80.0,
+     "tag": "feet",
+     "charN": 1848
+    },
+    {
+     "i": 11,
+     "rootRelLeft": 29.5,
+     "ax": 29.5,
+     "ay": 76.0,
+     "tag": "feet",
+     "charN": 1726
+    },
+    {
+     "i": 12,
+     "rootRelLeft": 30.0,
+     "ax": 30.0,
+     "ay": 73.0,
+     "tag": "feet",
+     "charN": 1612
+    },
+    {
+     "i": 13,
+     "rootRelLeft": 30.5,
+     "ax": 30.5,
+     "ay": 68.0,
+     "tag": "feet",
+     "charN": 1459
+    },
+    {
+     "i": 14,
+     "rootRelLeft": 30.5,
+     "ax": 30.5,
+     "ay": 63.0,
+     "tag": "feet",
+     "charN": 1338
+    },
+    {
+     "i": 15,
+     "rootRelLeft": 30.5,
+     "ax": 30.5,
+     "ay": 64.0,
+     "tag": "feet",
+     "charN": 1315
+    },
+    {
+     "i": 16,
+     "rootRelLeft": 31.0,
+     "ax": 31.0,
+     "ay": 63.0,
+     "tag": "feet",
+     "charN": 1264
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\choji\\aligned\\choji_aoy1.png",
+   "json": "D:/NarutoTactics\\work\\choji\\aligned\\choji_aoy1.json"
+  },
+  {
+   "name": "aoy2",
+   "fullName": "choji_aoy2",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 78,
+    "h": 70,
+    "n": 4,
+    "dir": "units",
+    "anchor": [
+     39.0,
+     67
+    ],
+    "ch": 66,
+    "durs": [
+     60,
+     60,
+     60,
+     60
+    ],
+    "fps": 16.67
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 28.0,
+     "ax": 28.0,
+     "ay": 66.0,
+     "tag": "feet",
+     "charN": 1490
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 29.5,
+     "ax": 29.5,
+     "ay": 64.0,
+     "tag": "feet",
+     "charN": 1490
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 27.0,
+     "ax": 27.0,
+     "ay": 66.0,
+     "tag": "feet",
+     "charN": 1490
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 28.5,
+     "ax": 28.5,
+     "ay": 62.0,
+     "tag": "feet",
+     "charN": 1490
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\choji\\aligned\\choji_aoy2.png",
+   "json": "D:/NarutoTactics\\work\\choji\\aligned\\choji_aoy2.json"
+  },
+  {
+   "name": "aoy3",
+   "fullName": "choji_aoy3",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 64,
+    "h": 84,
+    "n": 12,
+    "dir": "units",
+    "anchor": [
+     32.0,
+     83
+    ],
+    "ch": 82,
+    "durs": [
+     65,
+     65,
+     65,
+     65,
+     65,
+     65,
+     65,
+     65,
+     70,
+     70,
+     80,
+     80
+    ],
+    "fps": 14.63
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 31.0,
+     "ax": 31.0,
+     "ay": 63.0,
+     "tag": "feet",
+     "charN": 1264
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 30.5,
+     "ax": 30.5,
+     "ay": 64.0,
+     "tag": "feet",
+     "charN": 1315
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 30.5,
+     "ax": 30.5,
+     "ay": 63.0,
+     "tag": "feet",
+     "charN": 1338
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 30.5,
+     "ax": 30.5,
+     "ay": 68.0,
+     "tag": "feet",
+     "charN": 1459
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 30.0,
+     "ax": 30.0,
+     "ay": 73.0,
+     "tag": "feet",
+     "charN": 1612
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 29.5,
+     "ax": 29.5,
+     "ay": 76.0,
+     "tag": "feet",
+     "charN": 1726
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 30.0,
+     "ax": 30.0,
+     "ay": 80.0,
+     "tag": "feet",
+     "charN": 1848
+    },
+    {
+     "i": 7,
+     "rootRelLeft": 29.5,
+     "ax": 29.5,
+     "ay": 82.0,
+     "tag": "feet",
+     "charN": 1773
+    },
+    {
+     "i": 8,
+     "rootRelLeft": 25.0,
+     "ax": 25.0,
+     "ay": 65.0,
+     "tag": "feet",
+     "charN": 1252
+    },
+    {
+     "i": 9,
+     "rootRelLeft": 19.5,
+     "ax": 19.5,
+     "ay": 56.0,
+     "tag": "feet",
+     "charN": 1245
+    },
+    {
+     "i": 10,
+     "rootRelLeft": 18.5,
+     "ax": 18.5,
+     "ay": 51.0,
+     "tag": "feet",
+     "charN": 1045
+    },
+    {
+     "i": 11,
+     "rootRelLeft": 14.5,
+     "ax": 14.5,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 1064
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\choji\\aligned\\choji_aoy3.png",
+   "json": "D:/NarutoTactics\\work\\choji\\aligned\\choji_aoy3.json"
+  }
+ ],
+ "notes": [],
+ "review": "D:/NarutoTactics\\work\\choji\\aligned\\align_review.png"
+}

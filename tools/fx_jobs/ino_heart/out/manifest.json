@@ -1,0 +1,65 @@
+{
+ "job": "D:/NarutoTactics/tools/fx_jobs/ino_heart/job.json",
+ "outDir": "D:/NarutoTactics/tools/fx_jobs/ino_heart/out",
+ "effects": [
+  {
+   "name": "fx_ino_heart",
+   "w": 60,
+   "h": 56,
+   "n": 36,
+   "totalMs": 1512,
+   "fps": 23.81,
+   "durs": [
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42
+   ],
+   "source": "custom-preset:fx_ino_heart",
+   "rect": [
+    3,
+    0,
+    63,
+    56
+   ],
+   "firstIdx": 0,
+   "lastIdx": 35,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/ino_heart/out/fx_ino_heart.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/ino_heart/out/fx_ino_heart.json"
+   }
+  }
+ ]
+}

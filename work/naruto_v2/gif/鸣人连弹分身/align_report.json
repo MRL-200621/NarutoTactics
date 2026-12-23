@@ -1,0 +1,195 @@
+{
+ "src": "D:\\NarutoTactics\\work\\naruto_v2\\gif\\鸣人连弹分身_sheet.png",
+ "out": "D:\\NarutoTactics\\work\\naruto_v2\\gif\\鸣人连弹分身",
+ "prefix": "",
+ "palette": {
+  "base": "naruto_combo_clone",
+  "colors": 16,
+  "list": [
+   [
+    0,
+    72,
+    168
+   ],
+   [
+    8,
+    8,
+    8
+   ],
+   [
+    26,
+    47,
+    95
+   ],
+   [
+    72,
+    24,
+    0
+   ],
+   [
+    96,
+    96,
+    112
+   ],
+   [
+    128,
+    59,
+    4
+   ],
+   [
+    132,
+    98,
+    14
+   ],
+   [
+    156,
+    156,
+    182
+   ],
+   [
+    184,
+    48,
+    0
+   ],
+   [
+    192,
+    104,
+    47
+   ],
+   [
+    240,
+    136,
+    0
+   ],
+   [
+    240,
+    240,
+    32
+   ],
+   [
+    245,
+    129,
+    41
+   ],
+   [
+    255,
+    147,
+    79
+   ],
+   [
+    255,
+    218,
+    147
+   ],
+   [
+    255,
+    255,
+    255
+   ]
+  ]
+ },
+ "facing": {
+  "verdict": {
+   "facing": "right",
+   "confidence": "high",
+   "score": 25.5,
+   "conflict": false,
+   "limbScore": 7.5,
+   "faceScore": 18.0,
+   "face": {
+    "score": 0.207,
+    "skinN": 41,
+    "valid": 2,
+    "used": true,
+    "voteScore": 18.0
+   },
+   "notes": []
+  },
+  "limb": [
+   {
+    "name": "naruto_combo_clone",
+    "bias": 10.0,
+    "topBias": 10.0,
+    "allBias": 7.0,
+    "n": 3,
+    "valid": 3,
+    "span": 57.0,
+    "used": true,
+    "voteScore": 7.5
+   }
+  ],
+  "source": "auto",
+  "mirrored": false,
+  "post": {
+   "facing": "right",
+   "confidence": "high",
+   "score": 25.5,
+   "conflict": false,
+   "limbScore": 7.5,
+   "faceScore": 18.0,
+   "face": {
+    "score": 0.207,
+    "skinN": 41,
+    "valid": 2,
+    "used": true,
+    "voteScore": 18.0
+   },
+   "notes": []
+  }
+ },
+ "blocks": [
+  {
+   "name": "naruto_combo_clone",
+   "fullName": "naruto_combo_clone",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 70,
+    "h": 45,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     35.0,
+     44
+    ],
+    "ch": 43,
+    "durs": [
+     100,
+     100,
+     100
+    ],
+    "fps": 10.0
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 33.0,
+     "ax": 33.0,
+     "ay": 53.0,
+     "tag": "feet",
+     "charN": 1091
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 30.0,
+     "ax": 30.0,
+     "ay": 53.0,
+     "tag": "feet",
+     "charN": 1400
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 30.0,
+     "ax": 30.0,
+     "ay": 53.0,
+     "tag": "feet",
+     "charN": 1326
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\naruto_v2\\gif\\鸣人连弹分身\\naruto_combo_clone.png",
+   "json": "D:/NarutoTactics\\work\\naruto_v2\\gif\\鸣人连弹分身\\naruto_combo_clone.json"
+  }
+ ],
+ "notes": [],
+ "review": "D:/NarutoTactics\\work\\naruto_v2\\gif\\鸣人连弹分身\\align_review.png"
+}

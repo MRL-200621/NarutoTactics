@@ -1,0 +1,1554 @@
+{
+ "key": "kin",
+ "name": "金·槌",
+ "slice": {
+  "src": "C:/Users/98036/Downloads/金.png",
+  "size": [
+   1384,
+   2785
+  ],
+  "bg": [
+   0,
+   128,
+   0
+  ],
+  "thresh": 22,
+  "params": {
+   "custom": "sound_trio_selected_actions"
+  },
+  "labels": [],
+  "art": [
+   {
+    "x0": 36,
+    "y0": 105,
+    "x1": 168,
+    "y1": 246,
+    "area": 18612
+   }
+  ],
+  "blocks": [
+   {
+    "name": "idle",
+    "label": null,
+    "bands": [
+     [
+      313,
+      366
+     ]
+    ],
+    "frames": [
+     [
+      13,
+      313,
+      37,
+      366
+     ],
+     [
+      52,
+      313,
+      79,
+      366
+     ],
+     [
+      92,
+      313,
+      123,
+      366
+     ],
+     [
+      132,
+      313,
+      167,
+      366
+     ],
+     [
+      180,
+      313,
+      211,
+      366
+     ],
+     [
+      222,
+      313,
+      249,
+      366
+     ]
+    ],
+    "stats": {
+     "n": 6,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     200,
+     200,
+     220,
+     240,
+     240,
+     260
+    ]
+   },
+   {
+    "name": "move",
+    "label": null,
+    "bands": [
+     [
+      506,
+      560
+     ]
+    ],
+    "frames": [
+     [
+      12,
+      508,
+      64,
+      559
+     ],
+     [
+      77,
+      507,
+      115,
+      560
+     ],
+     [
+      122,
+      506,
+      160,
+      560
+     ],
+     [
+      168,
+      509,
+      217,
+      560
+     ],
+     [
+      225,
+      514,
+      261,
+      560
+     ],
+     [
+      274,
+      513,
+      314,
+      560
+     ]
+    ],
+    "stats": {
+     "n": 6,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     80,
+     80,
+     80,
+     80,
+     80,
+     80
+    ]
+   },
+   {
+    "name": "attack",
+    "label": null,
+    "bands": [
+     [
+      844,
+      901
+     ]
+    ],
+    "frames": [
+     [
+      8,
+      857,
+      40,
+      901
+     ],
+     [
+      65,
+      845,
+      106,
+      901
+     ],
+     [
+      119,
+      844,
+      155,
+      901
+     ],
+     [
+      171,
+      856,
+      218,
+      901
+     ],
+     [
+      228,
+      856,
+      272,
+      901
+     ],
+     [
+      287,
+      854,
+      320,
+      901
+     ],
+     [
+      335,
+      852,
+      373,
+      901
+     ],
+     [
+      394,
+      861,
+      431,
+      901
+     ],
+     [
+      457,
+      845,
+      505,
+      901
+     ],
+     [
+      524,
+      844,
+      566,
+      901
+     ],
+     [
+      586,
+      850,
+      625,
+      901
+     ]
+    ],
+    "stats": {
+     "n": 11,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     70,
+     50,
+     50,
+     45,
+     45,
+     45,
+     45,
+     50,
+     50,
+     50,
+     70
+    ]
+   },
+   {
+    "name": "cast",
+    "label": null,
+    "bands": [
+     [
+      1246,
+      1292
+     ]
+    ],
+    "frames": [
+     [
+      26,
+      1248,
+      61,
+      1292
+     ],
+     [
+      78,
+      1246,
+      126,
+      1292
+     ],
+     [
+      140,
+      1247,
+      173,
+      1292
+     ]
+    ],
+    "stats": {
+     "n": 3,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     120,
+     140,
+     200
+    ]
+   },
+   {
+    "name": "bell",
+    "label": null,
+    "bands": [
+     [
+      1403,
+      1449
+     ]
+    ],
+    "frames": [
+     [
+      21,
+      1405,
+      56,
+      1449
+     ],
+     [
+      73,
+      1403,
+      121,
+      1449
+     ],
+     [
+      135,
+      1404,
+      168,
+      1449
+     ]
+    ],
+    "stats": {
+     "n": 3,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     130,
+     160,
+     240
+    ]
+   },
+   {
+    "name": "up",
+    "label": null,
+    "bands": [
+     [
+      952,
+      1019
+     ]
+    ],
+    "frames": [
+     [
+      7,
+      976,
+      43,
+      1018
+     ],
+     [
+      55,
+      987,
+      100,
+      1018
+     ],
+     [
+      113,
+      954,
+      156,
+      1019
+     ],
+     [
+      170,
+      952,
+      211,
+      1019
+     ],
+     [
+      228,
+      966,
+      269,
+      1019
+     ],
+     [
+      281,
+      985,
+      320,
+      1018
+     ],
+     [
+      332,
+      986,
+      367,
+      1018
+     ],
+     [
+      379,
+      976,
+      419,
+      1018
+     ]
+    ],
+    "stats": {
+     "n": 8,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     70,
+     60,
+     60,
+     60,
+     70,
+     80,
+     100,
+     140
+    ]
+   },
+   {
+    "name": "hurt",
+    "label": null,
+    "bands": [
+     [
+      753,
+      799
+     ]
+    ],
+    "frames": [
+     [
+      12,
+      753,
+      49,
+      799
+     ],
+     [
+      68,
+      758,
+      101,
+      799
+     ],
+     [
+      125,
+      759,
+      170,
+      799
+     ]
+    ],
+    "stats": {
+     "n": 3,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     110,
+     110,
+     140
+    ]
+   },
+   {
+    "name": "faint",
+    "label": null,
+    "bands": [
+     [
+      759,
+      799
+     ]
+    ],
+    "frames": [
+     [
+      125,
+      759,
+      170,
+      799
+     ],
+     [
+      190,
+      773,
+      246,
+      797
+     ],
+     [
+      255,
+      775,
+      307,
+      790
+     ]
+    ],
+    "stats": {
+     "n": 3,
+     "median_w": 0,
+     "median_h": 0,
+     "max_w": 0,
+     "max_h": 0
+    },
+    "durs": [
+     140,
+     200,
+     380
+    ]
+   }
+  ],
+  "counts": [
+   6,
+   6,
+   11,
+   3,
+   3,
+   8,
+   3,
+   3
+  ],
+  "warnings": []
+ },
+ "align": {
+  "src": "C:\\Users\\98036\\Downloads\\金.png",
+  "out": "D:\\NarutoTactics\\work\\kin\\aligned",
+  "prefix": "kin_",
+  "palette": {
+   "base": "idle",
+   "colors": 67,
+   "list": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     16,
+     16
+    ],
+    [
+     0,
+     33,
+     74
+    ],
+    [
+     0,
+     66,
+     140
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     1,
+     1
+    ],
+    [
+     4,
+     28,
+     56
+    ],
+    [
+     4,
+     55,
+     111
+    ],
+    [
+     8,
+     8,
+     8
+    ],
+    [
+     8,
+     24,
+     41
+    ],
+    [
+     8,
+     41,
+     82
+    ],
+    [
+     26,
+     23,
+     30
+    ],
+    [
+     29,
+     32,
+     23
+    ],
+    [
+     31,
+     31,
+     31
+    ],
+    [
+     33,
+     66,
+     82
+    ],
+    [
+     43,
+     30,
+     30
+    ],
+    [
+     44,
+     37,
+     44
+    ],
+    [
+     47,
+     47,
+     59
+    ],
+    [
+     48,
+     32,
+     32
+    ],
+    [
+     49,
+     33,
+     33
+    ],
+    [
+     56,
+     55,
+     69
+    ],
+    [
+     57,
+     57,
+     74
+    ],
+    [
+     61,
+     56,
+     66
+    ],
+    [
+     68,
+     64,
+     63
+    ],
+    [
+     70,
+     61,
+     78
+    ],
+    [
+     74,
+     74,
+     64
+    ],
+    [
+     108,
+     107,
+     89
+    ],
+    [
+     126,
+     98,
+     139
+    ],
+    [
+     127,
+     131,
+     143
+    ],
+    [
+     130,
+     56,
+     7
+    ],
+    [
+     131,
+     56,
+     7
+    ],
+    [
+     131,
+     56,
+     8
+    ],
+    [
+     131,
+     57,
+     8
+    ],
+    [
+     132,
+     57,
+     8
+    ],
+    [
+     132,
+     57,
+     9
+    ],
+    [
+     133,
+     57,
+     8
+    ],
+    [
+     133,
+     58,
+     8
+    ],
+    [
+     133,
+     58,
+     9
+    ],
+    [
+     140,
+     143,
+     148
+    ],
+    [
+     171,
+     170,
+     150
+    ],
+    [
+     177,
+     179,
+     191
+    ],
+    [
+     178,
+     176,
+     189
+    ],
+    [
+     181,
+     181,
+     191
+    ],
+    [
+     197,
+     122,
+     89
+    ],
+    [
+     197,
+     122,
+     90
+    ],
+    [
+     197,
+     123,
+     90
+    ],
+    [
+     198,
+     123,
+     89
+    ],
+    [
+     198,
+     123,
+     90
+    ],
+    [
+     198,
+     123,
+     91
+    ],
+    [
+     198,
+     123,
+     99
+    ],
+    [
+     199,
+     123,
+     90
+    ],
+    [
+     199,
+     124,
+     90
+    ],
+    [
+     199,
+     124,
+     91
+    ],
+    [
+     203,
+     196,
+     188
+    ],
+    [
+     221,
+     180,
+     155
+    ],
+    [
+     221,
+     180,
+     156
+    ],
+    [
+     222,
+     181,
+     155
+    ],
+    [
+     222,
+     181,
+     156
+    ],
+    [
+     222,
+     181,
+     157
+    ],
+    [
+     222,
+     182,
+     157
+    ],
+    [
+     223,
+     181,
+     156
+    ],
+    [
+     223,
+     182,
+     157
+    ],
+    [
+     231,
+     222,
+     214
+    ]
+   ]
+  },
+  "facing": {
+   "verdict": {
+    "facing": "right",
+    "confidence": "high",
+    "score": 44.02,
+    "conflict": false,
+    "limbScore": 44.02,
+    "faceScore": 0.0,
+    "face": {
+     "score": -0.025,
+     "skinN": 36,
+     "valid": 6,
+     "used": false,
+     "voteScore": 0.0
+    },
+    "notes": []
+   },
+   "limb": [
+    {
+     "name": "move",
+     "bias": -1.17,
+     "topBias": -7.0,
+     "allBias": 4.67,
+     "n": 6,
+     "valid": 6,
+     "span": 48.0,
+     "used": false,
+     "voteScore": 0.0
+    },
+    {
+     "name": "attack",
+     "bias": 17.61,
+     "topBias": 20.67,
+     "allBias": 14.55,
+     "n": 11,
+     "valid": 11,
+     "span": 43.33,
+     "used": true,
+     "voteScore": 44.02
+    }
+   ],
+   "source": "auto",
+   "mirrored": false,
+   "post": {
+    "facing": "right",
+    "confidence": "high",
+    "score": 44.02,
+    "conflict": false,
+    "limbScore": 44.02,
+    "faceScore": 0.0,
+    "face": {
+     "score": -0.025,
+     "skinN": 36,
+     "valid": 6,
+     "used": false,
+     "voteScore": 0.0
+    },
+    "notes": []
+   }
+  },
+  "blocks": [
+   {
+    "name": "idle",
+    "fullName": "kin_idle",
+    "mode": "ground",
+    "mirrored": false,
+    "meta": {
+     "w": 38,
+     "h": 55,
+     "n": 6,
+     "dir": "units",
+     "anchor": [
+      19.0,
+      54
+     ],
+     "ch": 53,
+     "durs": [
+      200,
+      200,
+      220,
+      240,
+      240,
+      260
+     ],
+     "fps": 4.41
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 13.0,
+      "ax": 13.0,
+      "ay": 53.0,
+      "tag": "feet",
+      "charN": 876
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 14.0,
+      "ax": 14.0,
+      "ay": 53.0,
+      "tag": "feet",
+      "charN": 898
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 16.0,
+      "ax": 16.0,
+      "ay": 53.0,
+      "tag": "feet",
+      "charN": 919
+     },
+     {
+      "i": 3,
+      "rootRelLeft": 17.5,
+      "ax": 17.5,
+      "ay": 53.0,
+      "tag": "feet",
+      "charN": 944
+     },
+     {
+      "i": 4,
+      "rootRelLeft": 16.0,
+      "ax": 16.0,
+      "ay": 53.0,
+      "tag": "feet",
+      "charN": 919
+     },
+     {
+      "i": 5,
+      "rootRelLeft": 14.0,
+      "ax": 14.0,
+      "ay": 53.0,
+      "tag": "feet",
+      "charN": 898
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\kin\\aligned\\kin_idle.png",
+    "json": "D:/NarutoTactics\\work\\kin\\aligned\\kin_idle.json"
+   },
+   {
+    "name": "move",
+    "fullName": "kin_move",
+    "mode": "centroid",
+    "mirrored": false,
+    "meta": {
+     "w": 62,
+     "h": 56,
+     "n": 6,
+     "dir": "units",
+     "anchor": [
+      31.0,
+      55
+     ],
+     "ch": 54,
+     "durs": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+     ],
+     "fps": 12.5
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 29.5,
+      "ax": 29.5,
+      "ay": 51.0,
+      "tag": "charC",
+      "charN": 939
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 19.4,
+      "ax": 19.4,
+      "ay": 53.0,
+      "tag": "charC",
+      "charN": 743
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 19.1,
+      "ax": 19.1,
+      "ay": 54.0,
+      "tag": "charC",
+      "charN": 832
+     },
+     {
+      "i": 3,
+      "rootRelLeft": 27.0,
+      "ax": 27.0,
+      "ay": 51.0,
+      "tag": "charC",
+      "charN": 931
+     },
+     {
+      "i": 4,
+      "rootRelLeft": 17.4,
+      "ax": 17.4,
+      "ay": 46.0,
+      "tag": "charC",
+      "charN": 744
+     },
+     {
+      "i": 5,
+      "rootRelLeft": 20.9,
+      "ax": 20.9,
+      "ay": 47.0,
+      "tag": "charC",
+      "charN": 820
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\kin\\aligned\\kin_move.png",
+    "json": "D:/NarutoTactics\\work\\kin\\aligned\\kin_move.json"
+   },
+   {
+    "name": "attack",
+    "fullName": "kin_attack",
+    "mode": "ground",
+    "mirrored": false,
+    "meta": {
+     "w": 66,
+     "h": 59,
+     "n": 11,
+     "dir": "units",
+     "anchor": [
+      33.0,
+      58
+     ],
+     "ch": 57,
+     "durs": [
+      70,
+      50,
+      50,
+      45,
+      45,
+      45,
+      45,
+      50,
+      50,
+      50,
+      70
+     ],
+     "fps": 19.3
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 16.0,
+      "ax": 16.0,
+      "ay": 44.0,
+      "tag": "feet",
+      "charN": 787
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 18.5,
+      "ax": 18.5,
+      "ay": 56.0,
+      "tag": "feet",
+      "charN": 1046
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 18.5,
+      "ax": 18.5,
+      "ay": 57.0,
+      "tag": "feet",
+      "charN": 909
+     },
+     {
+      "i": 3,
+      "rootRelLeft": 15.5,
+      "ax": 15.5,
+      "ay": 45.0,
+      "tag": "feet",
+      "charN": 744
+     },
+     {
+      "i": 4,
+      "rootRelLeft": 15.5,
+      "ax": 15.5,
+      "ay": 45.0,
+      "tag": "feet",
+      "charN": 733
+     },
+     {
+      "i": 5,
+      "rootRelLeft": 16.0,
+      "ax": 16.0,
+      "ay": 47.0,
+      "tag": "feet",
+      "charN": 739
+     },
+     {
+      "i": 6,
+      "rootRelLeft": 22.0,
+      "ax": 22.0,
+      "ay": 49.0,
+      "tag": "feet",
+      "charN": 866
+     },
+     {
+      "i": 7,
+      "rootRelLeft": 16.0,
+      "ax": 16.0,
+      "ay": 40.0,
+      "tag": "feet",
+      "charN": 684
+     },
+     {
+      "i": 8,
+      "rootRelLeft": 18.5,
+      "ax": 18.5,
+      "ay": 56.0,
+      "tag": "feet",
+      "charN": 1046
+     },
+     {
+      "i": 9,
+      "rootRelLeft": 18.5,
+      "ax": 18.5,
+      "ay": 57.0,
+      "tag": "feet",
+      "charN": 952
+     },
+     {
+      "i": 10,
+      "rootRelLeft": 12.5,
+      "ax": 12.5,
+      "ay": 51.0,
+      "tag": "feet",
+      "charN": 845
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\kin\\aligned\\kin_attack.png",
+    "json": "D:/NarutoTactics\\work\\kin\\aligned\\kin_attack.json"
+   },
+   {
+    "name": "cast",
+    "fullName": "kin_cast",
+    "mode": "ground",
+    "mirrored": false,
+    "meta": {
+     "w": 66,
+     "h": 48,
+     "n": 3,
+     "dir": "units",
+     "anchor": [
+      33.0,
+      47
+     ],
+     "ch": 46,
+     "durs": [
+      120,
+      140,
+      200
+     ],
+     "fps": 6.52
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 17.5,
+      "ax": 17.5,
+      "ay": 44.0,
+      "tag": "feet",
+      "charN": 783
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 16.5,
+      "ax": 16.5,
+      "ay": 46.0,
+      "tag": "feet",
+      "charN": 956
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 16.5,
+      "ax": 16.5,
+      "ay": 45.0,
+      "tag": "feet",
+      "charN": 759
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\kin\\aligned\\kin_cast.png",
+    "json": "D:/NarutoTactics\\work\\kin\\aligned\\kin_cast.json"
+   },
+   {
+    "name": "bell",
+    "fullName": "kin_bell",
+    "mode": "ground",
+    "mirrored": false,
+    "meta": {
+     "w": 66,
+     "h": 48,
+     "n": 3,
+     "dir": "units",
+     "anchor": [
+      33.0,
+      47
+     ],
+     "ch": 46,
+     "durs": [
+      130,
+      160,
+      240
+     ],
+     "fps": 5.66
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 17.5,
+      "ax": 17.5,
+      "ay": 44.0,
+      "tag": "feet",
+      "charN": 783
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 16.5,
+      "ax": 16.5,
+      "ay": 46.0,
+      "tag": "feet",
+      "charN": 956
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 16.5,
+      "ax": 16.5,
+      "ay": 45.0,
+      "tag": "feet",
+      "charN": 759
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\kin\\aligned\\kin_bell.png",
+    "json": "D:/NarutoTactics\\work\\kin\\aligned\\kin_bell.json"
+   },
+   {
+    "name": "up",
+    "fullName": "kin_up",
+    "mode": "ground",
+    "mirrored": false,
+    "meta": {
+     "w": 52,
+     "h": 69,
+     "n": 8,
+     "dir": "units",
+     "anchor": [
+      26.0,
+      68
+     ],
+     "ch": 67,
+     "durs": [
+      70,
+      60,
+      60,
+      60,
+      70,
+      80,
+      100,
+      140
+     ],
+     "fps": 12.5
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 15.5,
+      "ax": 15.5,
+      "ay": 42.0,
+      "tag": "feet",
+      "charN": 743
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 24.0,
+      "ax": 24.0,
+      "ay": 31.0,
+      "tag": "feet",
+      "charN": 791
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 20.0,
+      "ax": 20.0,
+      "ay": 65.0,
+      "tag": "feet",
+      "charN": 1084
+     },
+     {
+      "i": 3,
+      "rootRelLeft": 20.0,
+      "ax": 20.0,
+      "ay": 67.0,
+      "tag": "feet",
+      "charN": 1055
+     },
+     {
+      "i": 4,
+      "rootRelLeft": 20.5,
+      "ax": 20.5,
+      "ay": 53.0,
+      "tag": "feet",
+      "charN": 959
+     },
+     {
+      "i": 5,
+      "rootRelLeft": 19.5,
+      "ax": 19.5,
+      "ay": 33.0,
+      "tag": "feet",
+      "charN": 761
+     },
+     {
+      "i": 6,
+      "rootRelLeft": 17.0,
+      "ax": 17.0,
+      "ay": 32.0,
+      "tag": "feet",
+      "charN": 706
+     },
+     {
+      "i": 7,
+      "rootRelLeft": 15.5,
+      "ax": 15.5,
+      "ay": 42.0,
+      "tag": "feet",
+      "charN": 782
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\kin\\aligned\\kin_up.png",
+    "json": "D:/NarutoTactics\\work\\kin\\aligned\\kin_up.json"
+   },
+   {
+    "name": "hurt",
+    "fullName": "kin_hurt",
+    "mode": "ground",
+    "mirrored": false,
+    "meta": {
+     "w": 54,
+     "h": 48,
+     "n": 3,
+     "dir": "units",
+     "anchor": [
+      27.0,
+      47
+     ],
+     "ch": 46,
+     "durs": [
+      110,
+      110,
+      140
+     ],
+     "fps": 8.33
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 22.0,
+      "ax": 22.0,
+      "ay": 46.0,
+      "tag": "feet",
+      "charN": 783
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 17.0,
+      "ax": 17.0,
+      "ay": 41.0,
+      "tag": "feet",
+      "charN": 684
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 26.0,
+      "ax": 26.0,
+      "ay": 40.0,
+      "tag": "feet",
+      "charN": 759
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\kin\\aligned\\kin_hurt.png",
+    "json": "D:/NarutoTactics\\work\\kin\\aligned\\kin_hurt.json"
+   },
+   {
+    "name": "faint",
+    "fullName": "kin_faint",
+    "mode": "ground",
+    "mirrored": false,
+    "meta": {
+     "w": 74,
+     "h": 42,
+     "n": 3,
+     "dir": "units",
+     "anchor": [
+      37.0,
+      41
+     ],
+     "ch": 40,
+     "durs": [
+      140,
+      200,
+      380
+     ],
+     "fps": 4.17
+    },
+    "traces": [
+     {
+      "i": 0,
+      "rootRelLeft": 26.0,
+      "ax": 26.0,
+      "ay": 40.0,
+      "tag": "feet",
+      "charN": 759
+     },
+     {
+      "i": 1,
+      "rootRelLeft": 35.5,
+      "ax": 35.5,
+      "ay": 24.0,
+      "tag": "feet",
+      "charN": 727
+     },
+     {
+      "i": 2,
+      "rootRelLeft": 25.5,
+      "ax": 25.5,
+      "ay": 15.0,
+      "tag": "feet",
+      "charN": 524
+     }
+    ],
+    "png": "D:/NarutoTactics\\work\\kin\\aligned\\kin_faint.png",
+    "json": "D:/NarutoTactics\\work\\kin\\aligned\\kin_faint.json"
+   }
+  ],
+  "notes": [],
+  "review": "D:/NarutoTactics\\work\\kin\\aligned\\align_review.png"
+ },
+ "art": {
+  "tachie": null,
+  "cutin": {
+   "src_box": [
+    36,
+    105,
+    168,
+    246
+   ],
+   "pixel_size": [
+    132,
+    141
+   ],
+   "scale": 3,
+   "out_size": [
+    396,
+    423
+   ],
+   "file": "assets/img/cutins/cutin_kin.png"
+  },
+  "portrait": {
+   "src_box": [
+    36,
+    105,
+    168,
+    246
+   ],
+   "pixel_size": [
+    132,
+    141
+   ],
+   "scale": 3,
+   "out_size": [
+    480,
+    480
+   ],
+   "file": "assets/img/portraits/kin.png"
+  },
+  "avatar": {
+   "head_size": [
+    132,
+    141
+   ],
+   "out_size": [
+    160,
+    160
+   ],
+   "file": "assets/img/avatars/kin.png"
+  },
+  "notes": [
+   "art 自动映射: tachie=[36,105,168,246]"
+  ]
+ }
+}

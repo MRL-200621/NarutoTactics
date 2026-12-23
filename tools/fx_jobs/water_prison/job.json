@@ -1,0 +1,68 @@
+{
+  "modules": "water_prison_modules.mjs",
+  "effects": [
+    {
+      "name": "fx_water_prison",
+      "preset": {
+        "id": "water_prison",
+        "globals": {
+          "canvas_w": 200,
+          "canvas_h": 200,
+          "frames": 20,
+          "fps": 24,
+          "loop": true,
+          "origin_x": 0.5,
+          "origin_y": 0.5,
+          "theme": "custom",
+          "palette_main": [
+            "#04142e",
+            "#082a5a",
+            "#0f4c8e",
+            "#1a74c4",
+            "#35a2e8",
+            "#78d2ff",
+            "#c4f0ff",
+            "#ffffff"
+          ],
+          "palette_accent": [
+            "#0a2148",
+            "#123c78",
+            "#1c64ae",
+            "#3494dc",
+            "#6cc4f4",
+            "#aee6ff",
+            "#e0f8ff",
+            "#ffffff"
+          ],
+          "palette_smoke": "water",
+          "outline": "none",
+          "dissolve": "translucent",
+          "cleanup": false
+        },
+        "layers": [
+          {
+            "module": "water_prison_orb",
+            "name": "水牢水球",
+            "palette_slot": "main",
+            "follow_dir": false,
+            "params": {
+              "radius": 64,
+              "swirl": 3,
+              "bubbles": 10,
+              "drops": 8,
+              "glow": 0.26
+            }
+          }
+        ]
+      },
+      "seed": 12,
+      "cropRect": [
+        18,
+        18,
+        182,
+        182
+      ],
+      "trimEmpty": false
+    }
+  ]
+}

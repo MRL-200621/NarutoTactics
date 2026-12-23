@@ -1,0 +1,491 @@
+{
+ "src": "D:\\NarutoTactics\\work\\shikamaru\\shikamaru_raw.png",
+ "out": "D:\\NarutoTactics\\work\\shikamaru\\aligned",
+ "prefix": "shikamaru_",
+ "palette": {
+  "base": "idle",
+  "colors": 16,
+  "list": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    100
+   ],
+   [
+    8,
+    57,
+    99
+   ],
+   [
+    24,
+    41,
+    41
+   ],
+   [
+    56,
+    40,
+    48
+   ],
+   [
+    90,
+    115,
+    49
+   ],
+   [
+    96,
+    72,
+    88
+   ],
+   [
+    123,
+    115,
+    115
+   ],
+   [
+    123,
+    156,
+    66
+   ],
+   [
+    160,
+    88,
+    40
+   ],
+   [
+    160,
+    160,
+    160
+   ],
+   [
+    198,
+    115,
+    66
+   ],
+   [
+    216,
+    144,
+    72
+   ],
+   [
+    239,
+    239,
+    239
+   ],
+   [
+    240,
+    200,
+    152
+   ],
+   [
+    240,
+    240,
+    240
+   ]
+  ]
+ },
+ "facing": {
+  "verdict": {
+   "facing": "right",
+   "confidence": "medium",
+   "score": 8.25,
+   "conflict": false,
+   "limbScore": 8.25,
+   "faceScore": 0.0,
+   "face": {
+    "score": 0.097,
+    "skinN": 63,
+    "valid": 8,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  },
+  "limb": [
+   {
+    "name": "move",
+    "bias": -2.08,
+    "topBias": -8.0,
+    "allBias": 3.83,
+    "n": 6,
+    "valid": 6,
+    "span": 45.0,
+    "used": false,
+    "voteScore": 0.0
+   },
+   {
+    "name": "attack",
+    "bias": 11.0,
+    "topBias": 11.0,
+    "allBias": 9.0,
+    "n": 3,
+    "valid": 3,
+    "span": 41.0,
+    "used": true,
+    "voteScore": 8.25
+   }
+  ],
+  "source": "manual",
+  "mirrored": false,
+  "post": {
+   "facing": "right",
+   "confidence": "medium",
+   "score": 8.25,
+   "conflict": false,
+   "limbScore": 8.25,
+   "faceScore": 0.0,
+   "face": {
+    "score": 0.097,
+    "skinN": 63,
+    "valid": 8,
+    "used": false,
+    "voteScore": 0.0
+   },
+   "notes": []
+  }
+ },
+ "blocks": [
+  {
+   "name": "idle",
+   "fullName": "shikamaru_idle",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 34,
+    "h": 59,
+    "n": 8,
+    "dir": "units",
+    "anchor": [
+     17.0,
+     58
+    ],
+    "ch": 57,
+    "durs": [
+     200,
+     180,
+     190,
+     180,
+     200,
+     190,
+     190,
+     220
+    ],
+    "fps": 5.16
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 933
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 935
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 886
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 54.0,
+     "tag": "feet",
+     "charN": 852
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 53.0,
+     "tag": "feet",
+     "charN": 848
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 54.0,
+     "tag": "feet",
+     "charN": 852
+    },
+    {
+     "i": 6,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 886
+    },
+    {
+     "i": 7,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 57.0,
+     "tag": "feet",
+     "charN": 935
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shikamaru\\aligned\\shikamaru_idle.png",
+   "json": "D:/NarutoTactics\\work\\shikamaru\\aligned\\shikamaru_idle.json"
+  },
+  {
+   "name": "move",
+   "fullName": "shikamaru_move",
+   "mode": "centroid",
+   "mirrored": false,
+   "meta": {
+    "w": 58,
+    "h": 56,
+    "n": 6,
+    "dir": "units",
+    "anchor": [
+     29.0,
+     55
+    ],
+    "ch": 54,
+    "durs": [
+     80,
+     80,
+     80,
+     80,
+     80,
+     95
+    ],
+    "fps": 12.12
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 27.5,
+     "ax": 27.5,
+     "ay": 49.0,
+     "tag": "charC",
+     "charN": 865
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 20.3,
+     "ax": 20.3,
+     "ay": 51.0,
+     "tag": "charC",
+     "charN": 782
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 20.7,
+     "ax": 20.7,
+     "ay": 54.0,
+     "tag": "charC",
+     "charN": 823
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 27.7,
+     "ax": 27.7,
+     "ay": 50.0,
+     "tag": "charC",
+     "charN": 830
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 18.4,
+     "ax": 18.4,
+     "ay": 51.0,
+     "tag": "charC",
+     "charN": 804
+    },
+    {
+     "i": 5,
+     "rootRelLeft": 19.2,
+     "ax": 19.2,
+     "ay": 53.0,
+     "tag": "charC",
+     "charN": 848
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shikamaru\\aligned\\shikamaru_move.png",
+   "json": "D:/NarutoTactics\\work\\shikamaru\\aligned\\shikamaru_move.json"
+  },
+  {
+   "name": "hurt",
+   "fullName": "shikamaru_hurt",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 52,
+    "h": 61,
+    "n": 2,
+    "dir": "units",
+    "anchor": [
+     26.0,
+     60
+    ],
+    "ch": 59,
+    "durs": [
+     140,
+     260
+    ],
+    "fps": 5.0
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 881
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 24.5,
+     "ax": 24.5,
+     "ay": 59.0,
+     "tag": "feet",
+     "charN": 1078
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shikamaru\\aligned\\shikamaru_hurt.png",
+   "json": "D:/NarutoTactics\\work\\shikamaru\\aligned\\shikamaru_hurt.json"
+  },
+  {
+   "name": "attack",
+   "fullName": "shikamaru_attack",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 64,
+    "h": 60,
+    "n": 3,
+    "dir": "units",
+    "anchor": [
+     32.0,
+     59
+    ],
+    "ch": 58,
+    "durs": [
+     95,
+     85,
+     160
+    ],
+    "fps": 8.82
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 19.0,
+     "ax": 19.0,
+     "ay": 58.0,
+     "tag": "feet",
+     "charN": 1023
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 56.0,
+     "tag": "feet",
+     "charN": 1051
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 55.0,
+     "tag": "feet",
+     "charN": 987
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shikamaru\\aligned\\shikamaru_attack.png",
+   "json": "D:/NarutoTactics\\work\\shikamaru\\aligned\\shikamaru_attack.json"
+  },
+  {
+   "name": "cast",
+   "fullName": "shikamaru_cast",
+   "mode": "ground",
+   "mirrored": false,
+   "meta": {
+    "w": 40,
+    "h": 63,
+    "n": 5,
+    "dir": "units",
+    "anchor": [
+     20.0,
+     62
+    ],
+    "ch": 61,
+    "durs": [
+     95,
+     105,
+     100,
+     170,
+     140
+    ],
+    "fps": 8.2
+   },
+   "traces": [
+    {
+     "i": 0,
+     "rootRelLeft": 15.5,
+     "ax": 15.5,
+     "ay": 60.0,
+     "tag": "feet",
+     "charN": 938
+    },
+    {
+     "i": 1,
+     "rootRelLeft": 18.5,
+     "ax": 18.5,
+     "ay": 60.0,
+     "tag": "feet",
+     "charN": 1009
+    },
+    {
+     "i": 2,
+     "rootRelLeft": 16.5,
+     "ax": 16.5,
+     "ay": 59.0,
+     "tag": "feet",
+     "charN": 998
+    },
+    {
+     "i": 3,
+     "rootRelLeft": 12.5,
+     "ax": 12.5,
+     "ay": 61.0,
+     "tag": "feet",
+     "charN": 955
+    },
+    {
+     "i": 4,
+     "rootRelLeft": 12.5,
+     "ax": 12.5,
+     "ay": 61.0,
+     "tag": "feet",
+     "charN": 918
+    }
+   ],
+   "png": "D:/NarutoTactics\\work\\shikamaru\\aligned\\shikamaru_cast.png",
+   "json": "D:/NarutoTactics\\work\\shikamaru\\aligned\\shikamaru_cast.json"
+  }
+ ],
+ "notes": [],
+ "review": "D:/NarutoTactics\\work\\shikamaru\\aligned\\align_review.png"
+}

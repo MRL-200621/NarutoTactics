@@ -1,0 +1,67 @@
+{
+ "job": "D:/NarutoTactics/tools/fx_jobs/ice_spikes/job.json",
+ "outDir": "D:/NarutoTactics/tools/fx_jobs/ice_spikes/out",
+ "effects": [
+  {
+   "name": "fx_ice_spikes",
+   "w": 225,
+   "h": 195,
+   "n": 35,
+   "totalMs": 1155,
+   "fps": 30.3,
+   "durs": [
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33
+   ],
+   "source": "custom-preset:fx_ice_spikes",
+   "rect": [
+    0,
+    25,
+    225,
+    220
+   ],
+   "firstIdx": 0,
+   "lastIdx": 34,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/ice_spikes/out/fx_ice_spikes.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/ice_spikes/out/fx_ice_spikes.json",
+    "framesDir": "D:/NarutoTactics/tools/fx_jobs/ice_spikes/out/frames/fx_ice_spikes",
+    "gif": "D:/NarutoTactics/tools/fx_jobs/ice_spikes/out/fx_ice_spikes.gif",
+    "sheet": "D:/NarutoTactics/tools/fx_jobs/ice_spikes/out/fx_ice_spikes_sheet.png"
+   }
+  }
+ ]
+}

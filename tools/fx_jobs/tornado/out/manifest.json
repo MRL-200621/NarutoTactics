@@ -1,0 +1,56 @@
+{
+ "job": "D:/NarutoTactics/tools/fx_jobs/tornado/job.json",
+ "outDir": "D:/NarutoTactics/tools/fx_jobs/tornado/out",
+ "effects": [
+  {
+   "name": "fx_tornado",
+   "w": 93,
+   "h": 169,
+   "n": 24,
+   "totalMs": 1008,
+   "fps": 23.81,
+   "durs": [
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42,
+    42
+   ],
+   "source": "custom-preset:fx_tornado",
+   "rect": [
+    30,
+    1,
+    123,
+    170
+   ],
+   "firstIdx": 0,
+   "lastIdx": 23,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/tornado/out/fx_tornado.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/tornado/out/fx_tornado.json",
+    "framesDir": "D:/NarutoTactics/tools/fx_jobs/tornado/out/frames/fx_tornado",
+    "gif": "D:/NarutoTactics/tools/fx_jobs/tornado/out/fx_tornado.gif",
+    "sheet": "D:/NarutoTactics/tools/fx_jobs/tornado/out/fx_tornado_sheet.png"
+   }
+  }
+ ]
+}

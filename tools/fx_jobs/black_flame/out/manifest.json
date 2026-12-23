@@ -1,0 +1,62 @@
+{
+ "job": "D:/NarutoTactics/tools/fx_jobs/black_flame/job.json",
+ "outDir": "D:/NarutoTactics/tools/fx_jobs/black_flame/out",
+ "effects": [
+  {
+   "name": "fx_black_flame",
+   "w": 191,
+   "h": 169,
+   "n": 30,
+   "totalMs": 990,
+   "fps": 30.3,
+   "durs": [
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33
+   ],
+   "source": "custom-preset:fx_black_flame",
+   "rect": [
+    11,
+    27,
+    202,
+    196
+   ],
+   "firstIdx": 0,
+   "lastIdx": 29,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/black_flame/out/fx_black_flame.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/black_flame/out/fx_black_flame.json",
+    "framesDir": "D:/NarutoTactics/tools/fx_jobs/black_flame/out/frames/fx_black_flame",
+    "gif": "D:/NarutoTactics/tools/fx_jobs/black_flame/out/fx_black_flame.gif",
+    "sheet": "D:/NarutoTactics/tools/fx_jobs/black_flame/out/fx_black_flame_sheet.png"
+   }
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+[
+ {
+  "name": "fx_rasengan",
+  "w": 152,
+  "h": 107,
+  "n": 31,
+  "totalMs": 1023,
+  "framesDir": "D:/NarutoTactics/tools/fx_exports/frames/fx_rasengan",
+  "meta": "D:/NarutoTactics/tools/fx_exports/fx_rasengan.json",
+  "gif": "D:/NarutoTactics/tools/fx_exports/fx_rasengan.gif",
+  "gifMs": 1023,
+  "sheet": "D:/NarutoTactics/tools/fx_exports/fx_rasengan_sheet.png",
+  "sheetSize": [
+   1880,
+   1448
+  ]
+ },
+ {
+  "name": "fx_chidori",
+  "w": 180,
+  "h": 106,
+  "n": 30,
+  "totalMs": 1090,
+  "framesDir": "D:/NarutoTactics/tools/fx_exports/frames/fx_chidori",
+  "meta": "D:/NarutoTactics/tools/fx_exports/fx_chidori.json",
+  "gif": "D:/NarutoTactics/tools/fx_exports/fx_chidori.gif",
+  "gifMs": 1090,
+  "sheet": "D:/NarutoTactics/tools/fx_exports/fx_chidori_sheet.png",
+  "sheetSize": [
+   2216,
+   1198
+  ]
+ },
+ {
+  "name": "fx_chidori_ult",
+  "w": 180,
+  "h": 108,
+  "n": 34,
+  "totalMs": 1222,
+  "framesDir": "D:/NarutoTactics/tools/fx_exports/frames/fx_chidori_ult",
+  "meta": "D:/NarutoTactics/tools/fx_exports/fx_chidori_ult.json",
+  "gif": "D:/NarutoTactics/tools/fx_exports/fx_chidori_ult.gif",
+  "gifMs": 1222,
+  "sheet": "D:/NarutoTactics/tools/fx_exports/fx_chidori_ult_sheet.png",
+  "sheetSize": [
+   2216,
+   1460
+  ]
+ },
+ {
+  "name": "fx_oodama",
+  "w": 232,
+  "h": 120,
+  "n": 39,
+  "totalMs": 1287,
+  "framesDir": "D:/NarutoTactics/tools/fx_exports/frames/fx_oodama",
+  "meta": "D:/NarutoTactics/tools/fx_exports/fx_oodama.json",
+  "gif": "D:/NarutoTactics/tools/fx_exports/fx_oodama.gif",
+  "gifMs": 1287,
+  "sheet": "D:/NarutoTactics/tools/fx_exports/fx_oodama_sheet.png",
+  "sheetSize": [
+   2840,
+   1870
+  ]
+ }
+]

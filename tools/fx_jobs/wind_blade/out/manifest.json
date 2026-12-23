@@ -1,0 +1,60 @@
+{
+ "job": "D:/NarutoTactics/tools/fx_jobs/wind_blade/job.json",
+ "outDir": "D:/NarutoTactics/tools/fx_jobs/wind_blade/out",
+ "effects": [
+  {
+   "name": "fx_wind_blade",
+   "w": 215,
+   "h": 111,
+   "n": 28,
+   "totalMs": 924,
+   "fps": 30.3,
+   "durs": [
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33
+   ],
+   "source": "custom-preset:fx_wind_blade",
+   "rect": [
+    0,
+    29,
+    215,
+    140
+   ],
+   "firstIdx": 0,
+   "lastIdx": 27,
+   "files": {
+    "strip": "D:/NarutoTactics/tools/fx_jobs/wind_blade/out/fx_wind_blade.png",
+    "meta": "D:/NarutoTactics/tools/fx_jobs/wind_blade/out/fx_wind_blade.json",
+    "framesDir": "D:/NarutoTactics/tools/fx_jobs/wind_blade/out/frames/fx_wind_blade",
+    "gif": "D:/NarutoTactics/tools/fx_jobs/wind_blade/out/fx_wind_blade.gif",
+    "sheet": "D:/NarutoTactics/tools/fx_jobs/wind_blade/out/fx_wind_blade_sheet.png"
+   }
+  }
+ ]
+}

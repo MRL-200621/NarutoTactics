@@ -1,0 +1,30 @@
+{
+  "modules": "sky_bolt_modules.mjs",
+  "effects": [
+    {
+      "name": "fx_purple_lightning",
+      "preset": {
+        "id": "purple_lightning",
+        "globals": {
+          "canvas_w": 160, "canvas_h": 212, "frames": 30, "fps": 30, "origin_x": 0.5, "origin_y": 0.875,
+          "theme": "custom",
+          "palette_main": ["#0a0420", "#1e0a4c", "#3a1490", "#5f28d8", "#8a52ff", "#b98cff", "#e2ccff", "#ffffff"],
+          "palette_accent": ["#14062e", "#2a0e62", "#481aa0", "#6e32d8", "#9a62f5", "#c69cff", "#e8d8ff", "#ffffff"],
+          "palette_smoke": "shadow",
+          "outline": "none", "dissolve": "translucent", "cleanup": false
+        },
+        "layers": [
+          { "module": "light", "name": "乌云闪光", "palette_slot": "main", "t_end": 0.62, "offset_y": -162, "params": { "radius": 40, "strength": 0.8, "tone": 0.66, "attack": 0.25, "flicker": 0.35 } },
+          { "module": "sky_bolt", "name": "紫电落雷", "palette_slot": "main", "params": { "height": 170, "radius": 2.4, "jag": 9, "branches": 6, "charge_end": 0.12, "hit_time": 0.34, "shock": 0.85, "cracks": 0.8, "glow": 0.8 } },
+          { "module": "light", "name": "落点强光", "palette_slot": "main", "t_start": 0.325, "t_end": 0.86, "offset_y": -6, "params": { "radius": 58, "strength": 1.05, "tone": 0.68, "attack": 0 } },
+          { "module": "burst", "name": "落雷星芒", "palette_slot": "main", "t_start": 0.325, "t_end": 0.74, "offset_y": -6, "params": { "rays": 13, "length": 44, "width": 5.5, "spread": 360, "length_random": 0.4, "angle_random": 0.35, "alternate": 0.35, "inner": 0.1, "easing": "out_expo", "ray_time": 0.82, "detach": 0.72, "flash": "star", "flash_size": 16, "flash_time": 0.34, "light": 0.8, "light_size": 40 } },
+          { "module": "ring", "name": "地面冲击环", "palette_slot": "main", "t_start": 0.335, "t_end": 0.88, "offset_y": 2, "follow_dir": false, "outline": false, "params": { "radius": 54, "width": 4.2, "thin": 0.72, "start": 0.13, "squash": 0.34, "rings": 2, "ring_delay": 0.24, "easing": "out_expo", "rim": 0.9 } },
+          { "module": "particles", "name": "紫电火花", "palette_slot": "accent", "t_start": 0.33, "offset_y": -4, "follow_dir": false, "params": { "count": 30, "shape": "star", "size": 3.6, "size_end": 0.4, "emit_shape": "circle", "emit_radius": 12, "spread": 360, "speed": 175, "speed_random": 0.7, "drag": 2.3, "gravity": 170, "use_floor": true, "floor_y": 6, "bounce": 0.3, "emit_mode": "burst", "life": 0.7, "life_random": 0.3, "cool": 0.3, "fade_from": 0.5, "flicker": 0.5, "flicker_from": 0.3, "flicker_rate": 5, "glow": 0.45, "glow_size": 4 } },
+          { "module": "particles", "name": "升腾电尘", "palette_slot": "accent", "t_start": 0.36, "t_end": 0.96, "offset_y": -6, "follow_dir": false, "params": { "count": 16, "shape": "diamond", "size": 2.8, "size_end": 0.4, "emit_shape": "box", "emit_radius": 26, "emit_height": 8, "spread": 60, "angle_offset": 270, "speed": 46, "speed_random": 0.6, "gravity": -32, "drag": 1.3, "emit_mode": "stream", "emit_time": 0.6, "life": 0.65, "life_random": 0.25, "cool": 0.25, "fade_from": 0.55, "flicker": 0.5, "flicker_from": 0.3, "flicker_rate": 5, "glow": 0.4, "glow_size": 4 } },
+          { "module": "particles", "name": "落地烟尘", "palette_slot": "smoke", "t_start": 0.335, "offset_y": 0, "follow_dir": false, "params": { "count": 12, "shape": "puff", "size": 8, "size_end": 1.8, "emit_shape": "box", "emit_radius": 24, "emit_height": 3, "spread": 360, "speed": 42, "speed_random": 0.6, "drag": 2.4, "gravity": -14, "emit_mode": "burst", "life": 0.72, "life_random": 0.25, "cool": 0.2, "fade_from": 0.4, "bright": 0.75 } }
+        ]
+      },
+      "pad": 6, "trimEmpty": true
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "modules": "wind_field_modules.mjs",
+  "effects": [
+    {
+      "name": "fx_wind_field",
+      "preset": {
+        "id": "wind_field",
+        "globals": {
+          "canvas_w": 64, "canvas_h": 64, "frames": 16, "fps": 16, "origin_x": 0.5, "origin_y": 0.52, "loop": true,
+          "theme": "custom",
+          "palette_main": ["#124850", "#1c6870", "#2a8c92", "#42b4b4", "#6cdad4", "#a2f2e8", "#d8fffb", "#ffffff"],
+          "outline": "none", "dissolve": "translucent", "cleanup": false
+        },
+        "layers": [
+          { "module": "wind_field", "name": "风系力场", "palette_slot": "main", "follow_dir": false, "params": { "radius": 26, "spin": 1 } }
+        ]
+      },
+      "pad": 0, "trimEmpty": false
+    },
+    {
+      "name": "fx_wind_burst",
+      "preset": {
+        "id": "wind_burst",
+        "globals": {
+          "canvas_w": 160, "canvas_h": 120, "frames": 16, "fps": 30, "origin_x": 0.5, "origin_y": 0.52,
+          "theme": "custom",
+          "palette_main": ["#124850", "#1c6870", "#2a8c92", "#42b4b4", "#6cdad4", "#a2f2e8", "#d8fffb", "#ffffff"],
+          "outline": "none", "dissolve": "translucent", "cleanup": false
+        },
+        "layers": [
+          { "module": "wind_burst", "name": "风爆炸开", "palette_slot": "main", "follow_dir": false, "params": { "radius": 66, "rays": 16 } }
+        ]
+      },
+      "pad": 2, "trimEmpty": true
+    }
+  ]
+}

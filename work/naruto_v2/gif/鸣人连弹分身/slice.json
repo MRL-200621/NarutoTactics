@@ -1,0 +1,66 @@
+{
+ "src": "D:/NarutoTactics\\work\\naruto_v2\\gif\\鸣人连弹分身_sheet.png",
+ "size": [
+  207,
+  61
+ ],
+ "bg": [
+  255,
+  0,
+  255
+ ],
+ "thresh": 10,
+ "params": {
+  "custom": "naruto_v2"
+ },
+ "labels": [],
+ "art": [],
+ "blocks": [
+  {
+   "name": "naruto_combo_clone",
+   "label": null,
+   "bands": [
+    [
+     0,
+     61
+    ]
+   ],
+   "frames": [
+    [
+     0,
+     0,
+     69,
+     61
+    ],
+    [
+     69,
+     0,
+     138,
+     61
+    ],
+    [
+     138,
+     0,
+     207,
+     61
+    ]
+   ],
+   "stats": {
+    "n": 3,
+    "median_w": 0,
+    "median_h": 0,
+    "max_w": 0,
+    "max_h": 0
+   },
+   "durs": [
+    100,
+    100,
+    100
+   ]
+  }
+ ],
+ "counts": [
+  3
+ ],
+ "warnings": []
+}
