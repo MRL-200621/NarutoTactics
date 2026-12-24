@@ -63,7 +63,7 @@
     versusSide: 'ally',
     versusMsg: '',
     versusMsgT: 0,
-    save: { unlocked: 1, cleared: [], bgm: true, sfx: true, sasukeSkin: 'default' },
+    save: { unlocked: 1, cleared: [], bgm: true, sfx: true, sasukeSkin: 'default', easyStory: false, version: 2 },
     persistTimer: null,
 
     /* ------------------------------------------------ storage */
@@ -77,8 +77,24 @@
             this.save.cleared = Array.isArray(s.cleared) ? s.cleared.filter(x => typeof x === 'number') : [];
             this.save.bgm = s.bgm !== false;
             this.save.sfx = s.sfx !== false;
+            // 存档版本迁移（v2 · 木叶崩溃分前/后篇）：
+            // 旧版 id5 = 屋顶决战（现改为 id6「木叶崩溃 · 后篇」）；新版 id5 = 「木叶崩溃 · 前篇」（森林追击）
+            const ver = parseInt(s.version, 10) || 0;
+            let migrated = false;
+            if (ver < 2) {
+              if (this.save.cleared.includes(5)) {
+                this.save.cleared = this.save.cleared.map(x => (x === 5 ? 6 : x));
+                this.save.unlocked = Math.max(this.save.unlocked, Math.min(CHAPTERS.length, 6));
+              }
+              this.save.version = 2;
+              migrated = true;
+            }
+            // 已通关第四章（cleared 含 4）的玩家直接解锁第五章「木叶崩溃 · 前篇」
+            if (this.save.cleared.includes(4)) this.save.unlocked = Math.max(this.save.unlocked, Math.min(CHAPTERS.length, 5));
             // 黑装束皮肤：通关第四章（cleared 含 4）后解锁；旧存档/未解锁时强制回到原色
             this.save.sasukeSkin = (s.sasukeSkin === 'black' && this.save.cleared.includes(4)) ? 'black' : 'default';
+            this.save.easyStory = s.easyStory === true;
+            if (migrated) this.persist();
           }
         }
       } catch (e) {}
@@ -127,6 +143,9 @@
           this.drawVersusSelect(ctx, now, t);
         } else if (this.scene === 'story') {
           this.drawStory(ctx, now, t);
+        } else if (this.scene === 'exam') {
+          // 中忍考试第一场「笔试」由 DOM overlay（Exam）覆盖渲染，这里只铺底色
+          ctx.fillStyle = '#05060b'; ctx.fillRect(0, 0, W, H);
         } else if (this.scene === 'battle' && this.battle) {
           this.battle.render(ctx);
         } else if (this.scene === 'ending') {
@@ -185,6 +204,7 @@
       window.addEventListener('contextmenu', (ev) => ev.preventDefault());
       window.addEventListener('keydown', (ev) => {
         AudioMan.unlock();
+        if (this.scene === 'exam') return;
         // 操作说明页：方向键 / 翻页键滚动
         if (this.titleOverlay === 'help') {
           const step = { ArrowDown: 60, ArrowUp: -60, PageDown: 360, PageUp: -360, Home: -1e9, End: 1e9 }[ev.key];
@@ -237,6 +257,7 @@
     },
 
     onDown: function (x, y, button) {
+      if (this.scene === 'exam') return;
       if (this.scene === 'battle' && this.battle) { this.battle.onDown(x, y, button); return; }
       if (button === 2) {
         if (this.titleOverlay) { this.titleOverlay = null; return; }
@@ -296,6 +317,11 @@
           this.goTitle(); return;
         case 'skinSasuke':
           this.cycleSasukeSkin(); return;
+        case 'toggleEasyStory':
+          this.save.easyStory = !this.save.easyStory;
+          AudioMan.play(this.save.easyStory ? 'synth_select' : 'synth_cancel', 0.65);
+          this.persist();
+          return;
         case 'practiceToggle':
           this.togglePracticeHero(b.key); return;
         case 'practiceTab':
@@ -368,7 +394,17 @@
       this.sceneButtons.push({ rect: r, action: 'skinSasuke' });
     },
 
+    drawEasyToggle: function (ctx, r) {
+      const on = !!this.save.easyStory;
+      const hov = Gfx.hit(r, this.mouse.x, this.mouse.y);
+      const label = '轻松剧情：' + (on ? '开' : '关');
+      const sub = on ? '我方生命/攻击 +15% · 点击关闭' : '剧情战可选增益：我方生命/攻击 +15%';
+      Gfx.button(ctx, r, label, { color: on ? '#8fe0a8' : '#9fb2d8', hover: hov, size: 15, sub });
+      this.sceneButtons.push({ rect: r, action: 'toggleEasyStory' });
+    },
+
     goTitle: function () {
+      if (root.Exam && root.Exam.isOpen && root.Exam.isOpen()) root.Exam.close();
       this.scene = 'title'; this.sceneButtons = []; this.titleOverlay = null;
       this.battle = null; this.story = null;
       AudioMan.playBgm('bgm_menu');
@@ -479,12 +515,38 @@
     startChapter: function (chapter, opts) {
       opts = opts || {};
       if (!chapter) return;
-      if (opts.withStory) {
-        this.playStory(DIALOGUES[chapter.intro], {
-          bg: chapter.preBg || 'story', label: `${chapter.numeral} · ${chapter.name}`,
-          onDone: () => this.startBattle(chapter),
-        });
-      } else this.startBattle(chapter);
+      const begin = () => {
+        if (opts.withStory) {
+          this.playStory(DIALOGUES[chapter.intro], {
+            bg: chapter.preBg || 'story', label: `${chapter.numeral} · ${chapter.name}`,
+            onDone: () => this.startBattle(chapter),
+          });
+        } else this.startBattle(chapter);
+      };
+      // 第二章开头：先播放原著名场面「第一场 笔试」的引入剧情（scene_written_exam），
+      // 再进入「中忍考试·第一场 笔试」特殊关卡（DOM overlay；无新增角色素材，内置引导阶段不计时）
+      // opts.skipExam 供自动化/调试跳过；opts.skipExamIntro 可只跳过引入剧情；合格后继续第二章开场剧情 → 死亡森林战斗
+      if (chapter.id === 2 && !opts.skipExam && root.Exam) {
+        const openExam = () => {
+          this.scene = 'exam'; this.sceneButtons = []; this.titleOverlay = null;
+          this.story = null; this.battle = null;
+          AudioMan.playBgm('bgm_menu');
+          root.Exam.open({
+            onPass: () => { begin(); },
+            onExit: () => { this.goTitle(); },
+          });
+        };
+        const intro = DIALOGUES.exam_pre;
+        if (!opts.skipExamIntro && intro && intro.length) {
+          this.playStory(intro, {
+            bg: 'scene_written_exam',
+            label: '第二章 · 死亡森林 · 第一场 笔试',
+            onDone: openExam,
+          });
+        } else openExam();
+        return;
+      }
+      begin();
     },
     startBattle: function (chapter, opts) {
       this.scene = 'battle'; this.sceneButtons = []; this.story = null;
@@ -717,7 +779,8 @@
         ['状态与分身', '攻击↑ / 防御↑ / 护盾 / 闪避 / 闪避率↑ / 暴击↑ / 反击强化 / 灼烧 / 眩晕 / 技能封印 / 持续恢复 / 水牢 / 寄坏虫 / 虫噬包裹。技能封印期间只能移动与普通攻击；李洛克每次暴击都会在本回合额外获得一次行动机会（可再次移动或使用技能）。鸣人的影分身与再不斩的水分身可移动、攻击，被任何攻击命中即消失；通关第二章后鸣人的影分身升级为多重影分身，一次召唤 2 个（同时最多 2 个）；水牢术会同时困住双方 3 回合，施术者受到攻击即解除；雾隐之术可大幅提高闪避率与暴击率。'],
         ['练习模式', '标题选择「练习模式」可自选角色进入练习场：四个分组里的全部 27 名角色（含宁次、李洛克、鼬、大蛇丸、再不斩、鬼鲛、白、兜、音忍三人组、手鞠/勘九郎、我爱罗常态/尾兽化与音忍/雾隐忍者）都能亲自操作；场地中央的木桩人偶生命无限、不会行动也不会反击；查克拉无限、冷却清零，结束回合直接进入下一回合，暂停菜单可更换角色。'],
         ['对战模式', '标题选择「对战模式」：从全部 27 名角色中自选我方角色与敌方角色进行对战，每方至少 1 人、最多 3 人（1V1、2V2、3V3 及混编均可），敌方由电脑 AI 操控；双方正常消耗查克拉与冷却，击败敌方全部角色获胜。'],
-        ['操作与皮肤', '左键：选择 / 移动 / 确认   右键或 ESC：取消 / 暂停   1-5：选择忍术   W：凝聚查克拉   Z：撤销移动   空格：结束回合。标题 / 选人页右上角「佐助皮肤」按钮可切换「原色装束 / 黑装束」：黑装束只替换动作贴图，技能与数值不变（通关第四章后解锁；第四章剧情内全程强制黑装束）。'],
+        ['操作与皮肤', '左键：选择 / 移动 / 确认   右键或 ESC：取消 / 暂停   1-5：选择忍术   W：凝聚查克拉   Z：撤销移动   空格：结束回合。标题 / 选人页右上角「佐助皮肤」按钮可切换「原色装束 / 黑装束」：黑装束只替换动作贴图，技能与数值不变（通关第四章后解锁；第四章与第五章剧情内全程强制黑装束）。'],
+        ['轻松剧情模式', '章节选择页顶部「轻松剧情」按钮可随时开关（仅剧情章节生效）：开启后我方角色生命上限与攻击 +15%，敌方不变；练习模式与对战模式不受影响。卡关或想顺畅看剧情时可以打开。'],
         ['第四章提示', '正式赛第一场操控鸣人对宁次；第四场操控鹿丸对手鞠，把她打到半血以下会触发鹿丸查克拉不足认输的剧情；延期赛操控黑装束佐助对我爱罗——佐助的奥义·千鸟要等沙球剧情暗示后才会解锁；我爱罗半血以下会缩成沙球：不可移动、靠近会被沙棘攻击、所有忍术只能造成 1 点伤害，只有千鸟能正常破防。'],
       ];
       // 可滚动内容区（分隔线下方 ~ 底部按钮上方）
@@ -789,6 +852,15 @@
     },
 
     /* ================================================================ RENDER: CHAPTER SELECT */
+    drawMiniMapDots: function (ctx, chapter, x, y, scale, rows) {
+      for (const h of chapter.heroes) {
+        if (h.y < rows) { ctx.fillStyle = '#4fc3ff'; ctx.fillRect(x + h.x * scale + scale / 2 - 3, y + h.y * scale + scale / 2 - 3, 7, 7); ctx.fillStyle = '#fff'; ctx.fillRect(x + h.x * scale + scale / 2 - 1, y + h.y * scale + scale / 2 - 1, 3, 3); }
+      }
+      for (const e of chapter.enemies) {
+        if (e.y < rows) { ctx.fillStyle = '#ff5d5d'; ctx.fillRect(x + e.x * scale + scale / 2 - 3, y + e.y * scale + scale / 2 - 3, 7, 7); ctx.fillStyle = '#fff'; ctx.fillRect(x + e.x * scale + scale / 2 - 1, y + e.y * scale + scale / 2 - 1, 3, 3); }
+      }
+    },
+
     drawMiniMap: function (ctx, chapter, x, y, scale, rows) {
       ctx.save();
       ctx.beginPath(); ctx.rect(x, y, 12 * scale, rows * scale); ctx.clip();
@@ -818,6 +890,31 @@
           const dx = ox + u.x * ms + ms / 2, dy = oy + u.y * ms + ms / 2;
           ctx.fillStyle = col; ctx.fillRect(dx - 3, dy - 3, 7, 7);
           ctx.fillStyle = '#fff'; ctx.fillRect(dx - 1, dy - 1, 3, 3);
+        };
+        for (const h of chapter.heroes) dot(h, '#4fc3ff');
+        for (const e of chapter.enemies) dot(e, '#ff5d5d');
+        ctx.strokeStyle = 'rgba(170,140,78,0.45)'; ctx.lineWidth = 1;
+        ctx.strokeRect(Math.round(ox) + 0.5, Math.round(oy) + 0.5, Math.round(mc * ms) - 1, Math.round(mr * ms) - 1);
+        ctx.restore();
+        return;
+      }
+      if (chapter.theme === 'rooftop') {
+        // 第五章 · 屋顶决战 12×9：完整缩放进 12×7 缩略图框（居中显示紫色结界边框 + 屋瓦）
+        const g = chapter.map.map(r => r.replace(/\s+/g, '').split(''));
+        const mc = g[0].length, mr = g.length;
+        const ms = Math.min((12 * scale) / mc, (rows * scale) / mr);
+        const ox = x + (12 * scale - mc * ms) / 2, oy = y + (rows * scale - mr * ms) / 2;
+        ctx.fillStyle = '#070a12'; ctx.fillRect(x, y, 12 * scale, rows * scale);
+        for (let r = 0; r < mr; r++) for (let c = 0; c < mc; c++) {
+          const code = g[r][c];
+          const key = (code === 'R' ? 'roof_edge_' : 'roof_tile_') + ((r + c) % 2);
+          const img = Assets.get('tile:' + key);
+          if (img) ctx.drawImage(img, ox + c * ms, oy + r * ms, ms + 0.5, ms + 0.5);
+        }
+        const dot = (u, col) => {
+          const dx = ox + u.x * ms + ms / 2, dy = oy + u.y * ms + ms / 2;
+          ctx.fillStyle = col; ctx.fillRect(dx - 2.5, dy - 2.5, 6, 6);
+          ctx.fillStyle = '#fff'; ctx.fillRect(dx - 1, dy - 1, 2.5, 2.5);
         };
         for (const h of chapter.heroes) dot(h, '#4fc3ff');
         for (const e of chapter.enemies) dot(e, '#ff5d5d');
@@ -1171,77 +1268,80 @@
       const back = { x: 1082, y: 40, w: 158, h: 46 };
       Gfx.button(ctx, back, '返回标题', { color: '#9fb2d8', hover: Gfx.hit(back, this.mouse.x, this.mouse.y), size: 16 });
       this.sceneButtons.push({ rect: back, action: 'backTitle' });
+      this.drawEasyToggle(ctx, { x: 600, y: 40, w: 228, h: 46 });
       this.drawSkinToggle(ctx, { x: 844, y: 40, w: 228, h: 46 });
-      // 4 章时压缩卡片宽度（≤3 章保持原 372 宽）
+      // 6 章起采用 3×2 网格卡片（每张 381×264），4 章以内仍单行 372 宽
       const nCh = CHAPTERS.length;
-      const gapX = nCh > 3 ? 16 : 34;
-      const cw = nCh > 3 ? Math.floor((W - 64 - gapX * (nCh - 1)) / nCh) : 372;
-      const ch = 520, cy = 136;
-      const totalW = nCh * cw + Math.max(0, nCh - 1) * gapX;
-      const baseX = Math.round((W - totalW) / 2);
-      for (let i = 0; i < CHAPTERS.length; i++) {
+      const cols = nCh >= 5 ? 3 : nCh;
+      const rows = Math.ceil(nCh / cols);
+      const gapX = cols >= 3 ? 18 : 34;
+      const gapY = 14;
+      const cw = cols >= 3 ? Math.floor((W - 112 - gapX * (cols - 1)) / cols) : 372;
+      const ch = rows >= 2 ? 264 : 520;
+      const totalH = rows * ch + Math.max(0, rows - 1) * gapY;
+      const baseY = rows >= 2 ? Math.round(130 + (560 - totalH) / 2) : 136;
+      for (let i = 0; i < nCh; i++) {
         const c = CHAPTERS[i];
+        const r = Math.floor(i / cols), col = i % cols;
+        const rowCount = (r === rows - 1 && nCh % cols) ? (nCh % cols) : cols;
+        const rowW = rowCount * cw + Math.max(0, rowCount - 1) * gapX;
+        const rowX = Math.round((W - rowW) / 2);
+        const cx = rowX + col * (cw + gapX);
+        const cy = baseY + r * (ch + gapY);
         const unlocked = i < this.save.unlocked;
         const cleared = this.save.cleared.includes(c.id);
-        const cx = baseX + i * (cw + gapX);
         const hov = unlocked && this.mouse.x >= cx && this.mouse.x <= cx + cw && this.mouse.y >= cy && this.mouse.y <= cy + ch;
-        const oy = hov ? -5 : 0;
+        const oy = hov ? -4 : 0;
         Gfx.panel(ctx, cx, cy + oy, cw, ch, { border: unlocked ? (hov ? '#ffe08a' : C.goldDark) : '#3a4468', fill: unlocked ? '#161c34' : '#111524', cut: 10 });
-        // numeral & difficulty
-        const numW = Gfx.chip(ctx, c.numeral, cx + 22, cy + 20 + oy, { color: unlocked ? C.gold : C.dim, size: 14 });
-        if (unlocked && cleared) Gfx.chip(ctx, '★ 已通关', cx + 22 + numW + 6, cy + 20 + oy, { color: C.green, size: 12, h: 22 });
+        const numW = Gfx.chip(ctx, c.numeral, cx + 16, cy + 12 + oy, { color: unlocked ? C.gold : C.dim, size: 12 });
+        if (unlocked && cleared) Gfx.chip(ctx, '★ 已通关', cx + 16 + numW + 5, cy + 12 + oy, { color: C.green, size: 10, h: 19 });
         let stars = '';
-        for (let s = 0; s < 3; s++) stars += s < c.difficulty ? '★' : '☆';
-        Gfx.text(ctx, stars, cx + cw - 22, cy + 20 + oy, { size: 16, color: unlocked ? '#ffb347' : C.dim, align: 'right' });
-        Gfx.text(ctx, c.name, cx + 22, cy + 50 + oy, { size: 36, color: unlocked ? C.text : '#7a84a0', stroke: 'rgba(0,0,0,0.6)', strokeWidth: 3 });
-        Gfx.text(ctx, c.subtitle, cx + 22, cy + 96 + oy, { size: 14, color: unlocked ? C.goldLight : C.dim, shadow: false });
-        // minimap（4 章窄卡片时缩到 20px 格，保证 12×7 缩略图仍在卡片内居中）
-        const ms = nCh > 3 ? 20 : 26;
-        const mx = cx + Math.floor((cw - 12 * ms) / 2), my = cy + 128 + oy;
-        Gfx.rect(ctx, mx - 3, my - 3, 12 * ms + 6, 7 * ms + 6, '#060812');
-        Gfx.rect(ctx, mx - 1, my - 1, 12 * ms + 2, 7 * ms + 2, unlocked ? C.goldDark : '#3a4468');
-        this.drawMiniMap(ctx, c, mx, my, ms, 7);
-        // desc
-        Gfx.text(ctx, Gfx.wrap(ctx, c.desc, cw - 40, 14).slice(0, 3), cx + 20, cy + 326 + oy, { size: 14, color: unlocked ? '#dcd6c6' : '#7a84a0', shadow: false, lh: 20 });
-        // boss names
-        const bosses = c.enemies.filter(e => UNIT_DEFS[e.key] && UNIT_DEFS[e.key].isBoss).map(e => UNIT_DEFS[e.key].name).join(' / ');
-        Gfx.text(ctx, '首领：' + (bosses || '—'), cx + 22, cy + 398 + oy, { size: 12, color: unlocked ? '#ff9a8a' : C.dim, shadow: false });
-        // hero roster chips
-        let hx = cx + 22;
-        for (const h of c.heroes) {
-          const def = UNIT_DEFS[h.key];
-          hx += Gfx.chip(ctx, def.name, hx, cy + 422 + oy, { color: def.color, size: 12 }) + 5;
-        }
-        // status / CTA
-        const by = cy + ch - 58 + oy;
+        for (let st = 0; st < 3; st++) stars += st < c.difficulty ? '★' : '☆';
+        Gfx.text(ctx, stars, cx + cw - 16, cy + 13 + oy, { size: 14, color: unlocked ? '#ffb347' : C.dim, align: 'right' });
+        Gfx.text(ctx, c.name, cx + 16, cy + 38 + oy, { size: 26, color: unlocked ? C.text : '#7a84a0', stroke: 'rgba(0,0,0,0.6)', strokeWidth: 3 });
+        Gfx.text(ctx, c.subtitle, cx + 16, cy + 73 + oy, { size: 12, color: unlocked ? C.goldLight : C.dim, shadow: false });
         if (!unlocked) {
-          // opaque lock overlay
           ctx.fillStyle = 'rgba(8,10,22,0.975)';
           Gfx.octPath(ctx, cx + 7, cy + 7 + oy, cw - 14, ch - 14, 8); ctx.fill();
-          Gfx.chip(ctx, c.numeral, cx + 22, cy + 22 + oy, { color: C.dim, size: 14 });
-          Gfx.text(ctx, c.name, cx + 22, cy + 62 + oy, { size: 36, color: '#5f6a88', stroke: 'rgba(0,0,0,0.6)', strokeWidth: 3 });
-          const lx = cx + cw / 2, ly = cy + 206 + oy;
-          // pixel padlock
+          Gfx.chip(ctx, c.numeral, cx + 16, cy + 12 + oy, { color: C.dim, size: 12 });
+          Gfx.text(ctx, c.name, cx + 16, cy + 40 + oy, { size: 26, color: '#5f6a88', stroke: 'rgba(0,0,0,0.6)', strokeWidth: 3 });
+          const lx = cx + cw / 2, ly = cy + 112 + oy;
           ctx.save();
-          ctx.strokeStyle = '#7a86a6'; ctx.lineWidth = 10;
-          ctx.beginPath(); ctx.arc(lx, ly, 24, Math.PI, 0); ctx.stroke();
-          Gfx.rect(ctx, lx - 37, ly - 4, 74, 58, '#070a14');
-          Gfx.rect(ctx, lx - 33, ly, 66, 50, '#7a86a6');
-          Gfx.rect(ctx, lx - 33, ly, 66, 6, '#a9b4cc');
-          Gfx.rect(ctx, lx - 5, ly + 16, 10, 20, '#1a2136');
-          Gfx.rect(ctx, lx - 9, ly + 22, 18, 8, '#1a2136');
+          ctx.strokeStyle = '#7a86a6'; ctx.lineWidth = 7;
+          ctx.beginPath(); ctx.arc(lx, ly, 18, Math.PI, 0); ctx.stroke();
+          Gfx.rect(ctx, lx - 28, ly - 3, 56, 44, '#070a14');
+          Gfx.rect(ctx, lx - 25, ly, 50, 38, '#7a86a6');
+          Gfx.rect(ctx, lx - 25, ly, 50, 5, '#a9b4cc');
+          Gfx.rect(ctx, lx - 4, ly + 12, 8, 15, '#1a2136');
+          Gfx.rect(ctx, lx - 7, ly + 17, 14, 6, '#1a2136');
           ctx.restore();
-          Gfx.text(ctx, '未 解 锁', lx, ly + 78, { size: 24, color: '#c8c2b0', align: 'center' });
-          Gfx.text(ctx, '通关上一章后解锁', lx, ly + 114, { size: 14, color: C.muted, align: 'center' });
-        } else {
-          const cta = cleared ? '★ 已通关 · 再次挑战' : '▶ 点击出击';
-          const label = cleared ? '再次挑战' : '开始战斗';
-          const r = { x: cx + 22, y: by, w: cw - 44, h: 46 };
-          Gfx.button(ctx, r, label, { color: cleared ? C.gold : C.orange, hover: hov, size: 24, glow: hov });
-          this.sceneButtons.push({ rect: { x: cx, y: cy, w: cw, h: ch }, action: 'chapter', id: c.id });
+          Gfx.text(ctx, '未 解 锁', lx, ly + 64, { size: 20, color: '#c8c2b0', align: 'center' });
+          Gfx.text(ctx, '通关上一章后解锁', lx, ly + 92, { size: 12, color: C.muted, align: 'center', shadow: false });
+          continue;
         }
+        // 缩略图（12×7 格）+ 简介
+        const ms = 9, mmW = 12 * ms, mmH = 7 * ms;
+        Gfx.rect(ctx, cx + 13, cy + 96 + oy, mmW + 6, mmH + 6, '#060812');
+        Gfx.rect(ctx, cx + 14, cy + 97 + oy, mmW + 4, mmH + 4, C.goldDark);
+        this.drawMiniMap(ctx, c, cx + 16, cy + 99 + oy, ms, 7);
+        const descX = cx + 146;
+        const descW = cw - 162;
+        Gfx.text(ctx, Gfx.wrap(ctx, c.desc, descW, 12).slice(0, 4), descX, cy + 96 + oy, { size: 12, color: '#dcd6c6', shadow: false, lh: 17 });
+        const bosses = c.bossName || c.enemies.filter(e => UNIT_DEFS[e.key] && UNIT_DEFS[e.key].isBoss).map(e => UNIT_DEFS[e.key].name).join(' / ');
+        Gfx.text(ctx, '首领：' + (bosses || '—'), cx + 16, cy + 172 + oy, { size: 11, color: '#ff9a8a', shadow: false });
+        let hx = cx + 16;
+        for (const h of c.heroes) {
+          const def = UNIT_DEFS[h.key];
+          const chipW = Gfx.measure(ctx, def.name, 11) + 18;
+          if (hx + chipW > cx + cw - 12) break;
+          hx += Gfx.chip(ctx, def.name, hx, cy + 188 + oy, { color: def.color, size: 11 }) + 4;
+        }
+        const by = cy + ch - 46 + oy;
+        const r2 = { x: cx + 14, y: by, w: cw - 28, h: 36 };
+        Gfx.button(ctx, r2, cleared ? '再次挑战' : '开始战斗', { color: cleared ? C.gold : C.orange, hover: hov, size: 18, glow: hov });
+        this.sceneButtons.push({ rect: { x: cx, y: cy, w: cw, h: ch }, action: 'chapter', id: c.id });
       }
-      Gfx.text(ctx, '提示：蓝色方块为我方初始位置，红色方块为敌人位置。', 640, 684, { size: 12, color: C.muted, align: 'center' });
+      Gfx.text(ctx, '提示：蓝色方块为我方初始位置，红色方块为敌人位置。', 640, 702, { size: 11, color: C.muted, align: 'center' });
     },
 
     /* ================================================================ RENDER: STORY */
@@ -1360,7 +1460,7 @@
         Gfx.text(ctx, lines, colX, y, { size: 16, color: '#ece4d0', align: 'center', lh: 24 });
         y += lines.length * 24 + 6;
       }
-      Gfx.chip(ctx, '下一章 · 中忍考试正式考试 · 待续', colX - 150, y + 4, { color: C.gold, size: 15, h: 32, w: 300, padX: 0 });
+      Gfx.chip(ctx, '木叶崩溃篇 · 完 · 火之意志，生生不息', colX - 180, y + 4, { color: C.gold, size: 15, h: 32, w: 360, padX: 0 });
       y += 44;
       Gfx.text(ctx, '“说到做到，这就是我的忍道！”', colX, y, { size: 16, color: C.goldLight, align: 'center' });
       // heroes sprites
@@ -1385,7 +1485,7 @@
         ['角色素材', '《鸣佐素材库》《大蛇丸素材》（用户提供）'],
         ['补绘素材', '即梦 AI：春野樱立绘、敌将像素图、主视觉'],
         ['像素字体', 'Zpix 最像素（开源字体）'],
-        ['音乐 / 音效', '素材库自带语音与音效 + WebAudio 合成'],
+        ['音乐 / 音效', '背景音乐 + 浏览器 WebAudio 合成的技能与界面音效（无角色语音）'],
         ['特别感谢', '每一位热爱木叶的忍者'],
       ];
       let cy = py + 70;
@@ -1396,7 +1496,7 @@
         cy += 17 + lines.length * 20 + 16;
       }
       Gfx.rect(ctx, px + 26, py + ph - 52, pw - 52, 1, C.line);
-      Gfx.text(ctx, '波之国篇 · 第七班 · 感谢游玩', px + pw / 2, py + ph - 34, { size: 14, color: C.muted, align: 'center', shadow: false });
+      Gfx.text(ctx, '中忍考试篇 · 木叶崩溃篇 · 感谢游玩', px + pw / 2, py + ph - 34, { size: 14, color: C.muted, align: 'center', shadow: false });
       // buttons under left column
       const r1 = { x: 118, y: 640, w: 250, h: 58 };
       const r2 = { x: 392, y: 640, w: 250, h: 58 };

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中忍考试 · 笔试 — 棋盘课桌视图 Mock（零新增美术）</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #05060b; color: #f1ead9;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    user-select: none; -webkit-user-select: none;
+  }
+  img { -webkit-user-drag: none; user-select: none; }
+  #viewport { position: fixed; inset: 0; background: radial-gradient(ellipse at center, #121522 0%, #05060b 75%); }
+  #stage {
+    position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px;
+    transform-origin: center center; overflow: hidden; background: #0a0c15;
+    box-shadow: 0 30px 80px rgba(0,0,0,.8);
+  }
+  #bg {
+    position: absolute; inset: 0;
+    background: url("../../assets/img/scenes/scene_written_exam.png") center/cover no-repeat;
+    filter: brightness(.5) saturate(.9); transform: scale(1.02);
+  }
+  #vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse at center, rgba(6,8,16,0.08) 0%, rgba(6,8,16,0.66) 100%),
+      linear-gradient(rgba(6,8,16,.42), rgba(6,8,16,.12) 30%, rgba(6,8,16,.58));
+  }
+
+  /* top bar */
+  #topbar {
+    position: absolute; left: 18px; top: 12px; right: 18px; height: 54px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 18px; z-index: 5;
+    background: linear-gradient(90deg, rgba(8,11,22,.93), rgba(8,11,22,.72));
+    border: 1px solid rgba(240,195,106,.35); border-radius: 10px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.35);
+  }
+  .titleblock { display: flex; align-items: baseline; gap: 12px; }
+  .titleblock h1 {
+    margin: 0; font-size: 22px; letter-spacing: 3px; color: #f0c36a;
+    font-family: "STKaiti", "KaiTi", "Kaiti SC", "Microsoft YaHei", serif;
+    text-shadow: 0 0 18px rgba(240,195,106,.35);
+  }
+  .titleblock .sub { font-size: 12px; color: #aab3cf; letter-spacing: 1px; }
+  .mock-pill {
+    font-size: 11px; color: #1c1205; background: linear-gradient(#f0c36a,#c9922f);
+    padding: 2px 10px; border-radius: 10px; letter-spacing: 1px; font-weight: 700;
+  }
+  #clock {
+    font-family: Consolas, "Courier New", monospace; font-size: 20px; letter-spacing: 2px;
+    color: #fff0cf; background: rgba(0,0,0,.38); border: 1px solid rgba(240,195,106,.28);
+    border-radius: 6px; padding: 3px 16px;
+  }
+  .topright { display: flex; align-items: center; gap: 20px; }
+  .qcounter { font-size: 14px; color: #efe2c2; letter-spacing: 1px; }
+  .suspicion { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #d8d2c0; }
+  .pips { display: flex; gap: 5px; }
+  .pip {
+    width: 13px; height: 13px; border-radius: 50%;
+    border: 1px solid rgba(255,120,120,.55); background: rgba(255,90,90,.06);
+  }
+  .pip.on {
+    background: radial-gradient(circle at 35% 35%, #ffb0b0, #ff3d3d 60%, #a50f0f);
+    border-color: #ff8a8a; box-shadow: 0 0 10px rgba(255,70,70,.85);
+  }
+
+  .panel {
+    background: rgba(8,11,22,.84);
+    border: 1px solid rgba(240,195,106,.32); border-radius: 10px;
+    box-shadow: 0 10px 34px rgba(0,0,0,.42); backdrop-filter: blur(2px);
+  }
+  .card-label {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; letter-spacing: 2px; color: #d5a94e; font-weight: 600;
+  }
+  .card-label .hint { color: #7f89a8; font-size: 10px; letter-spacing: 0; font-weight: 400; }
+  .legend { display: flex; align-items: center; gap: 12px; font-size: 10.5px; color: #9aa5c4; letter-spacing: 0; }
+  .legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  .dot.know { background: #ffd87a; box-shadow: 0 0 6px rgba(255,210,110,.9); }
+  .dot.team { background: #7ab8ff; box-shadow: 0 0 6px rgba(120,180,255,.8); }
+  .dot.gaze { background: #ff5a5a; box-shadow: 0 0 6px rgba(255,90,90,.9); }
+
+  /* ---------- classroom board ---------- */
+  #classroomPanel {
+    position: absolute; left: 18px; top: 74px; width: 900px; height: 632px;
+    padding: 8px 12px 10px; z-index: 4;
+  }
+  #classroomPanel .panel-head {
+    height: 22px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: #e8d9b0; letter-spacing: 1px; margin-bottom: 6px;
+  }
+  #classroom {
+    position: relative; height: 586px; border-radius: 8px; overflow: hidden;
+    display: flex; flex-direction: column;
+    border: 1px solid rgba(240,195,106,.22);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,200,120,.14) 0%, rgba(10,10,16,0) 55%),
+      repeating-linear-gradient(90deg, rgba(20,14,10,.28) 0 2px, rgba(0,0,0,0) 2px 44px),
+      linear-gradient(180deg, #3a2a1c 0%, #2d2017 40%, #231912 100%);
+    box-shadow: inset 0 0 70px rgba(0,0,0,.7);
+  }
+
+  /* front of classroom: blackboard + Ibiki bust + eye badge */
+  #podium { position: relative; height: 74px; flex: 0 0 74px; z-index: 3; }
+  #blackboard {
+    position: absolute; left: 252px; right: 170px; top: 5px; height: 58px;
+    background: linear-gradient(#1d3d30, #163126);
+    border: 6px solid #5c3b21; border-radius: 4px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.55), inset 0 0 26px rgba(0,0,0,.45);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(238,240,226,.62); font-family: "STKaiti", "KaiTi", "Kaiti SC", serif;
+    font-size: 16px; letter-spacing: 7px; text-shadow: 0 0 4px rgba(255,255,255,.15);
+    overflow: hidden;
+  }
+  #blackboard::before {
+    content: ""; position: absolute; inset: 6px 14px; border-bottom: 1px dashed rgba(238,240,226,.14);
+  }
+  #blackboard small {
+    position: absolute; right: 12px; bottom: 4px; font-size: 10px; letter-spacing: 1px;
+    color: rgba(238,240,226,.34); font-family: "Microsoft YaHei", sans-serif;
+  }
+  #ibikiWrap {
+    position: absolute; left: 22px; top: 3px; display: flex; align-items: center; gap: 8px;
+  }
+  #ibikiAva {
+    position: relative; width: 68px; height: 68px; border-radius: 50%; overflow: hidden;
+    border: 2px solid #f0c36a; background: #1c1530;
+    box-shadow: 0 0 0 2px rgba(0,0,0,.5), 0 0 18px rgba(240,195,106,.35);
+    flex-shrink: 0;
+  }
+  #ibikiAva img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+  #ibikiAva::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16px;
+    background: linear-gradient(rgba(0,0,0,0), rgba(10,8,6,.85));
+  }
+  #ibikiText { line-height: 1.25; width: 142px; }
+  #ibikiText b { display: block; font-size: 13px; color: #ffe2a8; letter-spacing: 1px; }
+  #ibikiText span { display: block; font-size: 10px; color: #9aa5c4; letter-spacing: 1px; }
+  #ibikiText em {
+    display: block; margin-top: 2px; font-style: normal; font-size: 9px;
+    color: #d9b76c; letter-spacing: 0;
+  }
+  #eyeBadge {
+    position: absolute; right: 14px; top: 22px;
+    padding: 5px 12px; border-radius: 14px; font-size: 11.5px; color: #ffd0d0;
+    background: rgba(50,12,16,.85); border: 1px solid rgba(255,90,90,.6);
+    box-shadow: 0 0 14px rgba(255,70,70,.25); white-space: nowrap;
+    animation: eyePulse 1.6s ease-in-out infinite;
+  }
+  @keyframes eyePulse { 0%,100% { box-shadow: 0 0 10px rgba(255,70,70,.2); } 50% { box-shadow: 0 0 18px rgba(255,90,90,.5); } }
+
+  /* rows */
+  #rows { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+  .board-row {
+    position: relative; flex: 1; display: flex; gap: 6px; padding-left: 24px;
+  }
+  .row-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 20px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    writing-mode: vertical-rl; font-size: 11px; letter-spacing: 3px; color: #8c98ba;
+    border-radius: 5px; transition: color .2s, background .2s;
+  }
+  .row-label:hover { color: #ffe2a8; background: rgba(240,195,106,.12); }
+  .board-row.gaze::before {
+    content: ""; position: absolute; left: -4px; right: -4px; top: -2px; bottom: -2px;
+    border-radius: 10px; pointer-events: none; z-index: 0;
+    background: linear-gradient(90deg, rgba(255,70,70,.20), rgba(255,70,70,.07));
+    border: 1px solid rgba(255,95,95,.72);
+    box-shadow: 0 0 20px rgba(255,70,70,.28), inset 0 0 22px rgba(255,70,70,.10);
+    animation: gazePulse 1.5s ease-in-out infinite;
+  }
+  .board-row.gaze .row-label { color: #ff8a8a; text-shadow: 0 0 8px #ff5a5a; }
+  @keyframes gazePulse { 0%,100% { opacity: .7; } 50% { opacity: 1; } }
+
+  .bseat {
+    flex: 1; position: relative; z-index: 1; cursor: pointer;
+    border-radius: 8px; border: 1px solid rgba(130,140,180,.16);
+    background: rgba(8,10,18,.14);
+    transition: box-shadow .2s, border-color .2s, background .2s;
+  }
+  .bseat:hover { border-color: rgba(240,195,106,.45); background: rgba(240,195,106,.05); }
+  .bseat.team { border-color: rgba(240,195,106,.35); background: rgba(28,24,20,.22); }
+
+  /* character sprite (existing idle strip frame 0) standing behind the desk */
+  .unit {
+    position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+    overflow: hidden; z-index: 1; pointer-events: none;
+  }
+  .unit img {
+    display: block; height: 100%; width: auto; max-width: none;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+  }
+  .bseat.team .unit img { filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+
+  /* wooden desk + paper + name tag */
+  .desk {
+    position: absolute; left: 5px; right: 5px; bottom: 0; height: 46px; z-index: 2;
+    border-radius: 4px 4px 7px 7px; border-top: 3px solid #9b6a3d;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,220,170,.045) 0 7px, rgba(0,0,0,0) 7px 16px),
+      linear-gradient(180deg, #7d502d 0%, #5c391f 30%, #3f2513 100%);
+    box-shadow: 0 7px 10px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,220,170,.18), inset 0 -6px 10px rgba(0,0,0,.35);
+  }
+  .desk::before, .desk::after {
+    content: ""; position: absolute; bottom: -7px; width: 5px; height: 10px;
+    background: #2b1a0e; border-radius: 0 0 2px 2px;
+  }
+  .desk::before { left: 9px; } .desk::after { right: 9px; }
+  .paper {
+    position: absolute; left: 14px; top: -7px; width: 46px; height: 16px;
+    background:
+      repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 3px, rgba(90,80,60,.35) 3px 4px),
+      #f2ebd8;
+    border-radius: 1px; transform: rotate(-4deg);
+    box-shadow: 0 2px 4px rgba(0,0,0,.4);
+  }
+  .pencil {
+    position: absolute; right: 14px; top: -3px; width: 24px; height: 3px;
+    background: linear-gradient(90deg, #e7c15c 0 3px, #d9a94c 3px 80%, #3a2a1a 80%);
+    transform: rotate(9deg); border-radius: 1px; box-shadow: 0 1px 2px rgba(0,0,0,.4);
+  }
+  .nametag {
+    position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); z-index: 4;
+    padding: 1px 8px; border-radius: 7px; font-size: 10.5px; line-height: 15px;
+    color: #f0e8d3; background: rgba(12,8,5,.66); border: 1px solid rgba(240,195,106,.22);
+    white-space: nowrap; letter-spacing: .3px;
+  }
+  .bseat.sakura .nametag { border-color: rgba(255,158,203,.8); color: #ffd3e8; }
+  .bseat.sasuke .nametag { border-color: rgba(122,184,255,.8); color: #cfe4ff; }
+  .bseat.naruto .nametag { border-color: rgba(255,180,90,.85); color: #ffe0b8; }
+  .team-tag {
+    position: absolute; left: 6px; top: 5px; z-index: 4;
+    font-size: 8.5px; line-height: 14px; padding: 0 5px; border-radius: 6px;
+    background: linear-gradient(#f6d48c, #d9a53d); color: #241604; font-weight: 700;
+  }
+
+  /* knower / watched */
+  .bseat.knower {
+    border-color: rgba(255,216,122,.75); background: rgba(80,58,18,.22);
+    box-shadow: 0 0 24px rgba(255,205,100,.32), inset 0 0 22px rgba(255,205,100,.10);
+  }
+  .bseat.knower .unit img { filter: drop-shadow(0 0 5px rgba(255,222,140,.95)) drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+  .bseat.knower::after {
+    content: "会"; position: absolute; right: 7px; top: 5px; z-index: 5;
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(#ffe49a, #d99a2b); color: #231400;
+    font-size: 12px; font-weight: 800; box-shadow: 0 0 10px rgba(255,210,110,.9);
+  }
+  .bseat.knower.watched {
+    border-color: rgba(255,100,100,.85); background: rgba(86,22,24,.24);
+    box-shadow: 0 0 24px rgba(255,70,70,.42), inset 0 0 22px rgba(255,70,70,.12);
+  }
+  .bseat.knower.watched .unit img { filter: drop-shadow(0 0 6px rgba(255,90,90,.95)) drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+  .bseat.knower.watched::after {
+    content: "盯"; background: linear-gradient(#ffb3b3, #d63b3b); color: #fff;
+    box-shadow: 0 0 12px rgba(255,70,70,.95);
+  }
+
+  /* ---------- right info panel ---------- */
+  #infoPanel {
+    position: absolute; left: 932px; top: 74px; width: 330px; height: 632px; z-index: 4;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  #noteCard { padding: 14px 16px; }
+  #noteCard ul { margin: 10px 0 0; padding-left: 16px; }
+  #noteCard li {
+    font-size: 12.5px; line-height: 1.75; color: #d5d0c1; margin-bottom: 6px;
+  }
+  #noteCard li b { color: #ffe2a8; font-weight: 600; }
+  #noteCard .tip {
+    margin-top: 10px; padding: 8px 10px; border-radius: 8px;
+    background: rgba(240,195,106,.08); border: 1px dashed rgba(240,195,106,.35);
+    font-size: 11.5px; line-height: 1.65; color: #cfc4a8;
+  }
+  #stateCard { padding: 14px 16px; flex: 1; }
+  #stateCard .st-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 7px 0; border-bottom: 1px dashed rgba(255,255,255,.10); font-size: 12.5px;
+  }
+  #stateCard .st-row:last-of-type { border-bottom: 0; }
+  #stateCard .k { color: #9aa5c4; }
+  #stateCard .v { color: #ffe2a8; }
+  #stateCard .v.danger { color: #ff9b9b; font-weight: 700; }
+  .mini-demo {
+    margin-top: 10px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .mini-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(140,155,205,.4);
+    background: rgba(38,46,78,.7); color: #e9edf9; font-size: 12.5px; cursor: pointer;
+    font-family: inherit; transition: all .15s ease;
+  }
+  .mini-btn:hover { border-color: #f0c36a; background: rgba(66,80,134,.85); }
+  .mini-btn.gold {
+    background: linear-gradient(#f0c36a, #c9922f); border-color: #ffe3a0; color: #1c1205; font-weight: 700;
+  }
+  .mock-note { margin-top: auto; font-size: 10.5px; color: #6f7b9c; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div id="bg"></div>
+    <div id="vignette"></div>
+
+    <header id="topbar">
+      <div class="titleblock">
+        <h1>中忍考试 · 第一场</h1>
+        <span class="sub">笔试 —— 棋盘课桌视图</span>
+        <span class="mock-pill">美术 Mock · 零新增素材</span>
+      </div>
+      <div id="clock">45:00</div>
+      <div class="topright">
+        <div class="qcounter">第 2 / 10 题</div>
+        <div class="suspicion">违纪 <span class="pips"><span class="pip"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip"></span></span></div>
+      </div>
+    </header>
+
+    <section id="classroomPanel" class="panel">
+      <div class="panel-head">
+        <span>考场棋盘 · 12×9 课桌视图</span>
+        <div class="legend">
+          <span><i class="dot know"></i>会做本题</span>
+          <span><i class="dot team"></i>第七班</span>
+          <span><i class="dot gaze"></i>监考视线</span>
+        </div>
+      </div>
+      <div id="classroom">
+        <div id="podium">
+          <div id="blackboard">中 忍 考 试 · 第 一 场 笔 试<small>第十题：？</small></div>
+          <div id="ibikiWrap">
+            <div id="ibikiAva"><img src="../../assets/img/portraits/ibiki.png" alt="森乃伊比喜"></div>
+            <div id="ibikiText"><b>森乃伊比喜</b><span>第一场主考官</span><em>立绘圆框 · 无待机动画</em></div>
+          </div>
+          <div id="eyeBadge">👁 正在扫视：第 2 排</div>
+        </div>
+        <div id="rows"></div>
+      </div>
+    </section>
+
+    <aside id="infoPanel">
+      <div id="noteCard" class="panel">
+        <div class="card-label"><span>零新增美术 · 实现方式</span><span class="hint">Mock 演示</span></div>
+        <ul>
+          <li><b>考生</b>：现成待机条第 1 帧（`*_idle.png`），课桌遮住腿部 → 不需要坐姿素材。</li>
+          <li><b>伊比喜</b>：现成 `portraits/ibiki.png` 半身像 + 圆框 → 不需要待机动作；抓作弊时闪红/台词即可。</li>
+          <li><b>课桌 / 试卷 / 铅笔 / 地板 / 黑板 / 视线 / 标签</b>：全部 CSS / Canvas 程序绘制，新增 PNG = 0。</li>
+        </ul>
+        <div class="tip">可交互：点击任意座位切换「会做本题」的人；点击左侧竖排「第 N 排」切换监考视线。</div>
+      </div>
+
+      <div id="stateCard" class="panel">
+        <div class="card-label"><span>当前示例状态</span><span class="hint">仅视觉 Mock</span></div>
+        <div class="st-row"><span class="k">监考视线</span><span class="v danger" id="stGaze">第 2 排</span></div>
+        <div class="st-row"><span class="k">会做本题</span><span class="v" id="stKnower">—</span></div>
+        <div class="st-row"><span class="k">风险</span><span class="v danger" id="stRisk">—</span></div>
+        <div class="mini-demo">
+          <button class="mini-btn" id="btnDanger">演示：目标在被盯的排（会违纪）</button>
+          <button class="mini-btn gold" id="btnSafe">演示：目标不在被盯的排（可安全拷贝）</button>
+        </div>
+        <div class="mock-note">这是棋盘课桌版的视觉 Mock，用来确认“不画新素材能不能成立”。玩法逻辑与上一版 Demo 完全一致，确认后可直接接入 `battle.js` / `main.js`。</div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const IDLE = {
+    naruto: { w: 42, h: 46 }, sasuke: { w: 34, h: 44 }, sakura: { w: 32, h: 47 },
+    hinata: { w: 36, h: 48 }, shino: { w: 30, h: 59 }, kiba: { w: 44, h: 54 },
+    shikamaru: { w: 34, h: 59 }, ino: { w: 28, h: 54 }, choji: { w: 38, h: 59 },
+    lee: { w: 32, h: 50 }, neji: { w: 42, h: 54 }, dosu: { w: 45, h: 51 },
+    zaku: { w: 46, h: 55 }, kin: { w: 39, h: 57 }, gaara: { w: 34, h: 58 },
+    temari: { w: 70, h: 62 }, kankuro: { w: 62, h: 62 }, haku: { w: 26, h: 60 },
+    mist_ninja: { w: 52, h: 68 }, sound_ninja: { w: 42, h: 56 },
+  };
+  const NAMES = {
+    hinata: '日向雏田', shino: '油女志乃', kiba: '犬冢牙', shikamaru: '奈良鹿丸', ino: '山中井野',
+    sakura: '春野樱', choji: '秋道丁次', sasuke: '宇智波佐助', lee: '李洛克', haku: '白',
+    neji: '日向宁次', dosu: '托斯·砧', naruto: '漩涡鸣人', zaku: '萨克·镫', kin: '金·槌',
+    sound_ninja: '音忍考生', gaara: '我爱罗', temari: '手鞠', kankuro: '勘九郎', mist_ninja: '雾隐考生',
+  };
+  const ROWS = [
+    ['hinata', 'shino', 'kiba', 'shikamaru', 'ino'],
+    ['sakura', 'choji', 'sasuke', 'lee', 'haku'],
+    ['neji', 'dosu', 'naruto', 'zaku', 'kin'],
+    ['sound_ninja', 'gaara', 'temari', 'kankuro', 'mist_ninja'],
+  ];
+  const TEAM_KEYS = ['sakura', 'sasuke', 'naruto'];
+  const seats = [];
+  ROWS.forEach((row, r) => row.forEach((key, c) => {
+    seats.push({ key, name: NAMES[key], row: r, col: c, team: TEAM_KEYS.indexOf(key) >= 0 });
+  }));
+  const candidates = seats.filter(s => !s.team);
+
+  // 初始：视线第 2 排（索引1），会做者故意放在第 2 排的李洛克 → 展示「被盯/盯」
+  const state = { gazeRow: 1, knower: seats.find(s => s.key === 'lee') };
+
+  const rowsEl = document.getElementById('rows');
+  const stGaze = document.getElementById('stGaze');
+  const stKnower = document.getElementById('stKnower');
+  const stRisk = document.getElementById('stRisk');
+  const eyeBadge = document.getElementById('eyeBadge');
+
+  function unitStyle(key, scale) {
+    const m = IDLE[key];
+    const w = Math.round(m.w * scale), h = Math.round(m.h * scale);
+    return 'width:' + w + 'px;height:' + h + 'px;';
+  }
+
+  function build() {
+    rowsEl.innerHTML = '';
+    ROWS.forEach((row, r) => {
+      const rowEl = document.createElement('div');
+      rowEl.className = 'board-row';
+      rowEl.dataset.row = String(r);
+      let html = '<div class="row-label" data-row="' + r + '" title="点击切换监考视线">第 ' + (r + 1) + ' 排</div>';
+      row.forEach((key, c) => {
+        const team = TEAM_KEYS.indexOf(key) >= 0;
+        const m = IDLE[key];
+        const scale = m.h > 60 ? 1.4 : 1.6;
+        const flip = c >= 3; // 右侧两列朝左，面向中间
+        html +=
+          '<div class="bseat' + (team ? ' team ' + key : '') + '" data-key="' + key + '" data-row="' + r + '" data-col="' + c + '">' +
+            (team ? '<span class="team-tag">七班</span>' : '') +
+            '<div class="unit" style="' + unitStyle(key, scale) + '">' +
+              '<img src="../../assets/img/units/' + key + '_idle.png" alt=""' + (flip ? ' style="transform:scaleX(-1)"' : '') + '>' +
+            '</div>' +
+            '<div class="desk">' +
+              '<div class="paper"></div><div class="pencil"></div>' +
+              '<div class="nametag">' + NAMES[key] + '</div>' +
+            '</div>' +
+          '</div>';
+      });
+      rowEl.innerHTML = html;
+      rowsEl.appendChild(rowEl);
+    });
+  }
+
+  function render() {
+    const k = state.knower;
+    const g = state.gazeRow;
+    const watched = k.row === g;
+    document.querySelectorAll('.board-row').forEach(el => {
+      el.classList.toggle('gaze', Number(el.dataset.row) === g);
+    });
+    document.querySelectorAll('.bseat').forEach(el => {
+      const isK = el.dataset.key === k.key;
+      el.classList.toggle('knower', isK);
+      el.classList.toggle('watched', isK && watched);
+    });
+    eyeBadge.textContent = '👁 正在扫视：第 ' + (g + 1) + ' 排';
+    stGaze.textContent = '第 ' + (g + 1) + ' 排';
+    stKnower.textContent = k.name + '（第 ' + (k.row + 1) + ' 排 ' + (k.col + 1) + ' 座）';
+    if (watched) {
+      stRisk.textContent = '正被盯着 · 拷贝会违纪';
+      stRisk.classList.add('danger');
+    } else {
+      stRisk.textContent = '不在视线内 · 可安全拷贝';
+      stRisk.classList.remove('danger');
+    }
+  }
+
+  rowsEl.addEventListener('click', (e) => {
+    const label = e.target.closest('.row-label');
+    if (label) {
+      state.gazeRow = Number(label.dataset.row);
+      render();
+      return;
+    }
+    const seatEl = e.target.closest('.bseat');
+    if (seatEl) {
+      const found = seats.find(s => s.key === seatEl.dataset.key);
+      if (found && !found.team) {
+        state.knower = found;
+        render();
+      }
+    }
+  });
+
+  document.getElementById('btnDanger').addEventListener('click', () => {
+    state.gazeRow = 1;
+    state.knower = seats.find(s => s.key === 'lee');
+    render();
+  });
+  document.getElementById('btnSafe').addEventListener('click', () => {
+    state.gazeRow = 1;
+    state.knower = seats.find(s => s.key === 'kankuro');
+    render();
+  });
+
+  function fitStage() {
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    const stage = document.getElementById('stage');
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fitStage);
+  fitStage();
+
+  build();
+  render();
+})();
+</script>
+</body>
+</html>

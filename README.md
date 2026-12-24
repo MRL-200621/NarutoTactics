@@ -1430,3 +1430,154 @@ python tools/gen_assetmeta.py
 - 验证：
   - `node --check` 全绿；`node tools/test_core.js` 全过（含上述新断言；四章 60 场模拟通过）。
   - 无头 Edge 打开 `dist/火影忍者-忍界战棋.html`（`file://`）：约 1.2 秒完成启动，`Assets.total=451`、`loaded=451`、`failed=0`，`fontsReady=true`，全部图片 `src` 为 `data:image/png`；`AudioMan.unlock(); playBgm('bgm_menu')` 后 BGM 从 `data:audio/wav` 正常播放（`paused=false`，进度正常推进）；第四章鸣人技能栏只有 3 个技能（忍体术·连打 / 多重影分身之术 / 鸣人连弹，无奥义按钮），练习模式鸣人仍有 4 个技能含螺旋丸；无 JS 报错。截图 `screenshots/574_pack_title.png`（单文件版标题页）、`575_pack_ch4_naruto_no_rasengan.png`（第四章战斗）、`576_pack_ch4_naruto_skillbar.png`（鸣人行动栏 3 技能，无螺旋丸）。
+
+---
+
+## 附：2026-12-23 移除技能角色语音（水遁 / 影子秘术）
+
+- 问题：再不斩、卡卡西、鬼鲛的水遁忍术以及鹿丸的影子模仿术/影子扩张术仍播放 `assets/sfx/sfx_water.wav`（素材库自带的角色语音「水遁」），与「目前游戏中所有技能不需要角色语音」的要求不符。
+- 处理：
+  - `js/audio.js` 新增 WebAudio 合成音效 `synth_water`（带通滤波噪声水流呼啸 + 低频水花溅落，无任何角色语音）。
+  - `js/data.js`：`k_dragon`（卡卡西·水遁·水龙弹）、`zabuza_dragon`（再不斩·水遁·水龙弹）、`zabuza_prison`（水牢术）、`zabuza_clone`（水分身）、`kisame_water`（鬼鲛·水遁·爆水冲波）的 `sound` 由 `sfx_water` 改为 `synth_water`。
+  - `js/battle.js`：章节 1 浓雾/水牢演出等水遁相关 `AudioMan.play('sfx_water', …)` 全部改为 `synth_water`；`performShikamaruShadow` / `performShikamaruExpand` 中段的 `sfx_water` 改为 `synth_genjutsu`（影子秘术音效，不再出现水遁语音）；其余水牢破裂/水分身消散等调用也统一改用 `synth_water`。`js/battle.js`、`js/data.js`、`js/main.js` 中已无任何 `sfx_water` 引用。
+  - 删除角色语音素材：`assets/sfx/sfx_water.wav`（「水遁」语音）以及未被引用的语音素材 `sfx_edo.wav`、`sfx_evil_laugh.wav`、`sfx_shed.wav`；保留 `bgm_battle/boss/menu.wav` 与非语音的 `sfx_slam.wav`。
+  - `js/main.js` 制作名单「音乐 / 音效」文案改为「背景音乐 + 浏览器 WebAudio 合成的技能与界面音效（无角色语音）」。
+  - 重新打包单文件版：`dist/火影忍者-忍界战棋.html`、`deploy/index.html`（已内嵌最新脚本与音频，均不再包含语音素材）。
+- 验证：`node --check` 全绿；`node tools/test_core.js` 全过（新增 `runNoVoiceAudioTests`：无 `sfx_water/sfx_edo/sfx_evil_laugh/sfx_shed` 引用、四个语音 wav 已删除、BGM 与 sfx_slam 保留、`synth_water` 存在、5 个水遁技能改用 `synth_water`、影子模仿/扩张改用 `synth_genjutsu`、battle.js 无 `AudioMan.play('sfx_water'`、制作名单文案；四章 60 场模拟通过）；无头 Edge `_tmp/audio_voice_removed_test.js`：451/451 资源 0 失败，`SKILLS` 中无水遁语音技能（`anySfxWater=[]`），`synth_water`/`synth_genjutsu` 合成播放无异常，实际释放卡卡西水龙弹与鹿丸影子模仿术均正常完成且无任何 `assets/sfx/*.wav` 语音请求、无 JS 报错；`dist`/`deploy` 单文件版已重建且不含语音素材引用。
+
+---
+
+## 附：2026-12-24 中忍考试 · 第一场「笔试」（接入第二章开头）
+
+- **接入流程**：`main.js` 的 `Game.startChapter` 拦截第二章（`chapter.id === 2 && !opts.skipExam && root.Exam`）：先打开笔试 overlay（`scene='exam'`），合格点「继续：第二场『死亡森林』」→ `onPass` 进入第二章开场剧情 `ch2_pre` → 死亡森林战斗；点「返回标题」→ `onExit` 回标题；`opts.skipExam=true` 可跳过（自动化/调试用）。第一章通关后自动进入第二章时同样触发；`goTitle` 会关闭 overlay。
+- **棋盘课桌视觉（零新增人物素材）**：
+  - 左侧 12×9 课桌棋盘：20 名考生 = 第七班（小樱/佐助/鸣人）+ 同学；**「白」替换为药师兜**（用户提供 `忍界战旗素材/药师兜/zhan.png`，仅裁透明边 → `assets/img/units/kabuto_zhan.png` 26×67，已注册 `assets.js` UNITS，资源 451→452）。
+  - 考生直接使用现成 `assets/img/units/<key>_idle.png` 第 1 帧站在 CSS 木质课桌后（桌沿遮住下半身，无坐姿素材）；伊比喜用 `portraits/ibiki.png` 圆框立在讲台（无待机动画）；黑板/课桌/试卷/铅笔/地板/视线/「会」「盯」/事件横幅全部 CSS 绘制。
+- **玩法规则**：
+  - 每题随机「会做本题」同学（金框「会」）+ 伊比喜扫视一排（红条）；在视线排上抄答案记 1 次违纪，满 5 次立刻不合格。
+  - 佐助「写轮眼·拷贝」（得到答案并自动填入正确项；目标在被盯排时仍被抓 +1 违纪）；小樱「优等生」（直接答对，**整场 3 次上限** + 冷却隔题，按钮显示剩余次数/次数用尽）与「举手提问」（视线→第 2 排）；鸣人「影分身·骚动」（视线→第 3 排）。
+  - **手动作答**：A-D 选项改为可点击按钮（数字键 1-4 亦可），按所选判对/错，未选=留白；偷到答案后自动选中正确项，也可改选。
+  - **每题 10 秒倒计时**：顶栏新增「本题倒计时」圆环时钟（`qTimerChip`），最后 3 秒红色紧迫演出（`#stage.urgent`：屏幕红晕脉动 `#pressure`、题卡红边、数字跳动、背景压暗），每秒「滴答」WebAudio 合成（`audio.js` 新增 `synth_tick` / `synth_tick_urgent` / `synth_timeup` / `synth_event`），超时自动交卷并闪红震屏。
+  - **考场随机事件（方案 C，6 种）**：第 2 题起约 45% 概率（前 4 题未出现则第 5 题必出一次）触发：雏田·白眼 / 药师兜·递答案（本题直接得到答案）、赤丸·传纸条（视线→第 1 排）、鹿丸·麻烦死了（→第 2 排）、丁次·薯片咔嚓（→第 3 排）、志乃·虫群遮视线（视线失效）；底部蓝色「考场插曲」横幅 + 对应考生座位蓝框高亮 + 提示音。
+  - 十题后第十题心理战（88→7 弃权，三次「放弃/绝不放弃」）→ 结算面板 4 项统计（答对/答错/违纪/评价或留白）；合格可继续或再考一次，不合格可重试本场或返回标题。
+- **文件**：`js/exam.js`（由 `work/exam_demo/build_exam_js.py` 从 `work/exam_demo/board_play.html` 生成的自包含 DOM overlay，CSS 注入，图片经 `Assets.resolveUrl` 解析兼容单文件 data URI）；`js/main.js` 接入 `startChapter` / `scene='exam'` 分支 / 输入守卫 / `goTitle` 关闭；`js/audio.js` 4 个 synth 音效；`js/assets.js` 注册 `kabuto_zhan`；`index.html` 引入 `js/exam.js`。独立 Demo：`work/exam_demo/board_play.html`（v2）、`board_mock.html`、`index.html`、`shots/17~21`。
+- **验证**：`node --check` 全绿；`node tools/test_core.js` 全过（新增 `runExamIntegrationTests`；四章 60 场模拟）；无头 Edge 实测：452/452 资源 0 失败；第二章开始 → 笔试棋盘 20 座/药师兜/倒计时/事件/手动选答/优等生 3 次 → 合格 → 第二章 `ch2_pre` 剧情 → 跳过剧情进入死亡森林战斗（`Game._lastError=null`）；放弃/违纪→失败面板；返回标题；`goTitle` 关闭 overlay；单文件 `dist/火影忍者-忍界战棋.html`（58.66MB，455 资源）内 data URI 正常加载；已复制 `deploy/index.html`（**线上尚未重新发布**）。截图 `screenshots/577~584`（`577_written_exam_ch2_start.png`、`578_written_exam_urgent_timer.png`、`579_written_exam_random_event.png`、`580_written_exam_kabuto_study.png`、`581_written_exam_pass.png`、`582_ch2_story_after_exam.png`、`583_ch2_battle_after_exam.png`、`584_written_exam_fail.png`）。
+
+---
+
+## 附：2026-12-24 第五章「木叶崩溃 · 屋顶决战」（大蛇丸 VS 三代火影）
+
+- **新增章节**：`CHAPTERS` 第 5 章 `id:5 木叶崩溃 / 火之意志 · 屋顶决战`（通关第四章后解锁；旧存档迁移：`loadSave` 中已通关第四章 `cleared` 含 4 的存档自动解锁第五章）。`startChapter` 先播章前对白 `ch5_pre`（背景 `scene_rooftop_duel`）→ 进入屋顶战斗 → 胜利后 `ch5_after` → 结局。
+- **屋顶战斗地图（12×9，`theme:'rooftop'`）**：
+  - 地图：外圈 `R` 为紫色结界砖（不可通行），内侧 10×7 为灰蓝屋瓦 `S`；出生点：三代目火影 (4,5) VS 大蛇丸 (7,5)。新增瓦片 `assets/img/tiles/roof_tile_0/1.png`、`roof_edge_0/1.png`（64×64，PIL 程序绘制）；章节卡片缩略图与章节选择页 5 卡布局（`main.js drawSelect` 5 章时 `ms=18`，`drawMiniMap` 屋顶主题完整缩放 12×9 进 12×7 缩略图框）。
+  - 战斗渲染：`battle.js drawTiles` 屋顶主题分支 + `drawWeather` 紫色结界氛围（顶部紫光渐变、结界边缘脉动光带、四角封印光轮、上浮紫/金余烬、屋顶中央淡封印阵纹，随回合时间动画）。
+  - 素材：`assets/img/scenes/scene_rooftop_duel.png`（1280×720 屋顶决战剧情场景：黄昏木叶村、紫色结界巨蛋、火影大楼屋顶、三代火影与大蛇丸像素对峙，由 `work/build_rooftop_ch5_assets.py` 用 PIL 绘制 + 复用现成像素素材合成）；`assets/img/maps/map_rooftop_duel.png`（1280×720 屋顶俯视战斗地图/概念图：紫色结界边框 + 屋瓦棋格 + 木叶纹章 + 双方出生点）；`assets/img/units/hokage_idle.png`（60×60 静态像素战斗立绘，由剧情NPC `猿飞日斩.png` 仅裁透明边 + 缩小 + 描边生成，不调用即梦积分）。
+- **可操作角色：猿飞日斩（三代目火影，`UNIT_DEFS.hokage`）**：hp200 / atk31 / def14 / move4 / crit12 / chakra44·96 / regen12，`scale 2.0`，`sprite` 全动作使用 `hokage_idle`，`portrait:'hokage'`。5 个技能（`SKILLS`）：
+  - `hokage_basic` 体术·金刚如意棒（射程 1-2，115%，0 耗）
+  - `hokage_fireball` 火遁·豪火球之术（射程 2-3 范围 1，130% + 灼烧 2 回合，复现 `fx_fireball`）
+  - `hokage_wall` 土遁·土流壁（射程 1-2 筑墙，生命 60 / 防御 12，复用 `fx_earth_wall` / `fx_wall_break`）
+  - `hokage_enma` 通灵·猿魔（射程 1-2，170%，击退 1 格，暴击 +10%）
+  - `hokage_ult` 奥义·尸鬼封尽（射程 1-3，280%，无视 50% 防御，奥义位，`special:'shikiFujin'`，复现 `fx_genjutsu`）
+- **剧情脚本 `ch5_rooftop`（battle.js）**：
+  - `initStory`：`script {stage:'fight', flags:{mid,fuujin}}`；`nextCh5Event`：大蛇丸血量 ≤50% 触发 `ch5Mid` 师徒对话（`DIALOGUES.ch5_mid`）；大蛇丸被压至 1 血触发 `ch5Finale`。
+  - 保护/收尾：`ch5GuardDamage` 在 battle 阶段的伤害结算后把大蛇丸压到至少 1 血（不会提前死亡），`checkAndFinish` 在 `ch5_rooftop` 下只判负（三代倒下正常失败→可重新挑战），胜利交由剧情收尾。
+  - `storyCh5Finale`：紫色 `fx_genjutsu` 双重封印阵 + 震屏 + 逐句对白 `DIALOGUES.ch5_fuujin`（尸鬼封尽封印大蛇丸双手 / 三代耗尽查克拉留下遗言）→ `ch3Down(大蛇丸,'封印!')`、三代保留 1 血 → `state.over='win'`；结算点「继续」后进入章后对白 `ch5_after`（卡卡西/鸣人/樱/三代之死与火之意志）→ 结局。
+  - 对白新增：`ch5_pre`（7 句）、`ch5_mid`（3 句）、`ch5_fuujin`（12 句）、`ch5_after`（9 句）；`ch4_after` 末句改为「下一章『木叶崩溃』」；`ENDING_TEXT` 更新为木叶崩溃篇终/火之意志；结局画面右上文案「木叶崩溃篇 · 完 · 火之意志，生生不息」与制作名单尾注同步。
+- **测试与验证**：`node --check` 全绿；`node tools/test_core.js` 全过（新增 `runCh5Tests`：章节/地图/三代单位/5 技能 Core 解析/对白/素材/结局断言；适配 5 章数量）；五章 60 场 AI 模拟运行（第五章约 59/60 胜）。无头 Edge 实测：旧存档（unlocked=4 / cleared=[1,2,3,4]）读取后自动解锁 5；章前剧情（`scene_rooftop_duel`）→ 屋顶战斗 12×9 屋顶/S 地图、三代与 大蛇丸 单位 → UI 点选三代→火遁豪火球命中（-29）→ 大蛇丸 1 血自动触发 `ch5Mid`/`ch5Finale` 对白 → 封尽演出/`stage done`/`state.over win`/`victory` → 点击继续 → `ch5_after` → `ending`，`Game._lastError=null`；单文件重建 `dist/火影忍者-忍界战棋.html`（59.03MB，461 清单资源，458/458 加载 0 失败）内屋顶瓦片/场景/三代立绘 data URI 正常加载；已复制 `deploy/index.html`（**线上尚未重新发布**）。截图 `screenshots/585~592`（585 五章章节选择、586 章前剧情、587 屋顶战斗开局、588 火遁命中、589 尸鬼封尽对白、590 胜利结算、591 章后剧情、592 结局）。
+
+---
+
+## 附：2026-12-24 中忍考试「笔试」v3（鸣人偷看 / 佐助限制 / 引入剧情 / 新手引导）
+
+- **笔试引入剧情（参考原著）**：新增 `DIALOGUES.exam_pre`（8 句，背景 `scene_written_exam`）：中忍考试第一场笔试试场、主考官森乃伊比喜宣布「被我们发现作弊五次立刻取消资格」「真正决定去留的是最后那道第十题」、鸣人吐槽怪题、佐助判断只能弄到答案、小樱提醒偷看别被发现、旁白提示先跟引导（不计时）。`main.js startChapter` 在打开 `Exam` 前先 `playStory(DIALOGUES.exam_pre, { bg:'scene_written_exam', label:'第二章 · 死亡森林 · 第一场 笔试', onDone: openExam })`；`opts.skipExamIntro` 可跳过。
+- **引导阶段（不计时）**：`Exam.open` 先进入 `state.phase='tutorial'`（`beginTutorial()`，不调用 `startQuestionTimer`，时钟显示「引导中 · 不计时 / —」，`dataset.ticks` 保持 0）。热身题为「忍者学校毕业考试中，鸣人最不擅长的科目是（）」：
+  1. `引导 1 / 4`：规则说明（10 题/每题 10 秒/金框「会」/红框监考排/作弊 5 次不合格/引导不计时），高亮气泡按钮【下一步 →】。
+  2. `引导 2 / 4`：高亮真实按钮【佐助·写轮眼·拷贝】（金边脉动 `.tut-target`），仅该按钮可点；文字说明目标或佐助所在排被盯会违纪、鸣人被盯不能偷看。
+  3. `引导 3 / 4`：佐助拷贝后答案填入绿色选项，高亮【提交本题】，仅该按钮可点。
+  4. `引导 4 / 4`：总结正式规则，高亮气泡按钮【开始考试 →】；点击后 `finishTutorial()` → `phase='exam'` → `newRound()` 才开始 10 秒倒计时。
+  - 引导气泡 `#tutBubble` 固定在考场面板底部，`#tutText` 文字提示 + `.tut-target` 金色按钮高亮；引导阶段选项按钮禁用；重试/再考一次走 `resetDemo()` 直接进入正式考试，不再重复引导。
+- **鸣人新技能「偷看」**：新增 `btnNarutoPeek`（鸣人行第二按钮，与「影分身·骚动」并排）。规则：当监考视线**不在鸣人这一排（第 3 排）**（含被虫群遮挡 `gazeRow=-1`）时可使用；若 8 邻座中存在「会做本题」的同学（`isAdjacentKnower`，旁边包括左右/上下/斜角）→ 得到答案（自动选中正确项，飘字「鸣人瞄了一眼旁边的XXX——答案到手了！」）；旁边没人会则消耗本次行动并提示「旁边的同学也不会……」。若第 3 排正被盯则按钮禁用，提示「第 3 排被盯 · 不能偷看」；可用时提示「旁边：XXX · 可偷看」。
+- **佐助「写轮眼·拷贝」限制加强**：`watched = gazeRow >= 0 && (gazeRow === knower.row || gazeRow === SASUKE_ROW)` —— 拷贝目标或佐助本人（第 2 排）任意一方处于被监视排即拷贝被发现（违纪 +1）；提示区区分「目标在被盯的排 · 会违纪」「佐助正被盯着 · 会违纪」，按钮 `danger` 红框；被抓飘字改为「写轮眼拷贝被伊比喜发现了！违纪 +1」。
+- **题目 8 题干修正**：`画出「一尾守鹤」的完整封印术式（共 64 笔）。` → `画出「一尾守鹤」的完整封印术式（）。`（去除泄露答案的括号内容，保留空括号供填写答案；选项不变）。
+- **文件同步**：`work/exam_demo/index.html`（演示源）、`patch_demo_v3.py`、`board_play.html`（重新生成）、`build_exam_js.py`（扩充 bindUi/open：`beginTutorial`/`btnNarutoPeek`/`onSubmitClick`/`handleExamKey`，关闭时 `hideTutorialUI`）、`js/exam.js`、`js/data.js`（`exam_pre`）、`js/main.js`（引入剧情 hook）。
+- **验证**：`node --check` 全绿；`node tools/test_core.js` 全过（`runExamIntegrationTests` 新增 v3 断言：exam_pre、鸣人偷看、佐助双条件、Q8 空括号、引导阶段无倒计时、demo 同步）；无头 Edge 实测：章前 `exam_pre` 剧情（8 句）→ 跳过 → 引导 4 步（步骤 0/1/2/3 按钮高亮正确，等待 1.4s ticks 保持 0、计时显示「—」）→ 点开始考试后计时启动（9.6→8.3、ticks 增长）→ Q1 鸣人偷看旁边托斯·砧成功得答案 → Q2 第 3 排被盯偷看按钮禁用 → Q3 佐助本人排被盯拷贝被发现（违纪 +1）；`Game._lastError=null`。单文件重建 `dist/火影忍者-忍界战棋.html`（59.04MB）→ 复制 `deploy/index.html`；单文件内同样验证 intro 剧情 → 引导阶段不计时（ticks 0）。截图 `screenshots/593~602`（593 引入剧情、594~597 引导四步、598~600 鸣人偷看可用/成功/被盯禁用、601~602 佐助危险/被抓）。**线上尚未重新发布**。
+
+---
+
+## 附：2026-12-24 木叶崩溃分篇（第五章「木叶崩溃 · 前篇」 + 第六章「木叶崩溃 · 后篇」）
+
+- **章节编号**：保留第四章「正式赛」，新增 **id5 第五章「木叶崩溃 · 前篇」**（森林追击），原屋顶决战章改为 **id6 第六章「木叶崩溃 · 后篇」**（内部脚本/对白 id 仍沿用 `ch5_rooftop` / `ch5_*`）。`main.js loadSave` 存档 `version:2` 迁移：旧版 `cleared` 含 5 → 改为 6 并解锁 6；`cleared` 含 4 解锁 5；`drawSelect` 6 章起采用 3×2 卡片网格（381×264，`cols=3`），`drawMiniMap` 支持屋顶 12×9 缩略图。
+- **第五章数据（`js/data.js`）**：`theme:'death_forest'`，12×9 森林地图（G 草地 / F 林间不可通行）；`heroes:[佐助(2,5), 志乃(4,6)]`（章节卡/模拟展示用，`initStory` 开场先把志乃移出，待脚本 `ch5aShinoJoin` 加入）、`enemies:[勘九郎(8,3), 手鞠(9,5)]`；`skins:{sasuke:'black'}`；`heroSkills.naruto` 继续锁螺旋丸；`intro:'ch5a_pre'`、`outro:'ch5a_after'`、`preBg:'scene_konoha_crush'`、`postBg:'scene_rooftop_duel'`、`script:'ch5a_forest'`；`ch4_after` 末句改为「下一章『木叶崩溃 · 前篇』」，`ch5_pre` 去掉重复的「好久不见」。
+- **新对白 `ch5a_*`**：`ch5a_pre`（14 句：会场骚乱→卡卡西让鸣人/小樱支援佐助→森林追上勘九郎/手鞠）、`ch5a_shino`（6 句：志乃在佐助身上放雌虫追踪，原定对手就是勘九郎）、`ch5a_after_fight1`（10 句：勘九郎断后、志乃「十分钟之后去支援你」、佐助「十分钟？到那时我早就结束战斗了」）、`ch5a_pakkun`（7 句：帕克闻到「不像人类」的危险气味、鸣人担忧）、`ch5a_fight2_pre`（10 句：半尾兽化我爱罗苏醒、砂浪掀飞手鞠）、`ch5a_rescue`（9 句：第七班赶到、小樱治疗恢复满状态）、`ch5a_gaara_seal`（4 句：假寐之术）、`ch5a_gaara_wake`（9 句：鸣人一拳揍醒+原著向嘴遁）、`ch5a_after`（5 句：我爱罗被感化→镜头转屋顶→大蛇丸「好久不见，猿飞老师……」）。
+- **砂分身 `UNIT_DEFS.gaara_sand_clone`**：hp180 / atk26 / def11 / move4 / crit10 / chakra40·80，技能 `gaara_basic`（砂之袭）+ `gaara_shuriken`（砂之手里剑），立绘复用 `gaara_beast_*` 动作条、`scale:2.0`、`portrait:'gaara'`、color `#d9b06a`；**不设 `isClone`**（不会被一击秒杀）；脚本 `storyCh5aSandClones` 生成 2 个（分列本体左右 `(6,5)` / `(10,5)`），`isSandClone=true`，`name:'砂分身·甲/乙'`，`maxHp=hp=Math.round(gaara.maxHp*0.75)=180`；出场 `fx_smoke`（`tint:'#d8b06a'`）+ `fx_sand_burst` + `synth_clone2` + 震屏。`drawUnit` 对 `isSandClone` 传入 tint `'#d8b06a'`、沙色选中环与「砂分身」标签/右侧面板 chip。
+- **剧情脚本 `ch5a_forest`（`js/battle.js`）**：阶段 `fight1 → transition1 → fight2 → transition2 → fight3 → epilogue → done`：
+  - `nextCh5aEvent`：fight1 未入队→`ch5aShinoJoin`；敌方存活（**排除傀儡 `!u.isPuppet`**，与 `Core.checkOver` 同口径）为 0→`ch5aFight1Clear`；fight2 佐助倒下→`ch5aSasukeFall`；fight3 未召分身→`ch5aSandClones`；我爱罗 hp≤1 且其余敌人（不含剧情 NPC/傀儡）为 0→`ch5aGaaraDown`。
+  - 保护：`ch5aGuardDamage` 在 fight2/fight3 把对 `gaara_beast` 的伤害压到 `hp-1`（至少留 1 血）；`ch5aKeepGaaraAlive` 在 `checkAndFinish` 中复活被持续伤害打死的我爱罗并清除 burn/poison。
+  - `checkAndFinish`：transition/epilogue/done 不判；fight1 胜→排剧情、负→正常失败面板；fight2 负→排剧情（**剧情必败，不弹失败**）、不生胜；fight3 负→正常失败、胜由 `ch5aGaaraDown` 收尾。
+  - 演出：`storyCh5aShinoJoin` 烟雾入场+`ch5a_shino`；`storyCh5aFight1Clear` 扶起双方→`ch5a_after_fight1`→佐助/手鞠白烟瞬身退场（`fx_smoke`+`synth_clone`）→切 `scene_death_forest` 播 `ch5a_pakkun`→`storyCh5aStartFight2`；`storyCh5aStartFight2` 清场置佐助(3,5)/手鞠(6,5,剧情NPC)/我爱罗半尾兽化(8,5)，`ch5a_fight2_pre` 后砂浪+`fx_sand_burst`+沙色烟+震屏打飞手鞠；`storyCh5aSasukeFall` 播 `ch5a_rescue`（森林背景）；`storyCh5aStartFight3` 清场置鸣人(3,4)/小樱(2,6)/佐助(4,5) 满血满蓝（小樱治疗日志）+我爱罗(8,5)，横幅「第七班 · 集结！」；`storyCh5aSandClones` 召 2 砂分身；`storyCh5aGaaraDown` 播 `ch5a_gaara_seal`→鸣人烟雾瞬移到我爱罗邻格→`fx_slam`+震屏+`synth_crit`+浮字「砰!!」→播 `ch5a_gaara_wake`→我爱罗 hp=1+沙色烟→`state.over='win'`。
+- **素材与动画演出**：帕克立绘 `assets/img/portraits/pakkun.png` 480×480 + 头像 `assets/img/avatars/pakkun.png` 160×160（`work/build_ch5a_pakkun_assets.py`，源 `C:/Users/98036/Downloads/IMG_1972.png`）；`assets.js` PORTRAITS/AVATARS 注册 `'pakkun'`，`CAST.pakkun`；资源总数 **463**（单文件 59.28 MB / 62,154,390 字节）。
+- **其他修正**：`battle.js` 右侧任务面板章节标题与阶段名过长时重叠 → 按宽度判断放不下则把阶段名换到下一行；砂分身出场位从 `(7,5)/(9,5)` 调整为 `(6,5)/(10,5)` 避免 3 个 2× 大立绘挤在一起。
+- **验证**：`node --check` 全绿；`node tools/test_core.js` 全过（新增 `runCh5aTests`：6 章结构/前篇数据/砂分身 180 血且可普攻与砂手里剑/帕克素材/9 段 `ch5a_*` 对白关键台词/脚本与保护/存档 v2 与 3×2 布局；`runCh5Tests` 适配 id6 后篇；Ch5a 60 场 AI 模拟 10/60 胜、Ch6 58/60）。无头 Edge 实测完整流程：6 章 3×2 选择页 → 前篇章前剧情（会场→森林）→ 战斗 1 志乃自动登场对话 → 清场断后/十分钟/帕克（bg `scene_death_forest`）→ 战斗 2 手鞠被打飞 → 佐助倒下不判负 → 小樱治疗满血 → 战斗 3 三主角满血 + 我爱罗 + 2 砂分身（hp180、技能、tint）→ 假寐之术 → 鸣人瞬移一拳「砰!!」→ 揍醒嘴遁 → 胜利面板 → 继续 → 章后对白（大蛇丸「好久不见，猿飞老师……」屋顶场景）→ 自动进入第六章章前 → 屋顶战斗（三代 200 VS 大蛇丸 235），`Game._lastError=null`；单文件 `deploy/index.html`（file://）463 资源 data URI 正常加载并进入前篇战斗。**线上尚未重新发布**。截图 `screenshots/603~617`。
+
+---
+
+## 附：2026-12-24 第五章对话中佐助改用黑装束皮肤立绘/头像
+
+- `js/data.js`：第五章前篇全部对白（`ch5a_pre` 2 句、`ch5a_shino` 3 句、`ch5a_after_fight1` 2 句、`ch5a_fight2_pre` 1 句、`ch5a_rescue` 1 句）中佐助发言的 `who` 由 `'sasuke'` 改为 `'sasuke_black'`（复用 `CAST.sasuke_black`，`portrait:'sasuke_black'`），剧情对话立绘（`portrait:sasuke_black`）与战斗对白头像（`avatar:sasuke_black`）均显示黑装束；角色姓名/称号不变，不再显示原色佐助立绘。
+- 场上形象：第五章章节定义 `skins:{sasuke:'black'}` 已使开场战斗及脚本中途 `addUnit('sasuke')` 的佐助单位强制黑装束（`unit.skin='black'`、`sprite.idle='sasuke_black_idle'`、`skinPortrait/skinAvatar='sasuke_black'`）；本次在 `runCh5aTests` 增加断言锁定。
+- 测试/验证：`node tools/test_core.js` 全过（`runCh5aTests` 新增：所有 `ch5a_*` 对话无 `who:'sasuke'`、相关对话 speaker 为 `sasuke_black`、黑装束立绘/头像文件存在、真实 `Core.createBattle` 下第五章佐助 `skin==='black'`/动作条/立绘/头像均为黑装束）；无头 Edge 实测章前剧情佐助立绘、战斗对白头像与场上小人均为黑装束，`Game._lastError=null`；单文件重建（463 资源，59.28MB / 62,154,444 字节）并同步 `deploy/index.html`，file:// 验证通过（`preAllBlack=true`、`anyOld=false`、unit skin black）；截图 `screenshots/618~619`（618 章前黑装束立绘、619 战斗对白黑装束头像+场上形象）；测试端口 8123/9231 已清理。**线上尚未重新发布**。
+
+---
+
+## 附：2026-12-24 第五章第三战我爱罗不再要求先清完砂分身（修复锁 1 血卡关）
+
+- 原实现 `nextCh5aEvent` 的 fight3 条件为 `gaara.hp <= 1 && others === 0`，导致玩家先把我爱罗打到 1 血时，若场上还有砂分身存活，`ch5aGuardDamage` 会把后续伤害压到 0，表现为「我爱罗锁 1 血」卡关。
+- 修复：`js/battle.js` `nextCh5aEvent` 的 fight3 改为只看 `gaara && gaara.hp <= 1` → 立即触发 `ch5aGaaraDown`；`storyCh5aGaaraDown` 开场把仍存活的砂分身用沙色烟雾 + `fx_sand_burst` + `synth_clone2` 演出崩解（写入战况「我爱罗的查克拉紊乱，场上的砂分身随之崩解消散！」），然后进入假寐之术/一拳揍醒收尾。第二战（剧情必败）的 1 血保护不变。
+- 验证：`test_core` 新增断言（`if (gaara && gaara.hp <= 1) return 'ch5aGaaraDown';`、移除 `others === 0`、残存分身崩解逻辑）全过；无头 Edge 实测在**两个砂分身都存活**时把我爱罗压到 1 血 → 立即进入 `epilogue`「假寐之术」对白、两分身 `alive=false` 并崩解、战况日志正确 → 一拳 → 胜利（`over=win`/`victory`），`_lastError=null`；单文件重建（463 资源，59.28MB / 62,155,241 字节）并同步 `deploy/index.html`；截图 `screenshots/620_ch5a_finale_clones_dissolve.png`；端口 8123/9231 已清理。**线上尚未重新发布**。
+
+---
+
+## 附：2026-12-24 体验 / 性能 / 维护性综合优化（7 项）
+
+### 1. 第五章三连战「重试本场」
+- `js/story_scripts.js` 新增 `restartCh5aFight(n)`；`Battle` 构造函数支持 `opts.ch5aStage`（`fight1` / `fight3`）：
+  - 第一战失败 → 只重开「佐助 & 志乃 VS 勘九郎 & 手鞠」，志乃照常登场；
+  - 第三战失败 → 直接以第七班（鸣人/小樱/满血佐助，保留轻松剧情增益）VS 半尾兽化我爱罗 + 2 砂分身开局，不再重打第一/二战与剧情；
+  - 第二战剧情必败不会弹失败面板，无需重试。
+- 失败面板：`ch5aFight = script.id==='ch5a_forest' && stage 为 fight1/fight3` 时显示「重试本场」按钮（action `retryCh3Fight` → `restartCh5aFight`）。
+
+### 2. 第五章 UI / 文案细节
+- `data.js` 第五章新增 `bossName: '我爱罗·尾兽化'`；`main.js drawSelect` 优先显示 `c.bossName` → 卡片「首领：我爱罗·尾兽化」。
+- 最终战目标改为「最终战：击倒半尾兽化我爱罗（砂分身随本体崩解）」（`storyCh5aStartFight3` / `storyCh5aSandClones` / 重试第三战构造三处同步）。
+- 右侧任务面板：`cinema || dialogue` 期间敌方残存列表显示「剧情演出中…」而不画血条，避免断后对白里复活的勘九郎/手鞠显示空血条。
+
+### 3. 场景背景「AI 生成」水印清理
+- 8 张 1280×720 场景图左上角烘焙的「AI 生成」水印已清理：`scene_death_forest / scene_exam_arena / scene_hospital_night / scene_konoha_crush / scene_konoha_street / scene_prelim_hall / scene_training_ground / scene_written_exam.png`。
+- 方法记录于 `work/clean_scene_watermarks.py`：天空/渐变场景用 OpenCV Telea inpaint（exam_arena/hospital_night/konoha_street/training_ground/written_exam），纹理丰富场景用右侧相邻区域羽化克隆（death_forest/prelim_hall dx=176；konoha_crush dx=320）；原图备份位于被忽略的 `_tmp/scenes_backup/`。截图 `screenshots/622_ch5a_forest_clean.png`。
+
+### 4. 「轻松剧情」可选增益
+- 存档：`save.easyStory` 默认 `false`；`loadSave` 读取 `s.easyStory === true`；`persist` 持久化。
+- 章节选择页顶部新增「轻松剧情：开/关」按钮（`drawEasyToggle`，x=600）→ `toggleEasyStory`；操作说明页新增「轻松剧情模式」说明段。
+- `core.js`：`Core.applyEasyStoryUnit(unit)` / `Core.applyEasyStory(state)` —— 我方非分身/非傀儡/非剧情单位生命上限 +15%（同步回血）与攻击 +15%，幂等；敌方/分身不生效。
+- `battle.js`：仅剧情章节生效（`isStoryMode = !isPractice && !isVersus && id < 90`）；`this.easyStory` 在初始 `createBattle` 与脚本中途 `addUnit`（友军）时套用并写战况日志；练习（id90）与对战（id95）不受影响。
+
+### 5. 单文件瘦身：59.28MB → 10.19MB
+- 新增 `tools/slim_pack_assets.py`，由 `tools/build_single_html.js` 的 `buildSlimMeta(paths)` 调用（缓存 `_tmp/pack_opt/cache`，按源文件 mtime+size+参数哈希；失败自动回退原素材；支持 `--no-slim`）：
+  - 图片：场景/标题背景 WebP q82；立绘/头像/特写/奥义图 WebP q86；动作条/特效/地块 WebP lossless；每张图与原 PNG 比大小，WebP 更大则保留 PNG（最终 433 WebP + 26 PNG）。
+  - 音频：ffmpeg `libmp3lame`（BGM 128k / 短音效 112k），3 首 BGM + sfx_slam 共 4 个 MP3。
+  - 字体：fontTools 按 JS/HTML/CSS 实际字符 + 可打印 ASCII + 常用标点做 `zpix.ttf` 子集（7,010K → 291K，仅打包内嵌，源字体未改）。
+  - 统计：图片 26,513K→5,652K；音频 11,892K→994K；字体 7,010K→291K；打包资源总量 45,415K→6,939K；单文件 `dist/火影忍者-忍界战棋.html` 59.28MB→**10.19MB**（10,688,600 字节），已复制 `deploy/index.html`。
+  - 依赖（仅重新打包需要，运行游戏不需要）：Pillow、fonttools、brotli、imageio-ffmpeg（或系统 ffmpeg）。
+
+### 6. 维护性：剧情脚本拆分 + 统一事件注册表 + 固定 E2E 脚本
+- 新增 `js/story_scripts.js`（约 1613 行）：从 `battle.js`（9585→8040 行）抽出全部章节剧情脚本：`initStory`、`nextStoryEvent`/`nextCh2~5aEvent`、`storyCh*`、各章 Guard/Keep/Alive、换场/重试辅助；`EVENT_HANDLERS` 统一「事件名 → 方法名」表，`StoryScripts.invoke(battle, ev)` 统一调度与参数解析，缺事件/缺方法抛出明确错误并写入 `_lastError`。
+- `index.html` 加载顺序：`battle.js` → `story_scripts.js` → `main.js`；`battle.js` 通过 `Battle.storyContext = { MAP_Y, TILE, C }` 注入常量，`story_scripts.js` 加载时用 class mixin 安装到 `Battle.prototype`；`runStory` 改为 `while (guard < 16) { ... await StoryScripts.invoke(this, ev) }`，新增章节只需加方法与注册事件。
+- 新增 `tools/e2e_browser_test.js`：固定无头浏览器全流程回归（自动寻找 Edge/Chrome、自动起停 http.server 与临时 profile、自动清理；支持 `--url` 指定单文件与 `--shots <dir>` 截图）。共 24 项检查：启动与资源 0 失败、Zpix 子集字体加载、事件注册表方法齐备、BGM 播放、单文件瘦身统计、轻松剧情开关、6 章 3×2 选择页、前篇章前剧情/黑装束/森林场景、第一战志乃登场/黑装束/轻松剧情数值、第一战失败「重试本场」、断后/帕克剧情、第二战剧情必败、第三战双砂分身 180 血与技能/满血集结/目标文案、第三战失败「重试本场」、双分身存活时我爱罗 1 血收尾+分身崩解、胜利、章后→第六章屋顶战（三代轻松增益）、第一至四章脚本初始化回归、练习模式不套用增益。默认 `node tools/e2e_browser_test.js`，单文件：`node tools/e2e_browser_test.js --url "file:///D:/NarutoTactics/deploy/index.html"`。
+- `tools/test_core.js`：新增 `readBattleScript()` 合并读取 `battle.js + story_scripts.js`；新增 `runOptimizationTests`（重试/文案/隐藏血条、轻松剧情 Core 与接线、剧情模块拆分与事件表、固定 E2E 脚本存在、slim 工具与构建接线、场景资源存在等）。
+
+### 验证
+- `node --check` 全绿（battle/story_scripts/core/main/data/tools）。
+- `node tools/test_core.js` 全过（含 `runOptimizationTests`、`runCh5aTests`、`runCh5Tests` 等；60 场模拟照常输出）。
+- `node tools/e2e_browser_test.js`（HTTP）：20/20 通过；单文件 `--url file:///D:/NarutoTactics/deploy/index.html --shots ...`：**24/24 通过**，含 `WebP 433 项 / PNG 26 项 / MP3 4 项`、BGM 从 `data:audio/mpeg` 播放 `t=0.43s`、Zpix 子集字体就绪、`_lastError=null`。
+- 截图 `screenshots/621~627`（621 章节选择+轻松剧情开、622 森林场景去水印、623 失败面板重试本场、624 第三战双砂分身+轻松增益、625 两分身存活时我爱罗 1 血收尾+崩解、626 第六章屋顶+轻松增益、627 第一战轻松增益）。
+- **线上站点尚未重新发布**；本地 `deploy/index.html` 已与 `dist` 同步。

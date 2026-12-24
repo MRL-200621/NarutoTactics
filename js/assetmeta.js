@@ -925,6 +925,13 @@ const ASSET_META = {
   ],
   "ch": 42
  },
+ "hokage_idle": {
+  "w": 60,
+  "h": 60,
+  "n": 1,
+  "fps": 1,
+  "dir": "units"
+ },
  "ino_attack": {
   "w": 74,
   "h": 62,

@@ -118,6 +118,11 @@
       };
       switch (name) {
         case 'synth_click': tone(660, 0.05, 'square', 0, 0.18); tone(880, 0.04, 'square', 0.035, 0.12); break;
+        /* 笔试倒计时滴答 / 时间到 / 考场插曲（WebAudio 合成） */
+        case 'synth_tick': tone(1180, 0.03, 'square', 0, 0.055); tone(820, 0.028, 'triangle', 0.055, 0.04); break;
+        case 'synth_tick_urgent': tone(1480, 0.045, 'square', 0, 0.085); tone(990, 0.035, 'square', 0.075, 0.05); break;
+        case 'synth_timeup': tone(740, 0.5, 'sawtooth', 0, 0.12, 160); tone(300, 0.35, 'square', 0.05, 0.08, 110); break;
+        case 'synth_event': tone(660, 0.06, 'sine', 0, 0.05); tone(880, 0.08, 'sine', 0.06, 0.045); break;
         case 'synth_hover': tone(520, 0.03, 'square', 0, 0.06); break;
         case 'synth_select': tone(523, 0.07, 'square', 0, 0.2); tone(784, 0.1, 'square', 0.06, 0.22); break;
         case 'synth_cancel': tone(440, 0.07, 'square', 0, 0.16, 330); break;
@@ -142,6 +147,27 @@
         case 'synth_clone2': noise(0.22, 0, 0.4, 1400); tone(420, 0.16, 'sine', 0, 0.22, 980); tone(980, 0.18, 'triangle', 0.1, 0.16, 1500); tone(1560, 0.16, 'sine', 0.2, 0.1); break;
         case 'synth_manda': noise(0.5, 0, 0.5, 260); tone(95, 0.5, 'sawtooth', 0, 0.32, 38); tone(60, 0.6, 'triangle', 0.05, 0.3, 30); noise(0.2, 0.05, 0.35, 900); break;
         case 'synth_ice': tone(1320, 0.1, 'sine', 0, 0.16, 1760); tone(1760, 0.12, 'sine', 0.06, 0.12); noise(0.2, 0, 0.28, 5200); tone(2200, 0.08, 'square', 0.04, 0.08, 1200); break;
+        case 'synth_water': {
+          // 水遁音效（WebAudio 合成：水流呼啸 + 水花溅落；不包含任何角色语音）
+          const dur = 0.55;
+          const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            const x = i / len;
+            d[i] = (Math.random() * 2 - 1) * Math.pow(1 - x, 1.35) * (0.5 + 0.5 * Math.sin(x * 38));
+          }
+          const src = ctx.createBufferSource(); src.buffer = buf;
+          const f = ctx.createBiquadFilter(); f.type = 'bandpass';
+          f.frequency.setValueAtTime(1250, t); f.frequency.exponentialRampToValueAtTime(320, t + dur);
+          f.Q.value = 0.9;
+          const g = ctx.createGain(); g.gain.value = 0.52;
+          src.connect(f); f.connect(g); g.connect(master);
+          src.start(t);
+          tone(175, 0.34, 'sine', 0, 0.22, 68);
+          noise(0.26, 0.06, 0.26, 2800);
+          break;
+        }
         case 'synth_genjutsu': tone(520, 0.3, 'sine', 0, 0.2, 240); tone(780, 0.35, 'sine', 0.08, 0.16, 390); noise(0.24, 0, 0.12, 800); tone(1300, 0.2, 'triangle', 0.16, 0.08, 650); break;
         case 'synth_kunai': noise(0.08, 0, 0.3, 3000); tone(1400, 0.08, 'square', 0, 0.12, 700); break;
         default: tone(600, 0.06, 'square', 0, 0.15);

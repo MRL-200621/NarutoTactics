@@ -1,0 +1,29 @@
+  function buildSeats() {
+    rowsEl.innerHTML = '';
+    ROWS.forEach((rowKeys, r) => {
+      const rowEl = document.createElement('div');
+      rowEl.className = 'seat-row';
+      rowEl.dataset.row = String(r);
+      let html = '<div class="row-label">第 ' + (r + 1) + ' 排</div>';
+      rowKeys.forEach((k, c) => {
+        const team = TEAM_KEYS.indexOf(k) >= 0;
+        const m = IDLE[k];
+        const scale = k === 'kabuto' ? 1.5 : (m.h > 60 ? 1.4 : 1.6);
+        const fw = Math.round(m.w * scale), fh = Math.round(m.h * scale);
+        const flip = c >= 3; // 右侧两列镜像朝左，面向中间
+        const src = k === 'kabuto' ? '../../assets/img/units/kabuto_zhan.png' : '../../assets/img/units/' + k + '_idle.png';
+        html += '<div class="seat' + (team ? ' team ' + k : '') + '" data-row="' + r + '" data-col="' + c + '" data-key="' + k + '">' +
+          (team ? '<span class="team-tag">七班</span>' : '') +
+          '<div class="unit" style="width:' + fw + 'px;height:' + fh + 'px;">' +
+            '<img src="' + src + '" alt=""' + (flip ? ' style="transform:scaleX(-1)"' : '') + '>' +
+          '</div>' +
+          '<div class="desk">' +
+            '<div class="paper"></div><div class="pencil"></div>' +
+            '<div class="nametag">' + NAMES[k] + '</div>' +
+          '</div>' +
+          '</div>';
+      });
+      rowEl.innerHTML = html;
+      rowsEl.appendChild(rowEl);
+    });
+  }

@@ -1,0 +1,150 @@
+  #seatGrid {
+    position: relative; height: 582px; border-radius: 8px; overflow: hidden;
+    display: flex; flex-direction: column;
+    border: 1px solid rgba(240,195,106,.22);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,200,120,.14) 0%, rgba(10,10,16,0) 55%),
+      repeating-linear-gradient(90deg, rgba(20,14,10,.28) 0 2px, rgba(0,0,0,0) 2px 44px),
+      linear-gradient(180deg, #3a2a1c 0%, #2d2017 40%, #231912 100%);
+    box-shadow: inset 0 0 70px rgba(0,0,0,.7);
+  }
+  #podium { position: relative; height: 74px; flex: 0 0 74px; z-index: 3; }
+  #blackboard {
+    position: absolute; left: 250px; right: 168px; top: 5px; height: 58px;
+    background: linear-gradient(#1d3d30, #163126);
+    border: 6px solid #5c3b21; border-radius: 4px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.55), inset 0 0 26px rgba(0,0,0,.45);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(238,240,226,.62); font-family: "STKaiti", "KaiTi", "Kaiti SC", serif;
+    font-size: 16px; letter-spacing: 7px; text-shadow: 0 0 4px rgba(255,255,255,.15);
+    overflow: hidden;
+  }
+  #blackboard::before { content: ""; position: absolute; inset: 6px 14px; border-bottom: 1px dashed rgba(238,240,226,.14); }
+  #blackboard small {
+    position: absolute; right: 12px; bottom: 4px; font-size: 10px; letter-spacing: 1px;
+    color: rgba(238,240,226,.34); font-family: "Microsoft YaHei", sans-serif;
+  }
+  #ibikiWrap { position: absolute; left: 22px; top: 3px; display: flex; align-items: center; gap: 8px; }
+  #ibikiAva {
+    position: relative; width: 68px; height: 68px; border-radius: 50%; overflow: hidden;
+    border: 2px solid #f0c36a; background: #1c1530; flex-shrink: 0;
+    box-shadow: 0 0 0 2px rgba(0,0,0,.5), 0 0 18px rgba(240,195,106,.35);
+  }
+  #ibikiAva img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+  #ibikiAva::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16px;
+    background: linear-gradient(rgba(0,0,0,0), rgba(10,8,6,.85));
+  }
+  #ibikiText { line-height: 1.25; width: 142px; }
+  #ibikiText b { display: block; font-size: 13px; color: #ffe2a8; letter-spacing: 1px; }
+  #ibikiText span { display: block; font-size: 10px; color: #9aa5c4; letter-spacing: 1px; }
+  #ibikiText em { display: block; margin-top: 2px; font-style: normal; font-size: 9px; color: #d9b76c; letter-spacing: 0; }
+  #eyeBadge {
+    position: absolute; right: 14px; top: 22px;
+    padding: 5px 12px; border-radius: 14px; font-size: 11.5px; color: #ffd0d0;
+    background: rgba(50,12,16,.85); border: 1px solid rgba(255,90,90,.6);
+    box-shadow: 0 0 14px rgba(255,70,70,.25); white-space: nowrap;
+    animation: eyePulse 1.6s ease-in-out infinite;
+  }
+  @keyframes eyePulse { 0%,100% { box-shadow: 0 0 10px rgba(255,70,70,.2); } 50% { box-shadow: 0 0 18px rgba(255,90,90,.5); } }
+
+  #rows { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; margin-top: 2px; padding-bottom: 2px; }
+  .seat-row { position: relative; flex: 1; min-height: 0; display: flex; gap: 6px; padding-left: 24px; }
+  .row-label {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 20px;
+    display: flex; align-items: center; justify-content: center;
+    writing-mode: vertical-rl; font-size: 11px; letter-spacing: 3px; color: #8c98ba;
+    transition: color .2s;
+  }
+  .seat-row.gaze::before {
+    content: ""; position: absolute; left: -4px; right: -4px; top: -2px; bottom: -2px;
+    border-radius: 10px; pointer-events: none; z-index: 0;
+    background: linear-gradient(90deg, rgba(255,70,70,.20), rgba(255,70,70,.07));
+    border: 1px solid rgba(255,95,95,.72);
+    box-shadow: 0 0 20px rgba(255,70,70,.28), inset 0 0 22px rgba(255,70,70,.10);
+    animation: gazePulse 1.5s ease-in-out infinite;
+  }
+  .seat-row.gaze .row-label { color: #ff8a8a; text-shadow: 0 0 8px #ff5a5a; }
+  @keyframes gazePulse { 0%,100% { opacity: .7; } 50% { opacity: 1; } }
+
+  .seat {
+    flex: 1; min-width: 0; position: relative; z-index: 1; cursor: default;
+    border-radius: 8px; border: 1px solid rgba(130,140,180,.16);
+    background: rgba(8,10,18,.14);
+    transition: box-shadow .2s, border-color .2s, background .2s;
+  }
+  .seat.team { border-color: rgba(240,195,106,.35); background: rgba(28,24,20,.22); }
+  /* 考生：现成待机条第 1 帧，站在课桌后（桌沿挡住下半身） */
+  .seat .unit {
+    position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+    overflow: hidden; z-index: 1; pointer-events: none;
+  }
+  .seat .unit img {
+    display: block; height: 100%; width: auto; max-width: none;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+  }
+  .seat.team .unit img { filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+  .seat .desk {
+    position: absolute; left: 5px; right: 5px; bottom: 0; height: 46px; z-index: 2;
+    border-radius: 4px 4px 7px 7px; border-top: 3px solid #9b6a3d;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,220,170,.045) 0 7px, rgba(0,0,0,0) 7px 16px),
+      linear-gradient(180deg, #7d502d 0%, #5c391f 30%, #3f2513 100%);
+    box-shadow: 0 7px 10px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,220,170,.18), inset 0 -6px 10px rgba(0,0,0,.35);
+  }
+  .seat .desk::before, .seat .desk::after {
+    content: ""; position: absolute; bottom: -7px; width: 5px; height: 10px;
+    background: #2b1a0e; border-radius: 0 0 2px 2px;
+  }
+  .seat .desk::before { left: 9px; } .seat .desk::after { right: 9px; }
+  .seat .paper {
+    position: absolute; left: 14px; top: -7px; width: 46px; height: 16px;
+    background:
+      repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 3px, rgba(90,80,60,.35) 3px 4px),
+      #f2ebd8;
+    border-radius: 1px; transform: rotate(-4deg);
+    box-shadow: 0 2px 4px rgba(0,0,0,.4);
+  }
+  .seat .pencil {
+    position: absolute; right: 14px; top: -3px; width: 24px; height: 3px;
+    background: linear-gradient(90deg, #e7c15c 0 3px, #d9a94c 3px 80%, #3a2a1a 80%);
+    transform: rotate(9deg); border-radius: 1px; box-shadow: 0 1px 2px rgba(0,0,0,.4);
+  }
+  .seat .nametag {
+    position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); z-index: 4;
+    padding: 1px 8px; border-radius: 7px; font-size: 10.5px; line-height: 15px;
+    color: #f0e8d3; background: rgba(12,8,5,.66); border: 1px solid rgba(240,195,106,.22);
+    white-space: nowrap; letter-spacing: .3px;
+  }
+  .seat.sakura .nametag { border-color: rgba(255,158,203,.8); color: #ffd3e8; }
+  .seat.sasuke .nametag { border-color: rgba(122,184,255,.8); color: #cfe4ff; }
+  .seat.naruto .nametag { border-color: rgba(255,180,90,.85); color: #ffe0b8; }
+  .seat .team-tag {
+    position: absolute; left: 6px; top: 5px; z-index: 4;
+    font-size: 8.5px; line-height: 14px; padding: 0 5px; border-radius: 6px;
+    background: linear-gradient(#f6d48c, #d9a53d); color: #241604; font-weight: 700;
+  }
+
+  .seat.knower {
+    border-color: rgba(255,216,122,.75); background: rgba(80,58,18,.22);
+    box-shadow: 0 0 24px rgba(255,205,100,.32), inset 0 0 22px rgba(255,205,100,.10);
+  }
+  .seat.knower .unit img { filter: drop-shadow(0 0 5px rgba(255,222,140,.95)) drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+  .seat.knower::after {
+    content: "会"; position: absolute; right: 7px; top: 5px; z-index: 5;
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(#ffe49a, #d99a2b); color: #231400;
+    font-size: 12px; font-weight: 800; box-shadow: 0 0 10px rgba(255,210,110,.9);
+  }
+  .seat.knower.watched {
+    border-color: rgba(255,100,100,.85); background: rgba(86,22,24,.24);
+    box-shadow: 0 0 24px rgba(255,70,70,.42), inset 0 0 22px rgba(255,70,70,.12);
+  }
+  .seat.knower.watched .unit img { filter: drop-shadow(0 0 6px rgba(255,90,90,.95)) drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+  .seat.knower.watched::after {
+    content: "盯"; background: linear-gradient(#ffb3b3, #d63b3b); color: #fff;
+    box-shadow: 0 0 12px rgba(255,70,70,.95);
+  }
+  @keyframes dangerPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+

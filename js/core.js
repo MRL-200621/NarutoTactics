@@ -577,6 +577,22 @@
     return (unit && unit.skinStrips && unit.skinStrips[name]) || name;
   };
 
+  /* ---------------- 轻松剧情模式（可选增益，仅剧情章节生效）：我方生命上限/攻击 +15% ---------------- */
+  Core.applyEasyStoryUnit = function (unit) {
+    if (!unit || unit._easyStoryApplied || unit.team !== 'ally' || unit.isClone || unit.isPuppet || unit.isStoryNpc || unit.isDummy) return unit;
+    unit._easyStoryApplied = true;
+    const hpGain = Math.round(unit.maxHp * 0.15);
+    unit.maxHp += hpGain;
+    unit.hp += hpGain;
+    unit.atk = Math.round(unit.atk * 1.15);
+    return unit;
+  };
+  Core.applyEasyStory = function (state) {
+    if (!state || !state.units) return state;
+    for (const u of state.units) Core.applyEasyStoryUnit(u);
+    return state;
+  };
+
   /* ---------------- unit creation ---------------- */
   let _uidCounter = 0;
   Core.makeUnit = function (def, team, x, y, mods, suffix) {

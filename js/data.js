@@ -110,7 +110,7 @@
     k_dragon: {
       name: '水遁·水龙弹', desc: '水龙冲击3格内区域：范围1内敌人受到125%伤害并被击退1格。',
       cost: 18, cd: 2, range: [2, 3], target: 'tile', type: 'aoe', power: 125, radius: 1, knockback: 1,
-      strip: 'kakashi_cast', anim: 'cast', sound: 'sfx_water', color: '#4fa8ff', fx: { id: 'fx_water_dragon_leap', size: 290, dx: -49, yOff: -46, impactMs: 1089 },
+      strip: 'kakashi_cast', anim: 'cast', sound: 'synth_water', color: '#4fa8ff', fx: { id: 'fx_water_dragon_leap', size: 290, dx: -49, yOff: -46, impactMs: 1089 },
     },
     k_wall: {
       name: '土流壁', desc: '在2格内空地筑起一道土墙（生命 45 · 防御 10）：占据该格，阻挡双方通行；土墙可被任意一方的攻击破坏。',
@@ -225,18 +225,18 @@
     },
     zabuza_dragon: {
       name: '水遁·水龙弹', desc: '水龙冲击3格内区域：范围1内敌人受到115%伤害。', cost: 0, cd: 2, range: [2, 3], target: 'tile', type: 'aoe', power: 115, radius: 1,
-      strip: 'zabuza_dragon', anim: 'cast', sound: 'sfx_water', color: '#4fa8ff', fx: { id: 'fx_water_dragon_leap', size: 290, dx: -49, yOff: -46, impactMs: 1089 },
+      strip: 'zabuza_dragon', anim: 'cast', sound: 'synth_water', color: '#4fa8ff', fx: { id: 'fx_water_dragon_leap', size: 290, dx: -49, yOff: -46, impactMs: 1089 },
     },
     zabuza_prison: {
       name: '水牢术', desc: '移动到身旁1格敌人的正前方，用圆形水球将其困住：3回合内自身与目标都无法行动（自身保持水牢之术姿势、目标保持受击最后一帧）；维持期间自身受到攻击会自动解除。',
       cost: 0, cd: 2, range: [1, 1], target: 'enemy', type: 'prison', prisonTurns: 3, holdStrip: 'zabuza_prison',
-      anim: 'cast', strip: 'zabuza_prison', sound: 'sfx_water', color: '#4fc3ff',
+      anim: 'cast', strip: 'zabuza_prison', sound: 'synth_water', color: '#4fc3ff',
       fx: { id: 'fx_water', size: 185, yOff: 4, impactMs: 260 }, prisonFx: 'fx_water_prison',
     },
     zabuza_clone: {
       name: '水分身', desc: '用蓝色水花在身旁召唤1个水分身（同时只能存在1个）：水分身可像本体一样移动、使用普通攻击与水牢术，但受到任何攻击都会化作水花消失。',
       cost: 0, cd: 3, range: [0, 0], target: 'self', type: 'summon', cloneDef: 'zabuza_clone', cloneBusy: '水分身仍在场上！',
-      anim: 'cast', strip: 'zabuza_clone_cast', sound: 'sfx_water', color: '#5fc8ff',
+      anim: 'cast', strip: 'zabuza_clone_cast', sound: 'synth_water', color: '#5fc8ff',
       aiPriority: 42, aiRange: 8, fx: { id: 'fx_water', size: 155, yOff: 2, impactMs: 80 },
     },
     zabuza_mist: {
@@ -300,7 +300,7 @@
     },
     kisame_water: {
       name: '水遁·爆水冲波', desc: '掀起巨大水浪：2格内范围1的敌人受到125%伤害并被击退1格。', cost: 0, cd: 2, range: [2, 2], target: 'tile', type: 'aoe', power: 125, radius: 1, knockback: 1,
-      anim: 'cast', sound: 'sfx_water', color: '#4fa8ff', fx: { id: 'fx_water', size: 280, impactMs: 60 },
+      anim: 'cast', sound: 'synth_water', color: '#4fa8ff', fx: { id: 'fx_water', size: 280, impactMs: 60 },
     },
 
     /* ---------- 宇智波鼬 ---------- */
@@ -714,6 +714,41 @@
       cost: 32, cd: 3, range: [1, 4], target: 'tile', type: 'aoe', power: 210, blastPower: 95, swarmPower: 110, radius: 1, special: 'shinoUlt',
       isUlt: true, cutin: 'cutin_shino_ult', strip: 'shino_cast', anim: 'cast', sound: 'synth_oodama', color: '#b8b498',
     },
+
+    /* ---------- 猿飞日斩 / 三代目火影（第五章 屋顶决战） ---------- */
+    hokage_basic: {
+      name: '体术·金刚如意棒', desc: '通灵猿魔化作金刚如意棒横扫：射程1-2，造成115%伤害，不消耗查克拉。',
+      cost: 0, cd: 0, range: [1, 2], target: 'enemy', type: 'attack', power: 115,
+      anim: 'attack', sound: 'synth_slash', color: '#e8c060',
+      fx: { proc: 'slash', color: '#ffe3a0', size: 150, shake: 3 },
+    },
+    hokage_fireball: {
+      name: '火遁·豪火球之术', desc: '喷吐豪火球轰击3格内区域：范围1内敌人受到130%伤害并灼烧2回合。',
+      cost: 16, cd: 1, range: [2, 3], target: 'tile', type: 'aoe', power: 130, radius: 1,
+      statusOnHit: { type: 'burn', value: 6, turns: 2 },
+      anim: 'cast', sound: 'synth_fire', color: '#ff8a3c',
+      fx: { id: 'fx_fireball', size: 260, yOff: -4, impactMs: 60 },
+    },
+    hokage_wall: {
+      name: '土遁·土流壁', desc: '在2格内空地筑起一道土墙（生命 60 · 防御 12）：占据该格，阻挡双方通行；土墙可被任意一方的攻击破坏。',
+      cost: 10, cd: 2, range: [1, 2], target: 'wall', type: 'wall',
+      wallHp: 60, wallDef: 12, wallName: '土流壁', wallSprite: 'fx_wall',
+      anim: 'cast', sound: 'sfx_slam', color: '#d9a45c',
+      fx: { id: 'fx_earth_wall', size: 122, dx: 2, yOff: -4, impactMs: 610 },
+      wallBreakFx: { id: 'fx_wall_break', size: 168, yOff: -1, dx: 0 },
+    },
+    hokage_enma: {
+      name: '通灵·猿魔', desc: '召唤猿魔挥动金刚如意棒猛击：射程1-2，造成170%伤害并击退1格，暴击率+10%。',
+      cost: 18, cd: 2, range: [1, 2], target: 'enemy', type: 'attack', power: 170, critBonus: 10, knockback: 1,
+      anim: 'attack', sound: 'sfx_slam', color: '#e8a04a',
+      fx: { id: 'fx_slam', size: 205, yOff: 0, impactMs: 330, shake: 8 },
+    },
+    hokage_ult: {
+      name: '奥义·尸鬼封尽', desc: '【奥义】以自身灵魂为代价结印，召唤死神之手抓向敌人：造成280%伤害，无视50%防御。',
+      cost: 40, cd: 4, range: [1, 3], target: 'enemy', type: 'attack', power: 280, ignoreDef: 0.5,
+      isUlt: true, special: 'shikiFujin', anim: 'cast', sound: 'synth_genjutsu', color: '#b98cff',
+      fx: { id: 'fx_genjutsu', size: 320, shake: 14, impactMs: 420 },
+    },
   };
 
   /* ============================ UNITS ============================ */
@@ -867,6 +902,15 @@
       sprite: { idle: 'gaara_beast_idle', move: 'gaara_beast_move', hurt: 'gaara_beast_hurt', attack: 'gaara_beast_attack', cast: 'gaara_beast_cast' },
       scale: 2.0, portrait: 'gaara_beast', color: '#d9a05a',
       quote: '守鹤……把力量借给我！',
+    },
+    /* 第五章 前篇：我爱罗的砂分身（由脚本在最终战开场召唤 2 个；不设 isClone，不会被一击秒杀，可普攻/砂手里剑） */
+    gaara_sand_clone: {
+      key: 'gaara_sand_clone', name: '砂分身', title: '我爱罗的砂之分身', role: '砂遁 · 分身',
+      hp: 180, atk: 26, def: 11, move: 4, crit: 10, chakra: 40, maxChakra: 80, regen: 12,
+      skills: ['gaara_basic', 'gaara_shuriken'],
+      sprite: { idle: 'gaara_beast_idle', move: 'gaara_beast_move', hurt: 'gaara_beast_hurt', attack: 'gaara_beast_attack', cast: 'gaara_beast_cast' },
+      scale: 2.0, portrait: 'gaara', color: '#d9b06a',
+      quote: '……砂之分身。',
     },
     /* 木叶：李洛克（体术 · 八门遁甲；移动距离 6 高于其他角色） */
     lee: {
@@ -1033,6 +1077,14 @@
       sprite: { idle: 'orochimaru_idle', move: 'orochimaru_move', hurt: 'orochimaru_hurt', attack: 'orochimaru_attack', cast: 'orochimaru_cast' },
       scale: 2.0, portrait: 'orochimaru', color: '#c98aff',
       quote: '呵呵呵……让我看看你还有几分本事。',
+    },
+    hokage: {
+      key: 'hokage', name: '猿飞日斩', title: '三代目火影', role: '火影 · 教授', isBoss: false,
+      hp: 200, atk: 31, def: 14, move: 4, crit: 12, chakra: 44, maxChakra: 96, regen: 12,
+      skills: ['hokage_basic', 'hokage_fireball', 'hokage_wall', 'hokage_enma', 'hokage_ult'],
+      sprite: { idle: 'hokage_idle', move: 'hokage_idle', hurt: 'hokage_idle', attack: 'hokage_idle', cast: 'hokage_idle' },
+      scale: 2.0, portrait: 'hokage', color: '#e8c060',
+      quote: '只要我还站在这里，火之意志就不会熄灭。',
     },
     kisame: {
       key: 'kisame', name: '干柿鬼鲛', title: '晓 · 雾隐的怪鱼', role: '重装', isBoss: false,
@@ -1210,6 +1262,69 @@
          → 手鞠勘九郎白烟入场 → 砂隐三人瞬身消失 → 本章结束 */
       script: 'ch4_finals',
     },
+    {
+      id: 5, numeral: '第五章', name: '木叶崩溃 · 前篇', subtitle: '砂隐追击 · 森林决战', difficulty: 5,
+      desc: '会场大乱，佐助孤身追击带走我爱罗的砂隐三人；志乃、鸣人与小樱相继赶到，森林中的追击战就此展开。',
+      objective: '森林追击：佐助与志乃迎战勘九郎、手鞠',
+      bossName: '我爱罗·尾兽化',
+      /* 森林追击 12×9：G 草地 / F 森林（无水域，便于三场连续战斗与演出走位） */
+      map: [
+        'F G G G G G G G G G G F',
+        'F G G G G F F G G G G F',
+        'G G F G G G G G F G G G',
+        'G G G G G G G G G G F G',
+        'G F G G G G G G G G G G',
+        'G G G G G G G G G G G G',
+        'G G F G G G G G G F G G',
+        'F G G G G F F G G G G F',
+        'F G G G G G G G G G G F',
+      ],
+      /* 第一战：佐助 VS 勘九郎 & 手鞠；志乃在列表内供章节卡展示/模拟，实际战斗开场由 initStory 暂时移出，战斗开始后脚本再加入 */
+      heroes: [{ key: 'sasuke', x: 2, y: 5 }, { key: 'shino', x: 4, y: 6 }],
+      enemies: [{ key: 'kankuro', x: 8, y: 3 }, { key: 'temari', x: 9, y: 5 }],
+      heroBonus: {},
+      skins: { sasuke: 'black' },
+      storyTier: 5,
+      /* 鸣人暂不开放螺旋丸奥义（延续第三/四章剧情限制；多重影分身升级位保留） */
+      heroSkills: { naruto: ['n_basic', 'n_clone', 'n_clone_multi', 'n_combo'] },
+      bgm: 'bgm_battle', theme: 'death_forest', intro: 'ch5a_pre', outro: 'ch5a_after',
+      preBg: 'scene_konoha_crush', postBg: 'scene_rooftop_duel',
+      props: [],
+      /* 第五章前篇剧情脚本（battle.js 内由 scriptId 'ch5a_forest' 驱动）：
+         章前舞台：会场骚乱 → 卡卡西让鸣人/小樱支援 → 森林追上勘九郎手鞠
+         第一战 佐助+志乃 VS 勘九郎+手鞠 → 断后/瞬身/帕克对话
+         → 第二战 佐助 VS 半尾兽化我爱罗（剧情必败）→ 小樱治疗满血
+         → 最终战 鸣人+小樱+佐助 VS 半尾兽化我爱罗+2 砂分身
+         → 假寐之术 / 鸣人瞬移一拳揍醒 / 我爱罗被感化 → 章后转屋顶大蛇丸 */
+      script: 'ch5a_forest',
+    },
+    {
+      id: 6, numeral: '第六章', name: '木叶崩溃 · 后篇', subtitle: '火之意志 · 屋顶决战', difficulty: 5,
+      desc: '屋顶之上，紫色结界将三代目火影与大蛇丸困于其中，师徒二人的最后一战就此展开。',
+      objective: '屋顶决战：操控三代目火影迎战大蛇丸',
+      /* 屋顶决战 12×9：外圈 R 为紫色结界屏障（不可通行），内侧 S 为火影大楼屋顶瓦面 */
+      map: [
+        'R R R R R R R R R R R R',
+        'R S S S S S S S S S S R',
+        'R S S S S S S S S S S R',
+        'R S S S S S S S S S S R',
+        'R S S S S S S S S S S R',
+        'R S S S S S S S S S S R',
+        'R S S S S S S S S S S R',
+        'R S S S S S S S S S S R',
+        'R R R R R R R R R R R R',
+      ],
+      heroes: [{ key: 'hokage', x: 4, y: 5 }],
+      enemies: [{ key: 'orochimaru', x: 7, y: 5 }],
+      heroBonus: {},
+      bgm: 'bgm_boss', theme: 'rooftop', intro: 'ch5_pre', outro: 'ch5_after',
+      preBg: 'scene_rooftop_duel', postBg: 'scene_rooftop_duel',
+      props: [],
+      /* 第六章（原第五章）剧情脚本（battle.js 内由 scriptId 'ch5_rooftop' 驱动）：
+         玩家操控三代目火影在屋顶结界内与大蛇丸单挑；大蛇丸半血触发师徒对话；
+         击败（压至 1 血）后进入「尸鬼封尽」收尾演出 → 结界消散 → 章后对话 → 结局 */
+      script: 'ch5_rooftop',
+    },
   ];
 
   /* ============================ CAST / CUTINS ============================ */
@@ -1236,6 +1351,7 @@
     lee: { name: '李洛克', title: '木叶的苍蓝猛兽', portrait: 'lee', color: '#8fe08a', side: 'left' },
     karasu: { name: '傀儡·乌鸦', title: '勘九郎的乌鸦傀儡', portrait: 'karasu', color: '#c8a8d8', side: 'right' },
     hokage: { name: '猿飞日斩', title: '三代目火影', portrait: 'hokage', color: '#e8c060', side: 'left' },
+    pakkun: { name: '帕克', title: '旗木卡卡西的忍犬', portrait: 'pakkun', color: '#d8a878', side: 'left' },
     ibiki: { name: '森乃伊比喜', title: '第一场主考官', portrait: 'ibiki', color: '#b8b0d8', side: 'right' },
     anko: { name: '御手洗红豆', title: '死亡森林主考官', portrait: 'anko', color: '#d8a0c0', side: 'right' },
     genma: { name: '不知火玄间', title: '预选赛协考官', portrait: 'genma', color: '#a8c8b8', side: 'right' },
@@ -1361,6 +1477,17 @@
       { who: 'kakashi', text: '……看来，是时候让你们参加中忍考试了。回去以后，我会向火影大人推荐你们。' },
       { who: 'narrator', text: '波之国的战斗落下了帷幕。而在木叶的方向，中忍考试的战鼓即将擂响——' },
       { who: 'narrator', text: '【第一章 完 · 中忍考试篇 待续】' },
+    ],
+    /* ---------- 第二章 · 中忍考试第一场 笔试（章前引入剧情） ---------- */
+    exam_pre: [
+      { who: 'narrator', bg: 'scene_written_exam', text: '中忍考试第一场——笔试。考场设在木叶忍者学校的一间教室里，夕阳透过窗棂洒在一张张课桌上。' },
+      { who: 'narrator', bg: 'scene_written_exam', text: '应试的忍者们陆续落座。讲台前，脸上带着狰狞伤疤的特别上忍——森乃伊比喜，缓缓扫视全场。' },
+      { who: 'ibiki', bg: 'scene_written_exam', text: '规则很简单。不许作弊——被我们发现作弊五次，立刻取消考试资格。' },
+      { who: 'ibiki', bg: 'scene_written_exam', text: '不过，答不出来也没关系。真正决定去留的，是最后那道「第十题」。……那么，笔试现在开始。' },
+      { who: 'naruto', bg: 'scene_written_exam', text: '嘿嘿，笔试而已！……等等，这都是些什么怪题啊！？' },
+      { who: 'sasuke', bg: 'scene_written_exam', text: '哼，这些题根本不是靠学过的知识能答出来的——只能想办法把答案弄到手。' },
+      { who: 'sakura', bg: 'scene_written_exam', text: '大家小心！只要偷看的时候别被监考发现，就能从别的考生那里得到答案……！' },
+      { who: 'narrator', bg: 'scene_written_exam', text: '（先跟着引导熟悉一下笔试的操作吧，引导阶段不会开始计时。）' },
     ],
     /* ---------- 第二章 · 死亡森林 ---------- */
     ch2_pre: [
@@ -1685,20 +1812,152 @@
       { who: 'gaara', text: '……对不起……对不起……' },
       { who: 'narrator', text: '三人对视一眼，齐声结印。又一阵烟雾散开，砂隐三人已从会场中消失了。' },
     ],
+    /* ---------- 第五章 · 木叶崩溃 前篇（森林追击） ---------- */
+    ch5a_pre: [
+      { who: 'narrator', bg: 'scene_konoha_crush', text: '中忍考试会场四周烟尘四起，音忍与砂隐的袭击让原本的决赛彻底陷入混乱。' },
+      { who: 'sakura', bg: 'scene_konoha_crush', text: '佐助君！你的伤还没好，别乱来！' },
+      { who: 'sasuke_black', bg: 'scene_konoha_crush', text: '……我爱罗要逃了。那家伙……我必须亲自追上去。' },
+      { who: 'naruto', bg: 'scene_konoha_crush', text: '佐助！等等，一个人去太危险了！' },
+      { who: 'kakashi', bg: 'scene_konoha_crush', text: '鸣人、小樱，快去支援佐助！这里交给我和其他上忍处理！' },
+      { who: 'naruto', bg: 'scene_konoha_crush', text: '明白！佐助，等着我们！' },
+      { who: 'sakura', bg: 'scene_konoha_crush', text: '我们也走，鸣人！' },
+      { who: 'narrator', bg: 'scene_death_forest', text: '森林深处，佐助终于追上了带着我爱罗撤离的砂隐三人。' },
+      { who: 'temari', bg: 'scene_death_forest', text: '这家伙怎么阴魂不散……我爱罗已经撑不住了，不能在这里被他拖住！' },
+      { who: 'kankuro', bg: 'scene_death_forest', text: '喂喂，刚才那一下还没让你长记性吗？想追我爱罗，先过我们这一关！' },
+      { who: 'sasuke_black', bg: 'scene_death_forest', text: '把「舞之砂」我爱罗交出来。否则，就在这里把你们全部击倒。' },
+      { who: 'temari', bg: 'scene_death_forest', text: '哼，口气倒不小……那就在这儿解决你！' },
+      { who: 'kankuro', bg: 'scene_death_forest', text: '上吧，手鞠！' },
+      { who: 'narrator', bg: 'scene_death_forest', text: '佐助独自迎上勘九郎与手鞠——就在战斗一触即发之际，一道身影悄然掠入林间。' },
+    ],
+    ch5a_shino: [
+      { who: 'sasuke_black', text: '油女志乃……？你怎么会在这里。' },
+      { who: 'shino', text: '我从会场一路跟着你过来的。准确地说，更早之前，我就在你身上放了一只雌虫，用来追踪你的位置。' },
+      { who: 'sasuke_black', text: '……原来如此。你倒是一点都没变，做事还是这么滴水不漏。' },
+      { who: 'shino', text: '我原本的中忍考试对手，就是那边的勘九郎。既然在这里遇上了，就由我来对付他。' },
+      { who: 'sasuke_black', text: '哼……那就并肩作战吧。' },
+      { who: 'narrator', text: '志乃肩头的寄坏虫嗡嗡盘旋，与佐助并肩挡在砂隐两人面前——战斗正式开始！' },
+    ],
+    ch5a_after_fight1: [
+      { who: 'kankuro', text: '手鞠！带着我爱罗先走！这里我来断后！' },
+      { who: 'temari', text: '可是你一个人……！' },
+      { who: 'kankuro', text: '别废话，快走！要是让木叶的人追上我爱罗，我们的计划就全完了！' },
+      { who: 'shino', text: '佐助，这里交给我。你去追我爱罗吧。' },
+      { who: 'sasuke_black', text: '你一个人没关系吗？' },
+      { who: 'shino', text: '我原本的中忍考试对手就是他。而且——十分钟之后，我就会去支援你。' },
+      { who: 'sasuke_black', text: '十分钟？到那时候，我早就结束战斗了。' },
+      { who: 'kankuro', text: '……哼，油女志乃吗？正好，把上次没打完的账，在这里一起算清楚。' },
+      { who: 'shino', text: '……正合我意。' },
+      { who: 'narrator', text: '佐助与手鞠同时瞬身离开战场，只留下志乃与勘九郎在战场中央对峙。' },
+    ],
+    ch5a_pakkun: [
+      { who: 'narrator', bg: 'scene_death_forest', text: '与此同时，另一边的密林间，鸣人和小樱正朝着佐助的方向拼命追赶。' },
+      { who: 'naruto', bg: 'scene_death_forest', text: '帕克！怎么样了？佐助的气味还追得到吗？' },
+      { who: 'pakkun', bg: 'scene_death_forest', text: '嗯……佐助的气味还很清晰。不过，空气里还混着另一股味道。' },
+      { who: 'pakkun', bg: 'scene_death_forest', text: '那股味道很危险，简直不像是人类。而且，越来越浓了。' },
+      { who: 'sakura', bg: 'scene_death_forest', text: '不像是人类……难道是我爱罗！？' },
+      { who: 'naruto', bg: 'scene_death_forest', text: '（心声）佐助……！你可千万别出事啊！' },
+      { who: 'narrator', bg: 'scene_death_forest', text: '鸣人听到帕克的话，不由得在心里暗自为佐助捏了一把汗。' },
+    ],
+    ch5a_fight2_pre: [
+      { who: 'narrator', text: '林间空地，佐助终于追上了带着我爱罗的手鞠。' },
+      { who: 'temari', text: '你果然还是追来了……阴魂不散的小鬼！' },
+      { who: 'narrator', text: '靠在树旁的我爱罗缓缓睁开双眼，半张脸已被砂铠覆盖，周身溢出狂乱的查克拉。' },
+      { who: 'gaara', text: '……我爱罗……还活着……我还要……证明自己的存在……' },
+      { who: 'temari', text: '爱罗，够了！你现在的身体不能再战斗了，先跟姐姐离开这里！' },
+      { who: 'gaara', text: '……别碰我。' },
+      { who: 'narrator', text: '我爱罗抬手一挥，狂乱的砂浪将手鞠狠狠掀飞，重重撞在林间的树干上。' },
+      { who: 'temari', text: '咳啊——！爱罗……！' },
+      { who: 'gaara', text: '宇智波佐助……我要在这里，把你彻底碾碎！' },
+      { who: 'sasuke_black', text: '……正合我意。' },
+    ],
+    ch5a_rescue: [
+      { who: 'narrator', bg: 'scene_death_forest', text: '就在佐助即将被狂乱的砂砾吞没时，两道身影冲进了林间。' },
+      { who: 'naruto', bg: 'scene_death_forest', text: '佐助——！！' },
+      { who: 'sakura', bg: 'scene_death_forest', text: '佐助君！撑住，我马上为你治疗！' },
+      { who: 'narrator', bg: 'scene_death_forest', text: '小樱跪在佐助身旁，双手泛起绿色的医疗查克拉，掌仙术的光芒缓缓包裹住他的伤口。' },
+      { who: 'sakura', bg: 'scene_death_forest', text: '……伤口已经止血了，查克拉也恢复到了满状态。可是我爱罗的查克拉……比之前还要可怕。' },
+      { who: 'sasuke_black', bg: 'scene_death_forest', text: '……鸣人，小樱。小心点，这家伙已经完全失去理智了。' },
+      { who: 'naruto', bg: 'scene_death_forest', text: '交给我们吧，佐助！这次我们一起上！' },
+      { who: 'gaara', bg: 'scene_death_forest', text: '……宇智波佐助……漩涡鸣人……把你们全都……杀掉……' },
+      { who: 'narrator', bg: 'scene_death_forest', text: '小樱、鸣人、佐助 VS 我爱罗——第七班，再度集结！' },
+    ],
+    ch5a_gaara_seal: [
+      { who: 'narrator', text: '砂暴暂时平息，我爱罗双手结印，脚下的土地开始剧烈震颤。' },
+      { who: 'gaara', text: '「假寐之术」……只要召唤出守鹤本体，你们就……' },
+      { who: 'narrator', text: '沙土翻涌，一只巨大的砂之兽爪即将破土而出——' },
+      { who: 'naruto', text: '别想得逞！' },
+    ],
+    ch5a_gaara_wake: [
+      { who: 'narrator', text: '鸣人的身影一闪，瞬移到我爱罗身前，一拳狠狠揍在他脸上！' },
+      { who: 'naruto', text: '——喂！醒醒吧，我爱罗！' },
+      { who: 'gaara', text: '呃……！漩涡鸣人……你为什么……' },
+      { who: 'naruto', text: '我啊，以前也是孤零零的一个人！总觉得只有自己最不幸，整天只会发脾气……是同伴把我从那种地方拉了出来！' },
+      { who: 'naruto', text: '因为我也曾经像你一样孤独啊！但是，现在我有佐助、有小樱、有卡卡西老师……还有为了守护他们而战的理由！' },
+      { who: 'naruto', text: '所以，别再只想着用杀戮证明自己的存在了！你也能找到属于自己的羁绊！' },
+      { who: 'narrator', text: '一拳落下，我爱罗眼中的狂乱渐渐褪去，覆盖半脸的砂铠簌簌剥落。' },
+      { who: 'gaara', text: '……对不起……对不起……我好像……终于明白了。' },
+      { who: 'narrator', text: '守鹤的咆哮渐渐沉寂，林间的风带走了最后一丝狂乱的查克拉。' },
+    ],
+    ch5a_after: [
+      { who: 'narrator', bg: 'scene_death_forest', text: '我爱罗被鸣人一拳揍醒，砂隐的暴走终于停息。勘九郎与手鞠带着我爱罗撤离了森林。' },
+      { who: 'narrator', bg: 'scene_rooftop_duel', text: '与此同时，木叶会场屋顶之上——紫色的结界将师徒二人笼罩其中。' },
+      { who: 'narrator', bg: 'scene_rooftop_duel', text: '大蛇丸望着摘下斗笠的猿飞日斩，嘴角勾起一抹冷笑。' },
+      { who: 'orochimaru', bg: 'scene_rooftop_duel', text: '「好久不见，猿飞老师……」' },
+      { who: 'narrator', bg: 'scene_rooftop_duel', text: '【第五章 完 · 下一章「木叶崩溃 · 后篇」】' },
+    ],
     ch4_after: [
       { who: 'narrator', bg: 'scene_konoha_crush', text: '会场陷入一片混战，紫色的结界将三代火影困在屋顶之上。' },
       { who: 'narrator', bg: 'scene_konoha_crush', text: '宇智波佐助望着砂隐三人消失的方向，写轮眼里映着远处冲天的烟尘。' },
       { who: 'sasuke_black', bg: 'scene_konoha_crush', text: '……大蛇丸……音忍与砂忍的袭击。这一切，都还远没有结束。' },
       { who: 'narrator', bg: 'scene_konoha_crush', text: '中忍考试正式赛，就这样在战火中被迫中止。少年们的下一场战斗，才刚刚开始。' },
-      { who: 'narrator', bg: 'scene_konoha_crush', text: '【第四章 完 · 木叶崩溃篇 待续】' },
+      { who: 'narrator', bg: 'scene_konoha_crush', text: '【第四章 完 · 下一章「木叶崩溃 · 前篇」】' },
+    ],
+    /* ---------- 第五章 · 木叶崩溃（屋顶决战） ---------- */
+    ch5_pre: [
+      { who: 'narrator', bg: 'scene_rooftop_duel', text: '屋顶之上，紫色的结界如巨蛋般笼罩四野，将师徒二人与外界彻底隔绝。' },
+      { who: 'hokage', bg: 'scene_rooftop_duel', text: '大蛇丸……你终究还是走上了这条路。' },
+      { who: 'orochimaru', bg: 'scene_rooftop_duel', text: '呵呵呵……多年不见，老师还是这么爱讲大道理。木叶的和平已经让你老态龙钟了，这个村子，该由我来重新定义。' },
+      { who: 'hokage', bg: 'scene_rooftop_duel', text: '只要我还站在这里，就不会让你再伤害村子的任何一个人。火之意志，可不是你这种人能折断的。' },
+      { who: 'orochimaru', bg: 'scene_rooftop_duel', text: '那就让我看看——老师，你还能燃烧到几时！' },
+      { who: 'narrator', bg: 'scene_rooftop_duel', text: '结界之内，师徒二人摆开架势。屋顶决战，一触即发。' },
+    ],
+    ch5_mid: [
+      { who: 'orochimaru', text: '咳……不愧是我的老师。不过，你的查克拉还能撑多久？' },
+      { who: 'hokage', text: '……足够了。为了木叶，老夫这条命，又算得了什么。' },
+      { who: 'hokage', text: '接招吧，大蛇丸！' },
+    ],
+    ch5_fuujin: [
+      { who: 'narrator', text: '大蛇丸的身体终于支撑不住，单膝跪倒在瓦砾之上。' },
+      { who: 'orochimaru', text: '咳……老师……你赢了。不过，凭你现在的身体，也撑不了多久了吧……' },
+      { who: 'hokage', text: '……不能再让你为所欲为了。老夫会用这最后的查克拉——把你彻底封印！' },
+      { who: 'orochimaru', text: '老师！你要做什么——！' },
+      { who: 'narrator', text: '猿飞日斩双手结印——「尸鬼封尽」！紫色的咒印在屋顶展开，死神之手从封印中探出。' },
+      { who: 'narrator', text: '冰冷的鬼手死死抓住大蛇丸的双臂，将他体内的灵魂一点点拖向黑暗。' },
+      { who: 'orochimaru', text: '呃啊啊啊——猿飞老师……！' },
+      { who: 'hokage', text: '你的双手……连同你追求的忍术，都一起留在这里吧……！' },
+      { who: 'narrator', text: '大蛇丸的双手被彻底封印，秽土转生连同他的野心一起坠入封印的深渊。' },
+      { who: 'narrator', text: '紫色的结界渐渐消散。三代目火影耗尽最后一丝查克拉，缓缓跪倒在屋顶。' },
+      { who: 'hokage', text: '木叶的……年轻人们。村子今后，就交给你们了……火之意志，决不会熄灭……' },
+      { who: 'narrator', text: '猿飞日斩缓缓闭上了眼睛。屋顶的风掠过，带走了最后的余温。' },
+    ],
+    ch5_after: [
+      { who: 'narrator', bg: 'scene_rooftop_duel', text: '紫色的结界化作光点消散，夕阳重新照在木叶的屋瓦上。' },
+      { who: 'narrator', bg: 'scene_rooftop_duel', text: '当卡卡西带着鸣人他们冲破残余的音忍防线赶到屋顶时，只看到三代目火影安详的侧脸。' },
+      { who: 'naruto', bg: 'scene_rooftop_duel', text: '三代爷爷——！你醒醒啊！你不是说好要看着我当上火影的吗！' },
+      { who: 'sakura', bg: 'scene_rooftop_duel', text: '……鸣人，火影大人的查克拉，已经……' },
+      { who: 'kakashi', bg: 'scene_rooftop_duel', text: '……他用最后的生命，封印了大蛇丸的双手，也守住了木叶。' },
+      { who: 'kakashi', bg: 'scene_rooftop_duel', text: '大蛇丸已经逃走了，音忍与砂隐的攻势也暂时退去。可村子，还需要我们。' },
+      { who: 'naruto', bg: 'scene_rooftop_duel', text: '……我明白了。三代爷爷，我发誓——我一定会成为火影，守护这个村子，守护大家！' },
+      { who: 'narrator', bg: 'scene_rooftop_duel', text: '紫色的结界彻底碎裂。木叶虽然满目疮痍，火之意志却在年轻一代心中继续燃烧。' },
+      { who: 'narrator', bg: 'scene_rooftop_duel', text: '忍界战棋 · 木叶崩溃篇 完。新的篇章，即将开始——' },
     ],
   };
 
   const ENDING_TEXT = [
-    '中忍考试正式赛在战火中被迫中止。砂隐三人消失于烟尘，我爱罗那半尾兽化的身躯与最后一声“对不起”，仍留在佐助眼中。',
-    '大蛇丸的木叶崩溃计划正式发动，紫色结界笼罩屋顶，三代火影独自面对昔日的弟子。',
-    '鸣人、鹿丸、佐助……少年们在各自的战场上，第一次直面忍界的残酷。',
-    '木叶的下一场战斗，才刚刚开始。',
+    '木叶崩溃篇 · 终。三代目火影猿飞日斩以生命为代价，封印了大蛇丸的双手；木叶虽满目疮痍，火之意志却从未熄灭。',
+    '大蛇丸逃入密林，音忍与砂隐的攻势暂退；佐助颈上的咒印与晓的阴影，仍在暗处蠢蠢欲动。',
+    '鸣人、樱、鹿丸、宁次、小李……少年们擦干眼泪，接过了前辈手中的火之焰。',
+    '火之意志，生生不息。新的战斗，即将开始。',
   ];
 
   /* ---------------- 角色皮肤（只替换动作贴图，技能与数值不变；键为原动作条名） ----------------

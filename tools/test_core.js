@@ -3,6 +3,15 @@ const path = require('path');
 const data = require(path.join(__dirname, '..', 'js', 'data.js'));
 const Core = require(path.join(__dirname, '..', 'js', 'core.js'));
 
+/* 2026-12-24 维护性重构：剧情脚本已拆到 js/story_scripts.js，测试读取两份源码合并检查 */
+function readBattleScript() {
+  const fs = require('fs'), path = require('path');
+  return fs.readFileSync(path.join(__dirname, '..', 'js', 'battle.js'), 'utf8')
+    + String.fromCharCode(10) + '/* ---- js/story_scripts.js ---- */' + String.fromCharCode(10)
+    + fs.readFileSync(path.join(__dirname, '..', 'js', 'story_scripts.js'), 'utf8');
+}
+
+
 function dispelOrphanClones(state, log) {
   for (const c of state.units) {
     if (!c.alive || !c.isClone) continue;
@@ -1965,7 +1974,7 @@ function runCh1StoryTests() {
   const assert = (cond, msg) => { if (!cond) throw new Error('CH1 STORY TEST FAIL: ' + msg); };
   const SK = data.SKILLS, U = data.UNIT_DEFS, D = data.DIALOGUES;
   // 1) 章节结构：第一章（波之国）+ 第四章（死亡森林）+ 第五章（预选赛）；剧本与对话齐全
-  assert(data.CHAPTERS.length === 4 && data.CHAPTERS.map(c => c.id).join(',') === '1,2,3,4' && data.CHAPTERS[0].id === 1, 'chapters = ch1 + ch2 + ch3 + ch4');
+  assert(data.CHAPTERS.length === 6 && data.CHAPTERS.map(c => c.id).join(',') === '1,2,3,4,5,6' && data.CHAPTERS[0].id === 1, 'chapters = ch1 + ch2 + ch3 + ch4 + ch5(前篇) + ch6(后篇)');
   const ch = data.CHAPTERS[0];
   assert(ch.script === 'ch1_ambush' && ch.tutorial && ch.tutorial.steps.map(s => s.id).join(',') === 'select,move,attack', 'ch1 script + 3 tutorial steps');
   assert(ch.heroes.map(h => h.key).join(',') === 'naruto,sasuke,sakura', 'ch1 starts with trio only (kakashi joins mid-battle)');
@@ -3147,7 +3156,7 @@ function runUserAlignedStripTests() {
     assert(Z.anchors.map(a => a[0]).join(',') === exp.join(','), k + ' torso x anchors: ' + Z.anchors.map(a => a[0]).join(','));
     assert(zabuzaMeta.includes('"' + k + '"') && zabuzaMeta.includes('"anchors"'), 'assetmeta keeps anchors for ' + k);
   }
-  const battleAnchorSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'battle.js'), 'utf8');
+  const battleAnchorSrc = readBattleScript();
   assert(battleAnchorSrc.includes('meta.anchors') && (battleAnchorSrc.match(/meta\.anchors/g) || []).length >= 2, 'drawUnitSprite & drawDeaths use per-frame anchors');
   const prepSrc = fs.readFileSync(path.join(__dirname, '..', 'tools', 'prepare_assets.py'), 'utf8');
   assert(prepSrc.includes('TORSO_CENTER_STRIPS') && prepSrc.includes('torso_center_x'), 'prepare_assets keeps Zabuza torso-center anchors');
@@ -3187,7 +3196,7 @@ function runUserAlignedStripTests() {
     assert(meta.includes('"' + k + '"'), 'assetmeta has ' + k);
   }
   assert(meta.includes('"sasuke_dash_kick"') && meta.includes('"sasuke_flip_kick"'), 'old dash_kick/flip_kick kept for 体术连段 performShishi');
-  const battleLionSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'battle.js'), 'utf8');
+  const battleLionSrc = readBattleScript();
   const lionMethod = battleLionSrc.slice(battleLionSrc.indexOf('async performLionCombo'), battleLionSrc.indexOf('async performShishi'));
   assert(lionMethod.includes("'sasuke_lion1'") && lionMethod.includes("'sasuke_lion2'") && lionMethod.includes("'sasuke_lion3'"), 'performLionCombo uses three Skill rows');
   assert(lionMethod.indexOf("'sasuke_lion1'") < lionMethod.indexOf("'sasuke_lion2'") && lionMethod.indexOf("'sasuke_lion2'") < lionMethod.indexOf("'sasuke_lion3'"), 'lion combo order row1 -> row2 -> row3');
@@ -3272,7 +3281,7 @@ function runUserAlignedStripTests() {
   assert(cutinFiles.length >= 25 && badCut.length === 0, 'all cutin PNGs unified to 720x420, bad: ' + badCut.join(','));
   const cutBuildSrc = fs.readFileSync(path.join(__dirname, '..', 'work', 'build_cutin_unified_assets.py'), 'utf8');
   assert(cutBuildSrc.includes('SPEC_W, SPEC_H = 720, 420') && cutBuildSrc.includes('max(SPEC_W / cw, SPEC_H / ch)'), 'cutin builder uses cover fit preserving aspect ratio into 720x420');
-  const drawCutSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'battle.js'), 'utf8');
+  const drawCutSrc = readBattleScript();
   const drawCutSeg = drawCutSrc.slice(drawCutSrc.indexOf('drawCutin(ctx, now) {'), drawCutSrc.indexOf('drawToast(ctx, now) {'));
   assert(drawCutSeg.includes('drawImage(cimg, Math.round(ix), Math.round(iy), 720, 420)') && !drawCutSeg.includes('infoW'), 'drawCutin draws all cutins in one unified 720x420 frame (no per-id width)');
   assert(drawCutSeg.includes('const ix = 470 + (1 - swipeIn) * 260 - swipeOut * 200;') && drawCutSeg.includes('const iy = bandY - 180;'), 'unified cutin frame position');
@@ -3355,7 +3364,7 @@ function runMultiCloneTests() {
   const midSasuke = Core.makeUnit(U.sasuke, 'ally', 3, 4, {}, '');
   Core.applyChapterSkills(midSasuke, ch3Unlocked, true);
   assert(midSasuke.skills.join(',') === 's_basic,s_lion', 'mid-chapter added sasuke gets story-tier lion dance swap');
-  const battleSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'battle.js'), 'utf8');
+  const battleSrc = readBattleScript();
   assert(/Core\.applyChapterSkills\(u, this\.chapter, team === 'ally'\)/.test(battleSrc),
     'Battle.addUnit applies chapter skill swaps to re-entering units');
 
@@ -3380,7 +3389,7 @@ function runCh4Tests() {
   const readJson = (p) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', p), 'utf8'));
   const CH = data.CHAPTERS, SK = data.SKILLS, U = data.UNIT_DEFS;
   const ch4 = CH.find(c => c.id === 4);
-  assert(CH.length === 4 && ch4 && ch4.numeral === '第四章' && ch4.name === '正式赛', 'chapter 4 正式赛 defined');
+  assert(CH.length >= 4 && ch4 && ch4.numeral === '第四章' && ch4.name === '正式赛', 'chapter 4 正式赛 defined');
   assert(ch4.script === 'ch4_finals' && ch4.intro === 'ch4_pre' && ch4.outro === 'ch4_after' && ch4.theme === 'prelim', 'ch4 script/intro/outro/theme');
   assert(ch4.map.length === 12 && ch4.map.every(r => r.replace(/\s+/g, '').length === 16), 'ch4 map 16x12 arena reused');
   assert(ch4.storyTier === 4 && ch4.heroSkillSwaps && ch4.heroSkillSwaps.sasuke.s_shishi === 's_lion', 'ch4 storyTier & lion swap');
@@ -3421,7 +3430,7 @@ function runCh4Tests() {
   const stSkin = Core.createBattle({ id: 991, isPractice: true, map: map9, heroes: [{ key: 'sasuke', x: 3, y: 4 }], enemies: [], heroBonus: {}, skins: { sasuke: 'black' } }, U);
   const uSk = stSkin.units.find(u => u.key === 'sasuke');
   assert(uSk.skin === 'black' && uSk.skinPortrait === 'sasuke_black' && uSk.skinAvatar === 'sasuke_black', 'applySkin exposes skinPortrait/skinAvatar');
-  const battleSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'battle.js'), 'utf8');
+  const battleSrc = readBattleScript();
   assert(battleSrc.includes('u.skinPortrait || u.portrait || u.key') && battleSrc.includes('u.skinAvatar || u.portrait || u.key'), 'battle HUD uses skin portrait/avatar');
   // Gaara sand ball strips
   const ballSpec = {
@@ -3485,7 +3494,7 @@ function runCh4Tests() {
   for (const m of ['nextCh4Event()', 'storyCh4Clear(', 'storyCh4StartFight(', 'storyCh4ShikaSurrender()', 'storyCh4GaaraBall()', 'storyCh4BallStrike()', 'storyCh4ChidoriRelease()', 'performGaaraBallStrike(', 'ch4GuardDamage(', 'ch4AfterDamage(', 'restartCh4Fight(']) {
     assert(battleSrc.includes(m), 'battle.js has ch4 method ' + m);
   }
-  assert(battleSrc.includes("if (sc.id === 'ch4_finals') return this.nextCh4Event();") && battleSrc.includes("ev === 'ch4GaaraBall'") && battleSrc.includes("ev === 'ch4ChidoriRelease'"), 'ch4 events wired in nextStoryEvent/runStory');
+  assert(battleSrc.includes("if (sc.id === 'ch4_finals') return this.nextCh4Event();") && battleSrc.includes("ch4GaaraBall: 'storyCh4GaaraBall'") && battleSrc.includes("ch4ChidoriRelease: 'storyCh4ChidoriRelease'") && battleSrc.includes("await root.StoryScripts.invoke(this, ev)"), 'ch4 events wired via StoryScripts event registry');
   const gaaraBallSeg = battleSrc.slice(battleSrc.indexOf('async storyCh4GaaraBall()'), battleSrc.indexOf('async storyCh4BallStrike()'));
   assert(gaaraBallSeg.includes("name: 'gaara_ball_transform'") && gaaraBallSeg.includes("idle: 'gaara_ball_idle'") && gaaraBallSeg.includes("attack: 'gaara_ball_attack'") && gaaraBallSeg.includes('g.sandBall = true') && gaaraBallSeg.includes('g.move = 0'), 'storyCh4GaaraBall uses transform/idle/attack strips & sets sandBall/move0');
   assert(gaaraBallSeg.includes("DIALOGUES.ch4_ball_enter") && gaaraBallSeg.includes("delete s.cooldowns[k]"), 'ball enter dialogue + chakra/cooldown reset for chidori hint');
@@ -3584,6 +3593,266 @@ function runHelpScrollTests() {
   console.log('help scroll tests passed');
 }
 
+/* 技能无角色语音：移除 sfx_water 等语音素材，水遁改用 WebAudio 合成音效 */
+function runNoVoiceAudioTests() {
+  const assert = (cond, msg) => { if (!cond) throw new Error('VOICE REMOVED TEST FAIL: ' + msg); };
+  const fs = require('fs');
+  const dataSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'data.js'), 'utf8');
+  const battleSrc = readBattleScript();
+  const audioSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'audio.js'), 'utf8');
+  const mainSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'main.js'), 'utf8');
+  assert(!/sfx_water|sfx_edo|sfx_evil_laugh|sfx_shed/.test(dataSrc + battleSrc + mainSrc), 'no references to removed voice clips (sfx_water / sfx_edo / sfx_evil_laugh / sfx_shed)');
+  for (const fn of ['sfx_water.wav', 'sfx_edo.wav', 'sfx_evil_laugh.wav', 'sfx_shed.wav']) {
+    assert(!fs.existsSync(path.join(__dirname, '..', 'assets', 'sfx', fn)), fn + ' removed from assets/sfx');
+  }
+  assert(fs.existsSync(path.join(__dirname, '..', 'assets', 'sfx', 'bgm_battle.wav')) && fs.existsSync(path.join(__dirname, '..', 'assets', 'sfx', 'sfx_slam.wav')), 'bgm & non-voice slam sfx kept');
+  assert(audioSrc.includes("case 'synth_water':") && audioSrc.includes('水遁音效（WebAudio 合成'), 'audio.js has synthesized water SFX');
+  const SK = data.SKILLS;
+  for (const id of ['k_dragon', 'zabuza_dragon', 'zabuza_prison', 'zabuza_clone', 'kisame_water']) {
+    assert(SK[id].sound === 'synth_water', id + ' uses synth_water');
+  }
+  assert(SK.shikamaru_shadow.sound === 'synth_genjutsu' && SK.shikamaru_expand.sound === 'synth_genjutsu', 'shadow mimic/expand use synth_genjutsu');
+  const shadowSeg = battleSrc.slice(battleSrc.indexOf('async performShikamaruShadow'), battleSrc.indexOf('async performShikamaruExpand'));
+  const expandSeg = battleSrc.slice(battleSrc.indexOf('async performShikamaruExpand'), battleSrc.indexOf('async performShikamaruStitch'));
+  assert(shadowSeg.includes("AudioMan.play('synth_genjutsu', 0.3)") && expandSeg.includes("AudioMan.play('synth_genjutsu', 0.35)"), 'shadow mimic/expand mid-effect use synth_genjutsu (no water voice)');
+  assert(!/AudioMan\.play\('sfx_water'/.test(battleSrc), 'battle.js has no sfx_water AudioMan calls');
+  assert(mainSrc.includes('无角色语音'), 'credits note no character voices');
+  console.log('no-voice audio tests passed');
+}
+
+
+/* 中忍考试第一场「笔试」：第二章开头接入 + 棋盘课桌 DOM overlay（零新增人物素材） */
+function runExamIntegrationTests() {
+  const assert = (cond, msg) => { if (!cond) throw new Error('EXAM INTEGRATION TEST FAIL: ' + msg); };
+  const fs = require('fs');
+  const R = path.join(__dirname, '..');
+  const read = (p) => fs.readFileSync(path.join(R, p), 'utf8');
+  const examSrc = read('js/exam.js');
+  const mainSrc = read('js/main.js');
+  const assetsSrc = read('js/assets.js');
+  const audioSrc = read('js/audio.js');
+  const indexSrc = read('index.html');
+  const demo = read('work/exam_demo/board_play.html');
+  assert(indexSrc.includes('<script src="js/exam.js"></script>'), 'index.html loads js/exam.js');
+  assert(assetsSrc.includes("'kabuto', 'kabuto_zhan'"), 'assets.js manifest includes kabuto_zhan');
+  const png = fs.readFileSync(path.join(R, 'assets/img/units/kabuto_zhan.png'));
+  assert(png.readUInt32BE(16) === 26 && png.readUInt32BE(20) === 67, 'kabuto_zhan.png cropped transparent margins only (26x67)');
+  assert(audioSrc.includes("case 'synth_tick'") && audioSrc.includes("case 'synth_tick_urgent'") && audioSrc.includes("case 'synth_timeup'") && audioSrc.includes("case 'synth_event'"), 'audio.js adds tick/timeup/event synth SFX');
+  // main.js flow
+  assert(mainSrc.includes("if (chapter.id === 2 && !opts.skipExam && root.Exam)") && mainSrc.includes('root.Exam.open({') && mainSrc.includes('onPass: () => { begin(); }') && mainSrc.includes('onExit: () => { this.goTitle(); }'), 'main.js opens Exam before Chapter 2 intro and wires onPass/onExit');
+  assert(mainSrc.includes('const intro = DIALOGUES.exam_pre;') && mainSrc.includes('this.playStory(intro, {') && mainSrc.includes("bg: 'scene_written_exam'") && mainSrc.includes('第二章 · 死亡森林 · 第一场 笔试'), 'main.js plays exam_pre story intro before opening exam');
+  assert(Array.isArray(data.DIALOGUES.exam_pre) && data.DIALOGUES.exam_pre.length >= 6 && data.DIALOGUES.exam_pre.some(l => l.who === 'ibiki' && /作弊/.test(l.text)) && data.DIALOGUES.exam_pre.some(l => l.who === 'naruto') && data.DIALOGUES.exam_pre.some(l => l.who === 'sasuke'), 'exam_pre canon intro dialogue (Ibiki rules + trio) registered');
+  assert(mainSrc.includes("if (this.scene === 'exam') return;") && mainSrc.includes("else if (this.scene === 'exam')"), 'main.js guards canvas input and draws exam scene');
+  assert(mainSrc.includes("if (root.Exam && root.Exam.isOpen && root.Exam.isOpen()) root.Exam.close();"), 'goTitle closes Exam overlay');
+  // gameplay rules
+  assert(examSrc.includes('const QUESTION_TIME = 10;') && examSrc.includes('const STUDY_USES = 3;') && examSrc.includes('studyLeft: 3'), '10s per-question timer + Sakura study 3-use limit');
+  assert(examSrc.includes("const EXAM_EVENTS = [") && ['hinata', 'kabuto', 'kiba', 'shikamaru', 'choji', 'shino'].every(k => examSrc.includes("id: '" + k + "'")), 'random exam events (hinata/kabuto/kiba/shikamaru/choji/shino) registered');
+  assert(examSrc.includes('function selectOption(i)') && examSrc.includes('data-i='), 'options are clickable to choose own answer');
+  assert(examSrc.includes('state.wrong++') && examSrc.includes('state.correct++') && examSrc.includes('auto ? \'⏰ 时间到！自动交卷 · \' : \'\''), 'manual/timeout submit resolves correct/wrong/blank');
+  assert(examSrc.includes('kabuto_zhan.png') && examSrc.includes('qTimerChip') && examSrc.includes('eventBanner'), 'kabuto seat uses kabuto_zhan sprite + timer/event UI present');
+  assert(examSrc.includes('studyLeft') && examSrc.includes('次数用尽') && examSrc.includes('直接答对 · 剩 '), 'study uses displayed & exhausted state');
+  assert(examSrc.includes('timerPulse') && examSrc.includes('#examRoot #pressure') && examSrc.includes('tickpulse') && examSrc.includes("AudioMan.play(urgent ? 'synth_tick_urgent' : 'synth_tick'"), 'countdown UI + pressure visuals + per-second ticking');
+  // v3：鸣人「偷看」/ 佐助双条件 / Q8 题干 / 引导阶段
+  assert(examSrc.includes('btnNarutoPeek') && examSrc.includes('function isAdjacentKnower()') && examSrc.includes('瞄旁边考生的答案') && examSrc.includes('旁边：') && examSrc.includes('可偷看'), 'Naruto peek skill: adjacent knower hint + button');
+  assert(examSrc.includes('const NARUTO_ROW =') && examSrc.includes('state.gazeRow === NARUTO_ROW') && examSrc.includes('第 3 排被盯 · 不能偷看') && examSrc.includes('鸣人偷偷瞄了一圈'), 'Naruto peek gated by gaze not on Naruto row');
+  assert(examSrc.includes('const SASUKE_ROW =') && examSrc.includes('state.gazeRow === state.knower.row || state.gazeRow === SASUKE_ROW') && examSrc.includes('佐助正被盯着 · 会违纪'), 'Sasuke copy detected when knower OR Sasuke row is watched');
+  assert(examSrc.includes('画出「一尾守鹤」的完整封印术式（）。') && !examSrc.includes('共 64 笔'), 'Q8 stem uses empty （） and leaks no answer');
+  assert(examSrc.includes('const TUTORIAL_QUESTION =') && examSrc.includes('function beginTutorial()') && examSrc.includes("state.phase = 'tutorial'") && examSrc.includes('引导中 · 不计时') && examSrc.includes('tut-target') && examSrc.includes('function onTutNextClick()') && examSrc.includes('function onSubmitClick()'), 'guided tutorial phase: highlighted buttons + prompts + no timer');
+  const tutBlock = examSrc.slice(examSrc.indexOf('function beginTutorial()'), examSrc.indexOf('function finishTutorial()'));
+  assert(!tutBlock.includes('startQuestionTimer'), 'tutorial phase does not start question countdown');
+  assert(examSrc.includes('beginTutorial();') && examSrc.includes('finishTutorial()'), 'exam opens into tutorial and enters exam after completion');
+  assert(examSrc.includes("id=\"rExit\"") && examSrc.includes("rNext") && examSrc.includes("closeWith('pass')"), 'result overlay integrates pass/exit callbacks');
+  const rowsBlock = examSrc.slice(examSrc.indexOf('const ROWS = ['), examSrc.indexOf('];', examSrc.indexOf('const ROWS = [')));
+  assert(rowsBlock.includes("'kabuto'") && rowsBlock.includes("'sound_ninja'") && !rowsBlock.includes("'haku'"), 'exam rows: 白 replaced by 药师兜 (kabuto)');
+  // standalone demo stays in sync
+  assert(demo.includes("const QUESTION_TIME = 10;") && demo.includes('kabuto_zhan.png') && demo.includes('EXAM_EVENTS') && demo.includes('studyLeft') && demo.includes('#pressure'), 'board_play.html demo carries the same v2 features');
+  assert(demo.includes('btnNarutoPeek') && demo.includes('TUTORIAL_QUESTION') && demo.includes('tut-target') && demo.includes('画出「一尾守鹤」的完整封印术式（）。'), 'board_play.html demo synced with v3 (peek/tutorial/Q8)');
+  console.log('exam integration tests passed');
+}
+
+
+/* 第六章 · 木叶崩溃 后篇（屋顶决战）：三代火影单位/技能、屋顶章节、剧情对白、屋顶地图/场景素材 */
+function runCh5Tests() {
+  const assert = (cond, msg) => { if (!cond) throw new Error('CH5 TEST FAIL: ' + msg); };
+  const fs = require('fs');
+  const CH = data.CHAPTERS, SK = data.SKILLS, U = data.UNIT_DEFS, D = data.DIALOGUES;
+  const ch5 = CH.find(c => c.id === 6);
+  assert(ch5 && ch5.numeral === '第六章' && ch5.name === '木叶崩溃 · 后篇' && ch5.theme === 'rooftop' && ch5.script === 'ch5_rooftop', 'chapter 6 木叶崩溃 · 后篇 defined (rooftop theme, ch5_rooftop script)');
+  assert(ch5.intro === 'ch5_pre' && ch5.outro === 'ch5_after' && ch5.preBg === 'scene_rooftop_duel' && ch5.postBg === 'scene_rooftop_duel', 'ch5 intro/outro/backgrounds');
+  assert(ch5.map.length === 9 && ch5.map.every(r => r.replace(/\s+/g, '').length === 12), 'ch5 map 12x9');
+  assert(ch5.map[0].replace(/\s+/g, '') === 'RRRRRRRRRRRR' && ch5.map[8].replace(/\s+/g, '') === 'RRRRRRRRRRRR', 'ch5 rooftop outer border = purple barrier R');
+  assert(ch5.map[1].replace(/\s+/g, '') === 'RSSSSSSSSSSR' && ch5.map[4].replace(/\s+/g, '') === 'RSSSSSSSSSSR', 'ch5 rooftop interior = roof tiles S');
+  assert(ch5.heroes.length === 1 && ch5.heroes[0].key === 'hokage' && ch5.enemies.length === 1 && ch5.enemies[0].key === 'orochimaru', 'ch5 duel: hokage vs orochimaru');
+  const hk = U.hokage;
+  assert(hk && hk.name === '猿飞日斩' && hk.scale === 2.0 && hk.sprite.idle === 'hokage_idle' && hk.portrait === 'hokage', 'hokage unit def');
+  assert(hk.skills.join(',') === 'hokage_basic,hokage_fireball,hokage_wall,hokage_enma,hokage_ult', 'hokage 5 skills');
+  assert(SK.hokage_basic.special === undefined && SK.hokage_fireball.type === 'aoe' && SK.hokage_fireball.fx.id === 'fx_fireball', 'hokage basic + fireball');
+  assert(SK.hokage_wall.type === 'wall' && SK.hokage_wall.wallHp === 60 && SK.hokage_wall.wallSprite === 'fx_wall', 'hokage earth wall');
+  assert(SK.hokage_enma.power === 170 && SK.hokage_enma.knockback === 1, 'hokage enma strike');
+  assert(SK.hokage_ult.isUlt && SK.hokage_ult.power === 280 && SK.hokage_ult.special === 'shikiFujin' && SK.hokage_ult.ignoreDef === 0.5, 'hokage ult 尸鬼封尽');
+  // 真实 Core 校验：技能可解析、可筑墙、可释放
+  const map = []; for (let r = 0; r < 9; r++) map.push('S S S S S S S S S S S S');
+  const st = Core.createBattle({ id: 505, map, heroes: [{ key: 'hokage', x: 4, y: 4 }], enemies: [{ key: 'orochimaru', x: 6, y: 4 }], heroBonus: {} }, U);
+  const h = st.units.find(u => u.key === 'hokage'), o = st.units.find(u => u.key === 'orochimaru');
+  assert(h && o && h.skills.length === 5 && h.maxHp === hk.hp, 'hokage & orochimaru spawned');
+  const rBasic = Core.resolveSkill(st, h, SK.hokage_basic, o.x, o.y);
+  assert(rBasic.valid && rBasic.hits[0].unit === o, 'hokage basic resolves vs orochimaru');
+  const rFire = Core.resolveSkill(st, h, SK.hokage_fireball, 6, 4);
+  assert(rFire.valid && rFire.hits.some(x => x.unit === o), 'hokage fireball resolves aoe');
+  const rWall = Core.resolveSkill(st, h, SK.hokage_wall, 5, 4);
+  assert(rWall.valid && rWall.wallAt && rWall.wallAt.x === 5 && rWall.wallAt.y === 4, 'hokage earth wall resolves');
+  const rUlt = Core.resolveSkill(st, h, SK.hokage_ult, o.x, o.y);
+  assert(rUlt.valid && rUlt.hits[0].unit === o, 'hokage ult resolves vs orochimaru');
+  for (const k of ['ch5_pre', 'ch5_mid', 'ch5_fuujin', 'ch5_after']) {
+    assert(Array.isArray(D[k]) && D[k].length >= 3, 'ch5 dialogue exists: ' + k);
+  }
+  assert(D.ch5_pre.some(l => l.who === 'hokage' && /大蛇丸/.test(l.text)) && D.ch5_pre.some(l => l.who === 'orochimaru' && /多年不见/.test(l.text)), 'ch6 pre: hokage vs orochimaru dialogue (no duplicated 好久不见)');
+  assert(D.ch5_fuujin.some(l => /尸鬼封尽/.test(l.text)) && D.ch5_after.some(l => l.who === 'naruto'), 'ch5 finale 尸鬼封尽 + aftermath');
+  // 素材 & 注册
+  const A = fs.readFileSync(path.join(__dirname, '..', 'js', 'assets.js'), 'utf8');
+  assert(A.includes("'hokage_idle'") && A.includes("'scene_rooftop_duel'") && A.includes("'roof_tile_0', 'roof_tile_1', 'roof_edge_0', 'roof_edge_1'"), 'assets.js registers hokage sprite / rooftop scene / roof tiles');
+  const bs = readBattleScript();
+  assert(bs.includes("if (ch.script === 'ch5_rooftop')") && bs.includes('nextCh5Event()') && bs.includes('async storyCh5Finale()') && bs.includes('ch5GuardDamage(') && bs.includes("theme === 'rooftop'"), 'battle.js ch5 script + rooftop theme');
+  assert(fs.existsSync(path.join(__dirname, '..', 'assets/img/scenes/scene_rooftop_duel.png')) && fs.existsSync(path.join(__dirname, '..', 'assets/img/maps/map_rooftop_duel.png')) && fs.existsSync(path.join(__dirname, '..', 'assets/img/units/hokage_idle.png')), 'ch5 asset files exist');
+  assert(data.ENDING_TEXT[0].includes('木叶崩溃'), 'ending text updated for 木叶崩溃篇');
+  console.log('ch5 rooftop tests passed');
+}
+
+
+/* 第五章 · 木叶崩溃 前篇（森林追击）：章节/对话/砂分身/帕克/脚本与存档迁移 */
+function runCh5aTests() {
+  const assert = (cond, msg) => { if (!cond) throw new Error('CH5A TEST FAIL: ' + msg); };
+  const fs = require('fs');
+  const CH = data.CHAPTERS, SK = data.SKILLS, U = data.UNIT_DEFS, D = data.DIALOGUES, C = data.CAST;
+  const ch = CH.find(c => c.id === 5);
+  assert(ch && ch.numeral === '第五章' && ch.name === '木叶崩溃 · 前篇' && ch.theme === 'death_forest' && ch.script === 'ch5a_forest' && ch.difficulty === 5, 'chapter 5 前篇 defined (forest theme, ch5a_forest script)');
+  assert(CH.map(c => c.id).join(',') === '1,2,3,4,5,6', '6 chapters in order');
+  assert(ch.intro === 'ch5a_pre' && ch.outro === 'ch5a_after' && ch.preBg === 'scene_konoha_crush' && ch.postBg === 'scene_rooftop_duel', 'ch5a intro/outro/backgrounds');
+  assert(ch.map.length === 9 && ch.map.every(r => r.replace(/\s+/g, '').length === 12) && ch.map.some(r => r.includes('F ')), 'ch5a map 12x9 forest');
+  assert(ch.heroes.map(h => h.key).join(',') === 'sasuke,shino' && ch.enemies.map(e => e.key).join(',') === 'kankuro,temari', 'ch5a heroes/enemies');
+  assert(ch.skins && ch.skins.sasuke === 'black' && ch.heroSkills && ch.heroSkills.naruto.join(',') === 'n_basic,n_clone,n_clone_multi,n_combo', 'ch5a black skin + naruto skill restriction');
+  const clone = U.gaara_sand_clone;
+  assert(clone && clone.name === '砂分身' && clone.hp === 180 && !clone.isClone && !clone.isBoss && clone.scale === 2.0 && clone.portrait === 'gaara', 'gaara_sand_clone def 180hp non-boss non-clone');
+  assert(clone.skills.join(',') === 'gaara_basic,gaara_shuriken', 'sand clone skills basic + sand shuriken');
+  // 真实 Core 校验：砂分身 180 血、可普攻与砂手里剑
+  const map = []; for (let r = 0; r < 9; r++) map.push('S S S S S S S S S S S S');
+  const st = Core.createBattle({ id: 555, map, heroes: [{ key: 'sasuke', x: 2, y: 4 }], enemies: [{ key: 'gaara_sand_clone', x: 4, y: 4 }], heroBonus: {} }, U);
+  const sc = st.units.find(u => u.key === 'gaara_sand_clone'), sa = st.units.find(u => u.key === 'sasuke');
+  assert(sc && sc.maxHp === 180 && sc.hp === 180 && !sc.isClone, 'sand clone spawned with 180 hp');
+  const r1 = Core.resolveSkill(st, sc, SK.gaara_basic, sa.x, sa.y);
+  const r2 = Core.resolveSkill(st, sc, SK.gaara_shuriken, sa.x, sa.y);
+  assert(r1.valid && r1.hits[0].unit === sa && r2.valid, 'sand clone resolves basic & sand shuriken');
+  // 帕克
+  assert(C.pakkun && C.pakkun.name === '帕克' && C.pakkun.portrait === 'pakkun', 'CAST pakkun');
+  const A = fs.readFileSync(path.join(__dirname, '..', 'js', 'assets.js'), 'utf8');
+  assert((A.match(/'pakkun'/g) || []).length >= 2, 'assets.js portraits+avatars register pakkun');
+  assert(fs.existsSync(path.join(__dirname, '..', 'assets/img/portraits/pakkun.png')) && fs.existsSync(path.join(__dirname, '..', 'assets/img/avatars/pakkun.png')), 'pakkun asset files exist');
+  // 对话
+  ['ch5a_pre', 'ch5a_shino', 'ch5a_after_fight1', 'ch5a_pakkun', 'ch5a_fight2_pre', 'ch5a_rescue', 'ch5a_gaara_seal', 'ch5a_gaara_wake', 'ch5a_after'].forEach(k => {
+    assert(Array.isArray(D[k]) && D[k].length >= 4, 'ch5a dialogue exists: ' + k);
+  });
+  assert(D.ch5a_pre.some(l => l.bg === 'scene_konoha_crush') && D.ch5a_pre.some(l => l.bg === 'scene_death_forest' && l.who === 'kankuro') && D.ch5a_pre.some(l => l.who === 'kakashi' && /支援/.test(l.text)), 'ch5a_pre: chaos -> forest + kakashi tells naruto/sakura to support');
+  assert(D.ch5a_shino.some(l => l.who === 'shino' && /雌虫/.test(l.text)) && D.ch5a_shino.some(l => l.who === 'sasuke_black' && /志乃/.test(l.text)), 'ch5a_shino: shino planted a female bug to track sasuke (black-skin speaker)');
+  assert(D.ch5a_after_fight1.some(l => l.who === 'kankuro' && /断后/.test(l.text)) && D.ch5a_after_fight1.some(l => l.who === 'shino' && /十分钟/.test(l.text)) && D.ch5a_after_fight1.some(l => l.who === 'sasuke_black' && /结束战斗/.test(l.text)), 'after fight1: kankuro holds off / shino 10 min / sasuke quip (black-skin speaker)');
+  // 第五章全篇对话：佐助发言统一走 sasuke_black（黑装束立绘+头像），不再出现原色 sasuke 说话
+  ['ch5a_pre', 'ch5a_shino', 'ch5a_after_fight1', 'ch5a_pakkun', 'ch5a_fight2_pre', 'ch5a_rescue', 'ch5a_gaara_seal', 'ch5a_gaara_wake', 'ch5a_after'].forEach(k => {
+    assert(!D[k].some(l => l.who === 'sasuke'), 'ch5a dialogue has no default-skin sasuke speaker: ' + k);
+  });
+  assert(D.ch5a_pre.some(l => l.who === 'sasuke_black') && D.ch5a_fight2_pre.some(l => l.who === 'sasuke_black') && D.ch5a_rescue.some(l => l.who === 'sasuke_black'), 'ch5a sasuke lines use sasuke_black cast');
+  assert(C.sasuke_black && C.sasuke_black.name === '宇智波佐助' && C.sasuke_black.portrait === 'sasuke_black', 'CAST sasuke_black uses black portrait/avatar');
+  assert(fs.existsSync(path.join(__dirname, '..', 'assets/img/portraits/sasuke_black.png')) && fs.existsSync(path.join(__dirname, '..', 'assets/img/avatars/sasuke_black.png')), 'sasuke_black portrait + avatar assets exist');
+  // 第五章场上佐助同样强制黑装束皮肤（idle/attack/portrait/avatar 全替换）
+  const ch5aSt = Core.createBattle(Object.assign({}, ch, { id: 556 }), U);
+  const ch5aSas = ch5aSt.units.find(u => u.team === 'ally' && u.key === 'sasuke');
+  assert(ch5aSas && ch5aSas.skin === 'black' && ch5aSas.sprite.idle === 'sasuke_black_idle' && ch5aSas.sprite.attack === 'sasuke_black_attack' && ch5aSas.skinPortrait === 'sasuke_black' && ch5aSas.skinAvatar === 'sasuke_black', 'ch5a sasuke field unit forced black skin (strips + portrait + avatar)');
+  assert(D.ch5a_pakkun.some(l => l.who === 'pakkun' && /不像.*人类/.test(l.text)) && D.ch5a_pakkun.some(l => l.who === 'naruto'), 'ch5a_pakkun: dangerous smell unlike a human + naruto concern');
+  assert(D.ch5a_fight2_pre.some(l => l.who === 'gaara') && D.ch5a_fight2_pre.some(l => l.who === 'temari'), 'ch5a_fight2_pre: gaara half-beast + temari');
+  assert(D.ch5a_rescue.some(l => l.who === 'sakura' && /治疗/.test(l.text)) && D.ch5a_rescue.some(l => l.who === 'naruto'), 'ch5a_rescue: sakura heals sasuke');
+  assert(D.ch5a_gaara_seal.some(l => /假寐之术/.test(l.text)) && D.ch5a_gaara_wake.some(l => l.who === 'naruto' && /醒醒/.test(l.text)) && D.ch5a_gaara_wake.some(l => l.who === 'gaara'), 'ch5a_gaara: 假寐之术 + naruto punches gaara awake');
+  assert(D.ch5a_after.some(l => l.who === 'orochimaru' && /好久不见，猿飞老师/.test(l.text)) && D.ch5a_after.some(l => l.bg === 'scene_rooftop_duel'), 'ch5a_after ends with orochimaru 好久不见，猿飞老师 at rooftop');
+  assert(D.ch4_after.some(l => l.text.includes('木叶崩溃 · 前篇')), 'ch4_after points to 木叶崩溃 · 前篇');
+  assert(!D.ch5_pre.some(l => l.who === 'orochimaru' && l.text.includes('好久不见')), 'ch5_pre does not duplicate 好久不见');
+  // battle.js 脚本/演出/数值
+  const bs = readBattleScript();
+  ['ch5a_forest', 'nextCh5aEvent', 'ch5aGuardDamage', 'ch5aKeepGaaraAlive', 'storyCh5aShinoJoin', 'storyCh5aFight1Clear', 'storyCh5aStartFight2', 'storyCh5aSasukeFall', 'storyCh5aStartFight3', 'storyCh5aSandClones', 'storyCh5aGaaraDown', 'isSandClone', "tint: '#d8b06a'", 'Math.round(gaara.maxHp * 0.75)', '!u.isPuppet'].forEach(k => {
+    assert(bs.includes(k), 'battle.js includes ' + k);
+  });
+  assert(bs.includes("this.state.units = this.state.units.filter(u => !(u.team === 'ally' && u.key === 'shino'))"), 'shino removed until join');
+  assert(bs.includes("if (gaara && gaara.hp <= 1) return 'ch5aGaaraDown';") && !bs.includes("gaara.hp <= 1 && others === 0"), 'fight3 finale triggers at Gaara 1hp even when sand clones are still alive');
+  assert(bs.includes('u.isSandClone && u.alive') && bs.includes('砂分身随之崩解消散'), 'remaining sand clones dissolve in the finale');
+  assert(bs.includes('fx_sand_burst') && bs.includes("tint: '#d8b06a'"), 'sand clone spawn uses sand FX + tint');
+  assert(bs.includes('sasukeFell') && bs.includes("sc.stage === 'fight2'"), 'scripted fight2 loss flag/stage');
+  // main.js 存档 v2 + 3×2 章节选择
+  const ms = fs.readFileSync(path.join(__dirname, '..', 'js', 'main.js'), 'utf8');
+  assert(ms.includes('version: 2') && ms.includes('(x === 5 ? 6 : x)') && ms.includes('const cols = nCh >= 5 ? 3 : nCh'), 'main save v2 migration + 3x2 chapter grid');
+  console.log('ch5a tests passed');
+}
+
+
+/* 2026-12-24 体验/性能/维护性优化：重试本场、轻松剧情、单文件瘦身、剧情脚本拆分与固定 E2E */
+function runOptimizationTests() {
+  const assert = (cond, msg) => { if (!cond) throw new Error('OPT TEST FAIL: ' + msg); };
+  const fs = require('fs'), path = require('path');
+  const rawBattle = fs.readFileSync(path.join(__dirname, '..', 'js', 'battle.js'), 'utf8');
+  const storySrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'story_scripts.js'), 'utf8');
+  const batchSrc = readBattleScript();
+  const mainSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'main.js'), 'utf8');
+  const coreSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'core.js'), 'utf8');
+  const indexSrc = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const buildSrc = fs.readFileSync(path.join(__dirname, '..', 'tools', 'build_single_html.js'), 'utf8');
+  const e2eSrc = fs.readFileSync(path.join(__dirname, '..', 'tools', 'e2e_browser_test.js'), 'utf8');
+  const U = data.UNIT_DEFS;
+
+  // ---- 1) 第五章重试本场 / 首领名 / 目标文案 / 演出隐藏血条 ----
+  const ch5 = data.CHAPTERS.find(c => c.id === 5);
+  assert(ch5.bossName === '我爱罗·尾兽化', 'ch5 bossName = 我爱罗·尾兽化');
+  assert(mainSrc.includes('const bosses = c.bossName || c.enemies.filter') && mainSrc.includes("Gfx.text(ctx, '首领：' + (bosses || '—')"), 'chapter select uses bossName for 首领 row');
+  assert(batchSrc.includes('restartCh5aFight(n)') && batchSrc.includes('ch5aStage: \'fight3\'') && batchSrc.includes('ch5aStage: \'fight1\'') && batchSrc.includes('opts.ch5aStage && this.script'), 'ch5a retry helpers + constructor stage jump wired');
+  assert(batchSrc.includes("const ch5aFight = !!(this.script && this.script.id === 'ch5a_forest' && /^fight[13]$/.test(this.script.stage));") && batchSrc.includes('retryCh3Fight'), 'defeat overlay shows 重试本场 for ch5a fight1/fight3');
+  assert(batchSrc.includes('最终战：击倒半尾兽化我爱罗（砂分身随本体崩解）') && !batchSrc.includes('最终战：击败半尾兽化我爱罗与两个砂分身'), 'ch5a final objective no longer requires killing clones');
+  assert(batchSrc.includes('if (this.cinema || this.dialogue) {') && batchSrc.includes("Gfx.text(ctx, '剧情演出中…'"), 'enemy HP bars hidden during cinema/dialogue');
+  assert(batchSrc.includes("heroes: [{ key: 'naruto', x: 3, y: 4 }, { key: 'sakura', x: 2, y: 6 }, { key: 'sasuke', x: 4, y: 5 }]"), 'ch5a fight3 retry roster');
+
+  // ---- 3) 轻松剧情模式：+15% 生命上限/攻击、幂等、敌方与分身不生效 ----
+  const ally = { team: 'ally', maxHp: 100, hp: 90, atk: 20 };
+  Core.applyEasyStoryUnit(ally);
+  assert(ally.maxHp === 115 && ally.hp === 105 && ally.atk === 23 && ally._easyStoryApplied, 'easy story unit: +15% maxHp/atk (100->115, 20->23) & hp keeps ratio bonus');
+  Core.applyEasyStoryUnit(ally);
+  assert(ally.maxHp === 115 && ally.hp === 105 && ally.atk === 23, 'easy story unit idempotent (no double apply)');
+  const enemy = { team: 'enemy', maxHp: 100, hp: 100, atk: 20 };
+  const clone = { team: 'ally', isClone: true, maxHp: 100, hp: 100, atk: 20 };
+  Core.applyEasyStoryUnit(enemy); Core.applyEasyStoryUnit(clone);
+  assert(enemy.maxHp === 100 && enemy.atk === 20 && !enemy._easyStoryApplied && clone.maxHp === 100 && !clone._easyStoryApplied, 'easy story skips enemies and clones');
+  const stEasy = Core.createBattle({ id: 700, map: ['S S S S S S S S S S S S'], heroes: [{ key: 'naruto', x: 1, y: 0 }], enemies: [{ key: 'mist_ninja', x: 5, y: 0 }], heroBonus: {} }, U);
+  Core.applyEasyStory(stEasy);
+  const eNar = stEasy.units.find(u => u.key === 'naruto'), eMist = stEasy.units.find(u => u.key === 'mist_ninja');
+  assert(eNar.maxHp === Math.round(U.naruto.hp * 1.15) && eNar.atk === Math.round(U.naruto.atk * 1.15) && eMist.maxHp === U.mist_ninja.hp, 'Core.applyEasyStory buffs allies only');
+  assert(mainSrc.includes('easyStory: false') && mainSrc.includes("this.save.easyStory = s.easyStory === true") && mainSrc.includes("case 'toggleEasyStory':") && mainSrc.includes('drawEasyToggle'), 'save easyStory + chapter select toggle wired');
+  assert(mainSrc.includes("['轻松剧情模式'") && mainSrc.includes('我方角色生命上限与攻击 +15%'), 'help overlay documents easy story mode');
+  assert(batchSrc.includes("this.easyStory = !!(game && game.save && game.save.easyStory && this.isStoryMode)") && batchSrc.includes("if (this.easyStory) Core.applyEasyStory(this.state)") && batchSrc.includes("if (this.easyStory && team === 'ally') Core.applyEasyStoryUnit(u)") && batchSrc.includes("if (this.easyStory) this.addLog('✨ 轻松剧情模式"), 'battle applies easy story to initial & script-added allies only');
+
+  // ---- 5) 维护性：剧情脚本拆分 / 事件注册表 / index 加载顺序 / 固定 E2E ----
+  assert(indexSrc.indexOf('js/battle.js') < indexSrc.indexOf('js/story_scripts.js') && indexSrc.indexOf('js/story_scripts.js') < indexSrc.indexOf('js/main.js'), 'index.html loads battle.js -> story_scripts.js -> main.js');
+  assert(rawBattle.includes('await root.StoryScripts.invoke(this, ev)') && !rawBattle.includes('initStory() {') && !rawBattle.includes('async storyKakashiJoin()') && !rawBattle.includes('restartCh3Fight(n) {'), 'battle.js no longer holds chapter story scripts');
+  assert(storySrc.includes('const EVENT_HANDLERS = {') && storySrc.includes('async function invoke(battle, ev)') && storySrc.includes('install(root.Battle, root.Battle.storyContext') && storySrc.includes('class StoryMethods {'), 'story_scripts.js event registry + mixin install');
+  ['ch5aShinoJoin', 'ch5aFight1Clear', 'ch5aSasukeFall', 'ch5aSandClones', 'ch5aGaaraDown', 'ch5Mid', 'ch5Finale', 'ch4ChidoriRelease', 'ch3Finale', 'ch2Rescue', 'phase3Start'].forEach(ev => {
+    assert(new RegExp(String.fromCharCode(92) + "b" + ev + ": '").test(storySrc), 'EVENT_HANDLERS registers ' + ev);
+  });
+  assert(storySrc.includes('initStory() {') && storySrc.includes('async storyCh5aGaaraDown()') && storySrc.includes('nextCh5aEvent() {') && storySrc.includes('ch5aGuardDamage(actor, t, sk, dmg) {'), 'story methods extracted into story_scripts.js');
+  assert(coreSrc.includes('Core.applyEasyStoryUnit = function') && coreSrc.includes('Core.applyEasyStory = function'), 'Core exposes easy story helpers');
+  assert(fs.existsSync(path.join(__dirname, 'e2e_browser_test.js')) && e2eSrc.includes('E2E PASSED') && e2eSrc.includes('第一战失败重试') && e2eSrc.includes('第三战失败重试') && e2eSrc.includes('练习模式不套用轻松剧情增益'), 'fixed headless Edge E2E script in tools/');
+
+  // ---- 4) 单文件瘦身：slim helper + builder integration ----
+  assert(fs.existsSync(path.join(__dirname, 'slim_pack_assets.py')), 'tools/slim_pack_assets.py exists');
+  assert(buildSrc.includes('function buildSlimMeta') && buildSrc.includes('slim_pack_assets.py') && buildSrc.includes('dataUriFile(abs, mime)') && buildSrc.includes("--no-slim"), 'single-file builder invokes slim optimizer & supports --no-slim fallback');
+  // 场景水印清理后的文件仍存在且非空（像素级人工目检见 README/截图记录）
+  ['scene_death_forest.png', 'scene_konoha_crush.png', 'scene_written_exam.png'].forEach(f => {
+    const fp = path.join(__dirname, '..', 'assets', 'img', 'scenes', f);
+    assert(fs.existsSync(fp) && fs.statSync(fp).size > 50000, 'scene asset exists after watermark cleanup: ' + f);
+  });
+  console.log('optimization tests passed');
+}
+
 function runUnitScaleTests() {
   const assert = (cond, msg) => { if (!cond) throw new Error('UNIT SCALE TEST FAIL: ' + msg); };
   const TARGET = 2.0;
@@ -3613,7 +3882,7 @@ function runShinoTests() {
     assert(fs.existsSync(path.join(__dirname, '..', 'assets', 'img', (n.indexOf('fx_') === 0 ? 'fx' : 'units'), n + '.png')), 'png exists: ' + n);
   }
   assert(fs.existsSync(path.join(__dirname, '..', 'assets', 'img', 'cutins', 'cutin_shino.png')), 'cutin_shino.png exists');
-  const battleSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'battle.js'), 'utf8');
+  const battleSrc = readBattleScript();
   assert(battleSrc.includes('drawShinoCloneAppears') && battleSrc.includes("'shino_humanappear'"), 'human appear used for clone entrance');
   assert(['fx_shino_swarm_appear', 'fx_shino_swarm_idle', 'fx_shino_swarm_fade'].every(n => battleSrc.includes("'" + n + "'")), 'swarm tri-state fx wired');
   assert(battleSrc.includes('MAP_Y + c.y * TILE + 48 - py - bottomOffset'), 'tornado bottom anchored at center tile');
@@ -3818,7 +4087,7 @@ function runBalanceRulesTests() {
     enemies: enemies.map(e => ({ key: e[0], x: e[1], y: e[2] })),
     heroBonus: {},
   });
-  const battleSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'battle.js'), 'utf8');
+  const battleSrc = readBattleScript();
   const mainSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'main.js'), 'utf8');
   const coreSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'core.js'), 'utf8');
 
@@ -3950,6 +4219,11 @@ if (require.main === module) {
   try { runCh4Tests(); } catch (e) { console.error(e.stack); fail++; }
   try { runNpcPortraitUpdateTests(); } catch (e) { console.error(e.stack); fail++; }
   try { runHelpScrollTests(); } catch (e) { console.error(e.stack); fail++; }
+  try { runNoVoiceAudioTests(); } catch (e) { console.error(e.stack); fail++; }
+  try { runExamIntegrationTests(); } catch (e) { console.error(e.stack); fail++; }
+  try { runOptimizationTests(); } catch (e) { console.error(e.stack); fail++; }
+  try { runCh5aTests(); } catch (e) { console.error(e.stack); fail++; }
+  try { runCh5Tests(); } catch (e) { console.error(e.stack); fail++; }
   for (const ch of data.CHAPTERS) {
     const tally = { win: 0, lose: 0, timeout: 0 };
     let sample = null;

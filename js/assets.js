@@ -16,7 +16,7 @@
     'itachi_tsukuyomi',
     'zabuza', 'zabuza_idle', 'zabuza_move', 'zabuza_hurt', 'zabuza_attack', 'zabuza_prison', 'zabuza_clone_cast', 'zabuza_dragon', 'zabuza_mist',
     'haku', 'haku_idle', 'haku_move', 'haku_hurt', 'haku_attack', 'haku_cast',
-    'kisame', 'kabuto', 'sound_ninja_idle', 'sound_ninja_move', 'sound_ninja_attack', 'sound_ninja_hurt',
+    'kisame', 'kabuto', 'kabuto_zhan', 'sound_ninja_idle', 'sound_ninja_move', 'sound_ninja_attack', 'sound_ninja_hurt',
     'mist_ninja_idle', 'mist_ninja_move', 'mist_ninja_attack', 'mist_ninja_hurt', 'hashirama_idle', 'tobirama_idle', 'training_dummy',
     'zaku_idle', 'zaku_move', 'zaku_attack', 'zaku_cast', 'zaku_slam', 'zaku_guard', 'zaku_hurt', 'zaku_faint',
     'dosu_idle', 'dosu_move', 'dosu_attack', 'dosu_special', 'dosu_charge', 'dosu_ult', 'dosu_hurt', 'dosu_faint',
@@ -29,7 +29,7 @@
     // 我爱罗·沙球形态（第四章 正式赛 球.png：变身/待机/攻击/解除）
     'gaara_ball_transform', 'gaara_ball_idle', 'gaara_ball_attack', 'gaara_ball_release',
     // 第四章 NPC 待机：主考官不知火玄间（玄间.gif）、卡卡西登场待机（待机2.gif）
-    'genma_idle', 'kakashi_idle2',
+    'genma_idle', 'kakashi_idle2', 'hokage_idle',
     'lee_idle', 'lee_move', 'lee_attack', 'lee_cast', 'lee_hurt', 'lee_skill', 'lee_skill2a', 'lee_skill2b',
     'ino_idle', 'ino_move', 'ino_attack', 'ino_cast', 'ino_hurt', 'ino_coma', 'ino_faint', 'ino_flower', 'ino_soul',
     'choji_idle', 'choji_move', 'choji_hurt', 'choji_attack', 'choji_skill1', 'choji_giant', 'choji_shrink',
@@ -47,9 +47,9 @@
     'fx_shikamaru_kunai', 'fx_shino_scatter', 'fx_shino_tornado', 'fx_shino_swarm_appear', 'fx_shino_swarm_idle', 'fx_shino_swarm_fade'];
   const PORTRAITS = ['naruto', 'sasuke', 'sasuke_black', 'kakashi', 'sakura', 'neji', 'itachi', 'orochimaru', 'zabuza', 'haku', 'kisame',
     'kabuto', 'sound_ninja', 'mist_ninja', 'hashirama', 'zaku', 'dosu', 'kin', 'temari', 'kankuro', 'karasu', 'gaara', 'gaara_beast', 'lee',
-    'hokage', 'ibiki', 'anko', 'genma', 'hayate', 'guy', 'maki', 'choji', 'tenten', 'shikamaru', 'ino', 'shino', 'kiba', 'hinata', 'anbu1', 'anbu2'];
+    'hokage', 'ibiki', 'anko', 'genma', 'hayate', 'guy', 'maki', 'choji', 'tenten', 'shikamaru', 'ino', 'shino', 'kiba', 'hinata', 'anbu1', 'anbu2', 'pakkun'];
   const AVATARS = ['naruto', 'sasuke', 'sasuke_black', 'kakashi', 'sakura', 'zabuza', 'haku', 'orochimaru', 'kabuto', 'mist_ninja', 'sound_ninja', 'neji', 'zaku', 'dosu', 'kin', 'temari', 'kankuro', 'karasu', 'gaara', 'gaara_beast', 'lee',
-    'hokage', 'ibiki', 'anko', 'genma', 'hayate', 'guy', 'maki', 'choji', 'tenten', 'shikamaru', 'ino', 'shino', 'kiba', 'hinata', 'anbu1', 'anbu2'];
+    'hokage', 'ibiki', 'anko', 'genma', 'hayate', 'guy', 'maki', 'choji', 'tenten', 'shikamaru', 'ino', 'shino', 'kiba', 'hinata', 'anbu1', 'anbu2', 'pakkun'];
   const CUTINS = ['cutin_rasengan', 'cutin_chidori', 'cutin_raikiri', 'cutin_sakura', 'cutin_mangekyo', 'cutin_snake', 'cutin_neji', 'cutin_zaku', 'cutin_dosu', 'cutin_kin', 'cutin_temari', 'cutin_kankuro', 'cutin_karasu', 'cutin_gaara', 'cutin_gaara_beast', 'cutin_lee', 'cutin_lee_rin', 'cutin_ino', 'cutin_choji', 'cutin_shikamaru', 'cutin_kiba', 'cutin_shino', 'cutin_shino_ult', 'cutin_chidori_black', 'cutin_sharingan_black'];
   const TILES = ['grass_0', 'grass_1', 'grass_2', 'path_0', 'path_1', 'path_2', 'stone_0', 'stone_1',
     'water_0', 'water_1', 'water_edge_0', 'water_edge_1', 'water_edge_2', 'water_edge_3', 'bridge', 'bridge_rail',
@@ -62,8 +62,9 @@
     'prelim_lip_top', 'prelim_lip_bottom', 'prelim_lip_left', 'prelim_lip_right',
     'prelim_shadow_top', 'prelim_shadow_bottom', 'prelim_shadow_left', 'prelim_shadow_right',
     'prelim_stairs_top', 'prelim_stairs_left',
-    'prelim_edge_h', 'prelim_banner', 'prop_prelim_flag'];
-  const SCENES = ['scene_death_forest', 'scene_prelim_hall', 'scene_written_exam', 'scene_exam_arena', 'scene_konoha_street', 'scene_konoha_crush', 'scene_hospital_night', 'scene_training_ground'];
+    'prelim_edge_h', 'prelim_banner', 'prop_prelim_flag',
+    'roof_tile_0', 'roof_tile_1', 'roof_edge_0', 'roof_edge_1'];
+  const SCENES = ['scene_death_forest', 'scene_prelim_hall', 'scene_written_exam', 'scene_exam_arena', 'scene_konoha_street', 'scene_konoha_crush', 'scene_hospital_night', 'scene_training_ground', 'scene_rooftop_duel'];
 
   /* 单文件打包版兼容：window.__PACK_ASSETS__ 提供「相对路径 → data URI」映射时优先使用内嵌资源，否则照常走相对路径 */
   const resolveAssetUrl = function (p) {
